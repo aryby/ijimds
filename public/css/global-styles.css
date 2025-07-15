@@ -1,0 +1,173 @@
+/* Global Styles for International Journal of Intelligent Management and Data Systems Application */
+
+/* Global link styles - all a tags black and non-decorated */
+a {
+    color: #000000;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #000000;
+    text-decoration: none;
+}
+
+a:visited {
+    color: #000000;
+    text-decoration: none;
+}
+
+a:active {
+    color: #000000;
+    text-decoration: none;
+}
+
+/* Infos and Secondary classes with white text */
+.text-infos,
+.bg-infos,
+.infos {
+    color: #ffffff !important;
+}
+
+.text-secondary,
+.bg-secondary,
+.secondary {
+    color: #ffffff !important;
+}
+
+/* Ensure icons with infos/secondary classes also have white color */
+.text-infos i,
+.bg-infos i,
+.infos i,
+.text-secondary i,
+.bg-secondary i,
+.secondary i {
+    color: #ffffff !important;
+}
+
+/* Navbar links must be white */
+.navbar-nav .nav-link,
+.nav-link {
+    color: #ffffff !important;
+}
+
+.navbar-nav .nav-link:hover,
+.nav-link:hover {
+    color: #ffffff !important;
+}
+
+/* Admin sidebar specific styles */
+.admin-sidebar .nav-link {
+    color: #ffffff !important;
+}
+
+.admin-sidebar .nav-link:hover {
+    color: #ffffff !important;
+}
+
+.admin-sidebar .nav-link.active {
+    color: #000000 !important;
+    background: #ffffff !important;
+}
+
+/* Alert backgrounds use consistent alert style */
+.alert {
+    background-color: #f8f9fa !important;
+}
+
+.alert-info {
+    border-color: #bee5eb !important;
+}
+
+.alert-success {
+    border-color: #c3e6cb !important;
+}
+
+.alert-warning {
+    border-color: #ffeaa7 !important;
+}
+
+.alert-danger {
+    border-color: #f5c6cb !important;
+}
+
+.alert-secondary {
+    border-color: #d6d8db !important;
+}
+
+/* Breadcrumbs styling */
+.cmp_breadcrumbs {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+.cmp_breadcrumbs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.cmp_breadcrumbs li {
+    display: flex;
+    align-items: center;
+}
+
+.cmp_breadcrumbs .separator {
+    margin: 0 0.5rem;
+    color: #6c757d;
+}
+
+.cmp_breadcrumbs .current {
+    color: #6c757d;
+}
+
+.cmp_breadcrumbs a {
+    color: #007bff;
+}
+
+.cmp_breadcrumbs a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Editorial Board page styling */
+.page_title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.page img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.page p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.page strong {
+    font-weight: 600;
+}
+
+.page em {
+    font-style: italic;
+}
+
+.join-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.join-section h3 {
+    color: #333;
+    margin-bottom: 1rem;
+} 

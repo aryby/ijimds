@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Journal of Intelligent Management and Data Systems Admin User Guide</title>
+    <style>
+        @page {
+            margin: 1.5cm;
+            size: A4;
+        }
+        
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+            color: #333;
+            margin: 0;
+            padding: 15px;
+            font-size: 11px;
+            max-width: 21cm;
+            margin: 0 auto;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+                font-size: 10px;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+            
+            h1 {
+                page-break-after: avoid;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+            
+            table {
+                page-break-inside: avoid;
+            }
+            
+            .highlight, .warning, .info {
+                page-break-inside: avoid;
+            }
+        }
+        
+        h1 {
+            color: #1976d2;
+            font-size: 24px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #424242;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        
+        h3 {
+            color: #616161;
+            font-size: 14px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: "Courier New", monospace;
+            font-size: 11px;
+        }
+        
+        pre {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-size: 11px;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .toc {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .toc h2 {
+            margin-top: 0;
+            border-bottom: none;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 8px;
+        }
+        
+        .toc a {
+            color: #1976d2;
+            text-decoration: none;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #1976d2;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #1976d2;
+            font-size: 28px;
+            margin: 0;
+            border-bottom: none;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 10px;
+            color: #666;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        
+        .warning {
+            background-color: #f8d7da;
+            padding: 10px;
+            border-left: 4px solid #dc3545;
+            margin: 15px 0;
+        }
+        
+        .info {
+            background-color: #d1ecf1;
+            padding: 10px;
+            border-left: 4px solid #17a2b8;
+            margin: 15px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 11px;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>International Journal of Intelligent Management and Data Systems Journal Management System</h1>
+        <p>Admin User Guide</p>
+        <p>Complete Guide for Journal Administrators</p>
+    </div>
+    
+    <p><h1>International Journal of Intelligent Management and Data Systems Journal Management System
+</h1>
+<h2>Admin User Guide
+</h2>
+
+---
+
+<h3>Table of Contents
+</h3>
+
+<ul><li><a href="#introduction">Introduction</a>
+</li>
+<li><a href="#getting-started">Getting Started</a>
+</li>
+<li><a href="#dashboard-overview">Dashboard Overview</a>
+</li>
+<li><a href="#article-management">Article Management</a>
+</li>
+<li><a href="#issue-management">Issue Management</a>
+</li>
+<li><a href="#submission-management">Submission Management</a>
+</li>
+<li><a href="#reviewer-management">Reviewer Management</a>
+</li>
+<li><a href="#author-management">Author Management</a>
+</li>
+<li><a href="#category-management">Category Management</a>
+</li>
+<li><a href="#user-management">User Management</a>
+</li>
+<li><a href="#editorial-board-management">Editorial Board Management</a>
+</li>
+<li><a href="#contact-management">Contact Management</a>
+</li>
+<li><a href="#email-system">Email System</a>
+</li>
+<li><a href="#export-functionality">Export Functionality</a>
+</li>
+<li><a href="#system-configuration">System Configuration</a>
+</li>
+<li><a href="#troubleshooting">Troubleshooting</a>
+</li>
+
+---
+
+<h2>Introduction
+</h2>
+
+The International Journal of Engineering and Management Development (IJIMDS) Admin Panel is a comprehensive web-based management system designed to streamline the editorial workflow for academic journal publishing. This guide provides detailed instructions for administrators to effectively manage all aspects of the journal.
+
+<h3>Key Features
+</h3>
+
+<li><strong>Article Management</strong>: Create, edit, and publish articles
+</li>
+<li><strong>Issue Management</strong>: Organize articles into journal issues
+</li>
+<li><strong>Submission Processing</strong>: Handle manuscript submissions and peer review
+</li>
+<li><strong>Reviewer Management</strong>: Assign and manage peer reviewers
+</li>
+<li><strong>User Management</strong>: Manage authors, reviewers, and editors
+</li>
+<li><strong>Editorial Board</strong>: Maintain editorial team information
+</li>
+<li><strong>Contact Management</strong>: Handle reader inquiries and support requests
+</li>
+
+<h3>System Requirements
+</h3>
+
+<li>Modern web browser (Chrome, Firefox, Safari, Edge)
+</li>
+<li>Internet connection
+</li>
+<li>Admin login credentials
+</li>
+
+---
+
+<h2>Getting Started
+</h2>
+
+<h3>1. Accessing the Admin Panel
+</h3>
+
+<li>Navigate to your journal website
+</li>
+<li>Click on "Login" in the top navigation
+</li>
+<li>Enter your admin credentials:
+</li>
+   - <strong>Email</strong>: Your admin email address
+   - <strong>Password</strong>: Your admin password
+<li>Click "Login"
+</li>
+
+<h3>2. Admin Dashboard
+</h3>
+
+Upon successful login, you'll be redirected to the Admin Dashboard, which provides:
+
+<li><strong>Overview Statistics</strong>: Total articles, submissions, issues, and users
+</li>
+<li><strong>Quick Actions</strong>: Direct links to common tasks
+</li>
+<li><strong>Recent Activity</strong>: Latest articles, submissions, and issues
+</li>
+<li><strong>Charts</strong>: Visual representation of publication trends
+</li>
+
+<h3>3. Navigation
+</h3>
+
+The admin panel uses a sidebar navigation with the following main sections:
+
+<li><strong>Dashboard</strong>: Overview and statistics
+</li>
+<li><strong>Articles</strong>: Manage journal articles
+</li>
+<li><strong>Issues</strong>: Manage journal issues
+</li>
+<li><strong>Submissions</strong>: Handle manuscript submissions
+</li>
+<li><strong>Categories</strong>: Manage article categories
+</li>
+<li><strong>Users</strong>: Manage user accounts
+</li>
+<li><strong>Editorial Board</strong>: Manage editorial team
+</li>
+<li><strong>Contacts</strong>: Handle reader inquiries
+</li>
+<li><strong>Email</strong>: Send emails to users
+</li>
+<li><strong>Export</strong>: Generate Excel reports
+</li>
+
+---
+
+<h2>Dashboard Overview
+</h2>
+
+The Dashboard provides a comprehensive overview of your journal's status and activity.
+
+<h3>Key Metrics
+</h3>
+
+<li><strong>Total Articles</strong>: Number of all articles in the system
+</li>
+<li><strong>Published Articles</strong>: Number of articles with "published" status
+</li>
+<li><strong>Total Issues</strong>: Number of journal issues created
+</li>
+<li><strong>Published Issues</strong>: Number of issues with "published" status
+</li>
+<li><strong>Total Submissions</strong>: Number of manuscript submissions
+</li>
+<li><strong>Pending Submissions</strong>: Submissions awaiting review
+</li>
+<li><strong>Total Authors</strong>: Number of registered authors
+</li>
+<li><strong>Total Categories</strong>: Number of article categories
+</li>
+
+<h3>Quick Actions
+</h3>
+
+The dashboard includes quick action buttons for common tasks:
+
+<li><strong>Create Article</strong>: Add a new article to the journal
+</li>
+<li><strong>Create Issue</strong>: Publish a new journal issue
+</li>
+<li><strong>Review Submissions</strong>: Manage manuscript submissions
+</li>
+<li><strong>Add Category</strong>: Create new article categories
+</li>
+<li><strong>Manage Users</strong>: View and manage user accounts
+</li>
+<li><strong>Editorial Board</strong>: Manage editorial team members
+</li>
+<li><strong>Send Emails</strong>: Send individual or bulk emails
+</li>
+<li><strong>Export Reports</strong>: Generate Excel reports
+</li>
+
+<h3>Recent Activity
+</h3>
+
+View the latest:
+<li><strong>Articles</strong>: Recently created or updated articles
+</li>
+<li><strong>Submissions</strong>: New manuscript submissions
+</li>
+<li><strong>Issues</strong>: Recently published issues
+</li>
+
+---
+
+<h2>Article Management
+</h2>
+
+<h3>Creating a New Article
+</h3>
+
+<li><strong>Navigate to Articles</strong>
+</li>
+   - Click "Articles" in the sidebar
+   - Click "Create Article" button
+
+<li><strong>Fill Article Information</strong>
+</li>
+   - <strong>Title</strong>: Article title (required)
+   - <strong>Abstract</strong>: Article abstract (required)
+   - <strong>Keywords</strong>: Comma-separated keywords
+   - <strong>Content</strong>: Full article content (optional)
+
+<li><strong>Assign Authors</strong>
+</li>
+   - Select existing authors from the dropdown
+   - Use "Add Author" to create new author accounts
+   - Designate a corresponding author
+
+<li><strong>Publication Details</strong>
+</li>
+   - <strong>Category</strong>: Select article category
+   - <strong>Issue</strong>: Assign to specific issue (optional)
+   - <strong>Status</strong>: Draft, Under Review, or Published
+   - <strong>DOI</strong>: Digital Object Identifier (optional)
+   - <strong>Page Numbers</strong>: Start and end page numbers
+   - <strong>Publication Date</strong>: When article was published
+
+<li><strong>Upload Files</strong>
+</li>
+   - <strong>PDF File</strong>: Article PDF (max 10MB)
+   - <strong>Cover Image</strong>: Article cover image (max 2MB)
+
+<li><strong>Save Article</strong>
+</li>
+   - Click "Create Article" to save
+
+<h3>Editing an Article
+</h3>
+
+<li><strong>Find the Article</strong>
+</li>
+   - Go to Articles list
+   - Click "Edit" button next to the article
+
+<li><strong>Make Changes</strong>
+</li>
+   - Update any field as needed
+   - Upload new files if required
+
+<li><strong>Save Changes</strong>
+</li>
+   - Click "Update Article" to save
+
+<h3>Article Status Management
+</h3>
+
+<li><strong>Draft</strong>: Article is being prepared
+</li>
+<li><strong>Under Review</strong>: Article is being peer-reviewed
+</li>
+<li><strong>Published</strong>: Article is live on the website
+</li>
+
+<h3>Article Features
+</h3>
+
+<li><strong>Author Management</strong>: Add/remove authors, set corresponding author
+</li>
+<li><strong>File Management</strong>: Upload PDF and cover images
+</li>
+<li><strong>Metadata</strong>: DOI, page numbers, publication date
+</li>
+<li><strong>SEO</strong>: Keywords and descriptions for search engines
+</li>
+
+---
+
+<h2>Issue Management
+</h2>
+
+<h3>Creating a New Issue
+</h3>
+
+<li><strong>Navigate to Issues</strong>
+</li>
+   - Click "Issues" in the sidebar
+   - Click "Create Issue" button
+
+<li><strong>Fill Issue Information</strong>
+</li>
+   - <strong>Volume</strong>: Issue volume number
+   - <strong>Issue Number</strong>: Issue number within the volume
+   - <strong>Title</strong>: Issue title
+   - <strong>Description</strong>: Issue description (optional)
+   - <strong>Publication Date</strong>: When issue was published
+   - <strong>Status</strong>: Draft or Published
+
+<li><strong>Upload Files</strong>
+</li>
+   - <strong>Cover Image</strong>: Issue cover image (max 2MB)
+   - <strong>PDF File</strong>: Complete issue PDF (max 10MB)
+
+<li><strong>Save Issue</strong>
+</li>
+   - Click "Create Issue" to save
+
+<h3>Managing Issue Content
+</h3>
+
+<li><strong>Add Articles to Issue</strong>
+</li>
+   - Edit individual articles
+   - Select the issue from the dropdown
+   - Save the article
+
+<li><strong>Issue Status</strong>
+</li>
+   - <strong>Draft</strong>: Issue is being prepared
+   - <strong>Published</strong>: Issue is live on the website
+
+<h3>Issue Features
+</h3>
+
+<li><strong>Volume/Issue Numbering</strong>: Automatic slug generation
+</li>
+<li><strong>Cover Images</strong>: Visual representation of issues
+</li>
+<li><strong>PDF Compilation</strong>: Complete issue as single PDF
+</li>
+<li><strong>Article Association</strong>: Link articles to specific issues
+</li>
+
+---
+
+<h2>Submission Management
+</h2>
+
+<h3>Viewing Submissions
+</h3>
+
+<li><strong>Access Submissions</strong>
+</li>
+   - Click "Submissions" in the sidebar
+   - View all manuscript submissions
+
+<li><strong>Submission Status</strong>
+</li>
+   - <strong>Submitted</strong>: New submission awaiting review
+   - <strong>Under Review</strong>: Currently being peer-reviewed
+   - <strong>Accepted</strong>: Manuscript accepted for publication
+   - <strong>Rejected</strong>: Manuscript not accepted
+
+<h3>Submission Details
+</h3>
+
+Each submission includes:
+<li><strong>Title</strong>: Manuscript title
+</li>
+<li><strong>Abstract</strong>: Manuscript abstract
+</li>
+<li><strong>Keywords</strong>: Research keywords
+</li>
+<li><strong>Author</strong>: Submitting author
+</li>
+<li><strong>Category</strong>: Research category
+</li>
+<li><strong>Files</strong>: Manuscript and supplementary files
+</li>
+<li><strong>Submission Date</strong>: When submitted
+</li>
+<li><strong>Review Deadline</strong>: Target review completion date
+</li>
+
+<h3>Processing Submissions
+</h3>
+
+<li><strong>Initial Review</strong>
+</li>
+   - Review submission quality
+   - Check file completeness
+   - Assign to appropriate category
+
+<li><strong>Status Updates</strong>
+</li>
+   - Change status as submission progresses
+   - Add editor comments
+   - Set review deadlines
+
+---
+
+<h2>Reviewer Management
+</h2>
+
+<h3>Assigning Reviewers
+</h3>
+
+<li><strong>Access Submission</strong>
+</li>
+   - Go to Submissions
+   - Click "Edit" on the submission
+   - Scroll to "Reviewer Management" section
+
+<li><strong>Suggested Reviewers</strong>
+</li>
+   - View suggested reviewers from authors
+   - Check if suggested reviewers exist as users
+   - Assign existing reviewers directly
+   - Create new reviewer accounts for suggested reviewers
+
+<li><strong>Bulk Assignment</strong>
+</li>
+   - Use "Assign All Reviewers" to assign all suggested reviewers
+   - Use "Select Specific Reviewers" for custom selection
+   - Search and filter available reviewers
+
+<h3>Reviewer Assignment Process
+</h3>
+
+<li><strong>Individual Assignment</strong>
+</li>
+   - Click "Assign Reviewer" for existing users
+   - Click "Create & Assign Reviewer" for new accounts
+   - System automatically sends invitation emails
+
+<li><strong>Bulk Assignment</strong>
+</li>
+   - Select multiple reviewers from dropdown
+   - Choose from suggested reviewers and existing reviewers
+   - Click "Assign Selected Reviewers"
+   - System creates accounts and sends emails
+
+<li><strong>Email Notifications</strong>
+</li>
+   - Automatic invitation emails sent to all assigned reviewers
+   - New accounts receive login credentials
+   - Existing reviewers receive assignment notifications
+
+<h3>Managing Reviewers
+</h3>
+
+<li><strong>Unassign Reviewers</strong>: Remove reviewers from submissions
+</li>
+<li><strong>Send Invitations</strong>: Manually resend invitation emails
+</li>
+<li><strong>Reviewer Status</strong>: Track invitation and response status
+</li>
+
+<h3>Reviewer Features
+</h3>
+
+<li><strong>Automatic Email Sending</strong>: Invitations sent when reviewers assigned
+</li>
+<li><strong>Account Creation</strong>: New reviewer accounts created automatically
+</li>
+<li><strong>Password Generation</strong>: Random passwords for new accounts
+</li>
+<li><strong>Email Templates</strong>: Professional invitation emails
+</li>
+
+---
+
+<h2>Author Management
+</h2>
+
+<h3>Managing Authors
+</h3>
+
+<li><strong>Access Authors</strong>
+</li>
+   - Click "Authors" in the sidebar
+   - View all registered authors
+
+<li><strong>Author Information</strong>
+</li>
+   - <strong>Name</strong>: Author's full name
+   - <strong>Email</strong>: Contact email
+   - <strong>Affiliation</strong>: Institution or organization
+   - <strong>Country</strong>: Author's country
+   - <strong>Bio</strong>: Author biography
+   - <strong>ORCID</strong>: ORCID identifier
+   - <strong>Profile Image</strong>: Author photo
+
+<h3>Creating New Authors
+</h3>
+
+<li><strong>Manual Creation</strong>
+</li>
+   - Click "Create Author" button
+   - Fill in author details
+   - Upload profile image (optional)
+   - Save author
+
+<li><strong>From Article Creation</strong>
+</li>
+   - When creating articles
+   - Use "Add Author" button
+   - Create author account on-the-fly
+
+<h3>Author Features
+</h3>
+
+<li><strong>Profile Management</strong>: Complete author profiles
+</li>
+<li><strong>Article Association</strong>: Link authors to articles
+</li>
+<li><strong>Corresponding Author</strong>: Designate primary contact
+</li>
+<li><strong>Author Order</strong>: Set author order in publications
+</li>
+
+---
+
+<h2>Category Management
+</h2>
+
+<h3>Managing Categories
+</h3>
+
+<li><strong>Access Categories</strong>
+</li>
+   - Click "Categories" in the sidebar
+   - View all article categories
+
+<li><strong>Category Information</strong>
+</li>
+   - <strong>Name</strong>: Category name
+   - <strong>Slug</strong>: URL-friendly identifier
+   - <strong>Description</strong>: Category description
+   - <strong>Color</strong>: Category color for visual identification
+   - <strong>Status</strong>: Active or inactive
+
+<h3>Creating Categories
+</h3>
+
+<li><strong>Click "Create Category"</strong>
+</li>
+<li><strong>Fill Category Details</strong>
+</li>
+   - <strong>Name</strong>: Descriptive category name
+   - <strong>Slug</strong>: URL identifier (auto-generated)
+   - <strong>Description</strong>: Category description
+   - <strong>Color</strong>: Choose color for visual identification
+   - <strong>Active</strong>: Enable/disable category
+
+<li><strong>Save Category</strong>
+</li>
+
+<h3>Category Features
+</h3>
+
+<li><strong>Visual Organization</strong>: Color-coded categories
+</li>
+<li><strong>URL-Friendly Slugs</strong>: SEO-optimized URLs
+</li>
+<li><strong>Article Association</strong>: Link articles to categories
+</li>
+<li><strong>Status Management</strong>: Enable/disable categories
+</li>
+
+---
+
+<h2>User Management
+</h2>
+
+<h3>Managing Users
+</h3>
+
+<li><strong>Access Users</strong>
+</li>
+   - Click "Users" in the sidebar
+   - View all system users
+
+<li><strong>User Roles</strong>
+</li>
+   - <strong>Admin</strong>: Full system access
+   - <strong>Editor</strong>: Editorial management access
+   - <strong>Reviewer</strong>: Peer review access
+   - <strong>Author</strong>: Article submission access
+
+<h3>Creating Users
+</h3>
+
+<li><strong>Click "Create User"</strong>
+</li>
+<li><strong>Fill User Details</strong>
+</li>
+   - <strong>Name</strong>: User's full name
+   - <strong>Email</strong>: Unique email address
+   - <strong>Role</strong>: User role in system
+   - <strong>Password</strong>: Secure password
+   - <strong>Confirm Password</strong>: Password confirmation
+
+<li><strong>Save User</strong>
+</li>
+
+<h3>User Features
+</h3>
+
+<li><strong>Role-Based Access</strong>: Different permissions per role
+</li>
+<li><strong>Search and Filter</strong>: Find users quickly
+</li>
+<li><strong>Profile Management</strong>: Update user information
+</li>
+<li><strong>Account Status</strong>: Enable/disable accounts
+</li>
+
+---
+
+<h2>Editorial Board Management
+</h2>
+
+<h3>Managing Editorial Board
+</h3>
+
+<li><strong>Access Editorial Board</strong>
+</li>
+   - Click "Editorial Board" in the sidebar
+   - View all editorial team members
+
+<li><strong>Member Information</strong>
+</li>
+   - <strong>Name</strong>: Member's full name
+   - <strong>Affiliation</strong>: Institution or organization
+   - <strong>Country</strong>: Member's country
+   - <strong>Role</strong>: Editorial role (Editor-in-Chief, Associate Editor, etc.)
+   - <strong>Specialization</strong>: Research specialization
+   - <strong>Contact Information</strong>: Email and links
+   - <strong>Bio</strong>: Member biography
+   - <strong>Profile Image</strong>: Member photo
+
+<h3>Adding Board Members
+</h3>
+
+<li><strong>Click "Create Member"</strong>
+</li>
+<li><strong>Fill Member Details</strong>
+</li>
+   - <strong>Name</strong>: Member's full name
+   - <strong>Affiliation</strong>: Institution
+   - <strong>Country</strong>: Member's country
+   - <strong>Role</strong>: Editorial role
+   - <strong>Specialization</strong>: Research area
+   - <strong>Email</strong>: Contact email
+   - <strong>Links</strong>: ORCID, Scopus, Website links
+   - <strong>Bio</strong>: Member biography
+   - <strong>Profile Image</strong>: Member photo
+
+<li><strong>Save Member</strong>
+</li>
+
+<h3>Editorial Board Features
+</h3>
+
+<li><strong>Role Management</strong>: Different editorial roles
+</li>
+<li><strong>Contact Information</strong>: Multiple contact methods
+</li>
+<li><strong>Professional Links</strong>: ORCID, Scopus, Website
+</li>
+<li><strong>Sort Order</strong>: Customize display order
+</li>
+<li><strong>Profile Images</strong>: Visual representation
+</li>
+
+---
+
+<h2>Contact Management
+</h2>
+
+<h3>Managing Contacts
+</h3>
+
+<li><strong>Access Contacts</strong>
+</li>
+   - Click "Contacts" in the sidebar
+   - View all reader inquiries
+
+<li><strong>Contact Information</strong>
+</li>
+   - <strong>Name</strong>: Contact person's name
+   - <strong>Email</strong>: Contact email
+   - <strong>Subject</strong>: Inquiry subject
+   - <strong>Message</strong>: Inquiry content
+   - <strong>Status</strong>: Processing status
+   - <strong>Date</strong>: Submission date
+
+<h3>Responding to Contacts
+</h3>
+
+<li><strong>View Contact</strong>
+</li>
+   - Click on contact to view details
+   - Read the inquiry message
+
+<li><strong>Create Answer</strong>
+</li>
+   - Click "Create Answer"
+   - Write response message
+   - Update contact status
+
+<li><strong>Send Response</strong>
+</li>
+   - System automatically sends email response
+   - Updates contact status
+
+<h3>Contact Features
+</h3>
+
+<li><strong>Status Tracking</strong>: Track inquiry processing
+</li>
+<li><strong>Email Responses</strong>: Automatic email notifications
+</li>
+<li><strong>Answer History</strong>: View all responses
+</li>
+<li><strong>Status Updates</strong>: Mark as answered, completed, etc.
+</li>
+
+---
+
+<h2>Email System
+</h2>
+
+<h3>Overview
+</h3>
+
+The International Journal of Intelligent Management and Data Systems system includes a comprehensive email management system for communicating with users, reviewers, and authors. The email system supports both individual and bulk email operations.
+
+<h3>Email Management Features
+</h3>
+
+<li><strong>Individual Emails</strong>: Send personalized emails to specific users
+</li>
+<li><strong>Bulk Emails</strong>: Send mass emails to multiple users
+</li>
+<li><strong>Email Templates</strong>: Pre-configured templates for common communications
+</li>
+<li><strong>Email History</strong>: Track all sent emails
+</li>
+<li><strong>Email Status</strong>: Monitor delivery and read status
+
+<h3>Accessing Email System
+</h3>
+
+<li><strong>Navigate to Email</strong>
+</li>
+   - Click "Email" in the sidebar navigation
+   - Access email management dashboard
+
+<h3>Sending Individual Emails
+</h3>
+
+<li><strong>Select Recipient</strong>
+</li>
+   - Choose from user list (Authors, Reviewers, Editors)
+   - Search users by name or email
+   - Select multiple recipients if needed
+
+<li><strong>Compose Email</strong>
+</li>
+   - <strong>Subject</strong>: Email subject line
+   - <strong>Message</strong>: Email content (supports HTML formatting)
+   - <strong>Attachments</strong>: Add files if needed (optional)
+
+<li><strong>Email Templates</strong>
+</li>
+   - <strong>Reviewer Invitation</strong>: Standard reviewer invitation template
+   - <strong>Submission Confirmation</strong>: Confirmation of manuscript submission
+   - <strong>Review Assignment</strong>: Notification of review assignment
+   - <strong>Custom Template</strong>: Create personalized templates
+
+<li><strong>Send Email</strong>
+</li>
+   - Review email content
+   - Click "Send Email" to deliver
+
+<h3>Bulk Email Operations
+</h3>
+
+<li><strong>Select User Group</strong>
+</li>
+   - <strong>All Authors</strong>: Send to all registered authors
+   - <strong>All Reviewers</strong>: Send to all reviewers
+   - <strong>All Users</strong>: Send to all system users
+   - <strong>Custom Selection</strong>: Select specific users
+
+<li><strong>Bulk Email Features</strong>
+</li>
+   - <strong>Personalization</strong>: Use recipient names in emails
+   - <strong>Scheduling</strong>: Schedule emails for later delivery
+   - <strong>Tracking</strong>: Monitor delivery status
+   - <strong>Unsubscribe</strong>: Include unsubscribe options
+
+<h3>Email Templates
+</h3>
+
+<li><strong>Reviewer Invitation Template</strong>
+</li>
+   - Automatic invitation for new reviewer assignments
+   - Includes submission details and review deadline
+   - Login credentials for new reviewers
+
+<li><strong>Submission Confirmation Template</strong>
+</li>
+   - Confirmation of manuscript submission
+   - Submission ID and tracking information
+   - Next steps in the review process
+
+<li><strong>Review Assignment Template</strong>
+</li>
+   - Notification of review assignment
+   - Manuscript details and review instructions
+   - Access to review dashboard
+
+<li><strong>Custom Templates</strong>
+</li>
+   - Create and save custom email templates
+   - Use variables for personalization
+   - Reuse templates for similar communications
+
+<h3>Email History and Tracking
+</h3>
+
+<li><strong>Sent Emails</strong>
+</li>
+   - View all sent emails
+   - Track delivery status
+   - Monitor read receipts
+
+<li><strong>Email Analytics</strong>
+</li>
+   - Delivery rates
+   - Open rates
+   - Click-through rates
+   - Bounce rates
+
+<h3>Email Configuration
+</h3>
+
+<li><strong>SMTP Settings</strong>
+</li>
+   - Configure SMTP server settings
+   - Set up authentication
+   - Test email configuration
+
+<li><strong>Email Limits</strong>
+</li>
+   - Daily email sending limits
+   - Rate limiting to prevent spam
+   - Bounce handling
+
+---
+
+<h2>Export Functionality
+</h2>
+
+<h3>Overview
+</h3>
+
+The International Journal of Intelligent Management and Data Systems system provides comprehensive export functionality to generate Excel reports for various data sets. This feature allows administrators to extract and analyze journal data for reporting and analysis purposes.
+
+<h3>Available Export Options
+</h3>
+
+<li><strong>Articles Export</strong>: Export all articles with metadata
+</li>
+<li><strong>Submissions Export</strong>: Export submission data and status
+</li>
+<li><strong>Users Export</strong>: Export user information and roles
+</li>
+<li><strong>Reviewer Assignments Export</strong>: Export reviewer assignment data
+</li>
+<li><strong>Contact Inquiries Export</strong>: Export contact form submissions
+</li>
+<li><strong>Editorial Board Export</strong>: Export editorial team information
+
+<h3>Accessing Export Features
+</h3>
+
+<li><strong>Navigate to Export</strong>
+</li>
+   - Click "Export" in the sidebar navigation
+   - Access export management dashboard
+
+<h3>Exporting Articles
+</h3>
+
+<li><strong>Select Export Type</strong>
+</li>
+   - <strong>All Articles</strong>: Export complete article database
+   - <strong>Published Articles</strong>: Export only published articles
+   - <strong>Articles by Date Range</strong>: Export articles within specific dates
+   - <strong>Articles by Category</strong>: Export articles by category
+
+<li><strong>Export Fields</strong>
+</li>
+   - <strong>Basic Information</strong>: Title, abstract, keywords
+   - <strong>Author Information</strong>: Author names, affiliations, emails
+   - <strong>Publication Details</strong>: DOI, page numbers, publication date
+   - <strong>Status Information</strong>: Article status, review status
+   - <strong>File Information</strong>: PDF file names, cover images
+
+<li><strong>Generate Export</strong>
+</li>
+   - Select desired fields
+   - Choose date range if applicable
+   - Click "Export to Excel"
+   - Download generated file
+
+<h3>Exporting Submissions
+</h3>
+
+<li><strong>Submission Data</strong>
+</li>
+   - <strong>Submission Details</strong>: Title, abstract, keywords
+   - <strong>Author Information</strong>: Submitting author details
+   - <strong>Review Status</strong>: Current review status
+   - <strong>Reviewer Assignments</strong>: Assigned reviewers
+   - <strong>Timeline</strong>: Submission and review dates
+
+<li><strong>Filter Options</strong>
+</li>
+   - <strong>By Status</strong>: Submitted, Under Review, Accepted, Rejected
+   - <strong>By Date Range</strong>: Submissions within specific period
+   - <strong>By Category</strong>: Submissions by research category
+   - <strong>By Reviewer</strong>: Submissions assigned to specific reviewers
+
+<h3>Exporting User Data
+</h3>
+
+<li><strong>User Information</strong>
+</li>
+   - <strong>Basic Details</strong>: Name, email, role
+   - <strong>Profile Information</strong>: Affiliation, country, bio
+   - <strong>Activity Data</strong>: Registration date, last login
+   - <strong>Article Associations</strong>: Articles authored or reviewed
+
+<li><strong>User Categories</strong>
+</li>
+   - <strong>All Users</strong>: Complete user database
+   - <strong>Authors Only</strong>: Users with author role
+   - <strong>Reviewers Only</strong>: Users with reviewer role
+   - <strong>Editors Only</strong>: Users with editor role
+
+<h3>Export File Format
+</h3>
+
+<li><strong>Excel Format (.xlsx)</strong>
+</li>
+   - Compatible with Microsoft Excel and Google Sheets
+   - Multiple worksheets for different data types
+   - Formatted headers and data organization
+   - Auto-sized columns for readability
+
+<li><strong>File Structure</strong>
+</li>
+   - <strong>Summary Sheet</strong>: Overview of exported data
+   - <strong>Data Sheets</strong>: Detailed data in separate worksheets
+   - <strong>Metadata Sheet</strong>: Export information and filters used
+
+<h3>Export Features
+</h3>
+
+<li><strong>Filtering</strong>
+</li>
+   - Apply filters before export
+   - Date range selection
+   - Status-based filtering
+   - Category-based filtering
+
+<li><strong>Customization</strong>
+</li>
+   - Select specific fields to export
+   - Choose data format
+   - Set file naming conventions
+
+<li><strong>Scheduling</strong>
+</li>
+   - Schedule regular exports
+   - Automated report generation
+   - Email delivery of reports
+
+<h3>Data Privacy and Security
+</h3>
+
+<li><strong>Data Protection</strong>
+</li>
+   - Secure export generation
+   - Temporary file storage
+   - Automatic file cleanup
+   - Access logging
+
+<li><strong>Export Permissions</strong>
+</li>
+   - Role-based export access
+   - Audit trail for exports
+   - Export approval workflow
+
+---
+
+<h2>System Configuration
+</h2>
+
+<h3>Email Configuration
+</h3>
+
+The system sends automatic emails for:
+<li>Reviewer invitations
+</li>
+<li>Contact responses
+</li>
+<li>User notifications
+</li>
+
+<strong>Required Environment Variables:</strong>
+<pre><code>env
+MAIL_MAILER=smtp
+MAIL_HOST=your-smtp-host
+MAIL_PORT=587
+MAIL_USERNAME=your-email@domain.com
+MAIL_PASSWORD=your-email-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=noreply@ijimds.com
+MAIL_FROM_NAME="International Journal of Intelligent Management and Data Systems Editorial Team"
+</code></pre>
+
+<h3>File Upload Settings
+</h3>
+
+<li><strong>Article PDFs</strong>: Maximum 10MB
+</li>
+<li><strong>Cover Images</strong>: Maximum 2MB
+</li>
+<li><strong>Profile Images</strong>: Maximum 2MB
+</li>
+<li><strong>Issue PDFs</strong>: Maximum 10MB
+</li>
+
+<h3>Security Features
+</h3>
+
+<li><strong>Role-Based Access</strong>: Different permissions per user role
+</li>
+<li><strong>Password Security</strong>: Secure password hashing
+</li>
+<li><strong>Session Management</strong>: Secure login sessions
+</li>
+<li><strong>File Validation</strong>: Secure file upload validation
+</li>
+
+---
+
+<h2>Troubleshooting
+</h2>
+
+<h3>Common Issues
+</h3>
+
+<li><strong>Login Problems</strong>
+</li>
+   - Verify email and password
+   - Check if account is active
+   - Clear browser cache and cookies
+
+<li><strong>Email Not Sending</strong>
+</li>
+   - Check mail configuration in .env file
+   - Verify SMTP credentials
+   - Check Laravel logs for errors
+
+<li><strong>File Upload Issues</strong>
+</li>
+   - Check file size limits
+   - Verify file format is supported
+   - Check server upload settings
+
+<li><strong>Page Loading Issues</strong>
+</li>
+   - Clear browser cache
+   - Check internet connection
+   - Try different browser
+
+<h3>Getting Help
+</h3>
+
+<li><strong>Check Logs</strong>
+</li>
+   - Laravel logs: <code>storage/logs/laravel.log</code>
+   - Error logs: Check server error logs
+
+<li><strong>Test Commands</strong>
+</li>
+   - Test email: <code>php artisan test:reviewer-invitation-email {submission_id} {email}</code>
+   - Clear cache: <code>php artisan config:cache</code>
+
+<li><strong>Contact Support</strong>
+</li>
+   - Check system documentation
+   - Contact technical support team
+
+<h3>Best Practices
+</h3>
+
+<li><strong>Regular Backups</strong>
+</li>
+   - Backup database regularly
+   - Backup uploaded files
+   - Test backup restoration
+
+<li><strong>User Management</strong>
+</li>
+   - Use strong passwords
+   - Regularly review user accounts
+   - Remove inactive accounts
+
+<li><strong>Content Management</strong>
+</li>
+   - Review submissions regularly
+   - Update article status promptly
+   - Maintain editorial standards
+
+<li><strong>System Maintenance</strong>
+</li>
+   - Keep system updated
+   - Monitor system performance
+   - Regular security reviews
+
+---
+
+<h2>Quick Reference
+</h2>
+
+<h3>Keyboard Shortcuts
+</h3>
+<li><strong>Ctrl+S</strong>: Save (in forms)
+</li>
+<li><strong>Ctrl+Enter</strong>: Submit forms
+</li>
+<li><strong>Escape</strong>: Close modals
+</li>
+
+<h3>Common Actions
+</h3>
+<li><strong>Create Article</strong>: Dashboard → Articles → Create Article
+</li>
+<li><strong>Assign Reviewers</strong>: Submissions → Edit → Reviewer Management
+</li>
+<li><strong>Manage Users</strong>: Users → View/Edit/Create
+</li>
+<li><strong>Handle Contacts</strong>: Contacts → View → Create Answer
+</li>
+<li><strong>Send Emails</strong>: Email → Compose → Send Individual/Bulk
+</li>
+<li><strong>Export Data</strong>: Export → Select Data Type → Generate Excel
+</li>
+
+<h3>Status Meanings
+</h3>
+<li><strong>Draft</strong>: Work in progress
+</li>
+<li><strong>Under Review</strong>: Being peer-reviewed
+</li>
+<li><strong>Published</strong>: Live on website
+</li>
+<li><strong>Submitted</strong>: New submission
+</li>
+<li><strong>Accepted</strong>: Approved for publication
+</li>
+<li><strong>Rejected</strong>: Not accepted
+</li></ul>
+
+---
+
+<em>This guide covers the essential features of the International Journal of Intelligent Management and Data Systems Admin Panel. For additional support or questions, please contact the technical support team.</em>
+
+<strong>Version</strong>: 1.0  
+<strong>Last Updated</strong>: December 2024  
+<strong>System</strong>: International Journal of Intelligent Management and Data Systems Journal Management System </p>
+    
+    <div class="footer">
+        <p><strong>International Journal of Intelligent Management and Data Systems Journal Management System - Admin User Guide</strong></p>
+        <p>Version 1.1 | Generated on July 12, 2025</p>
+        <p>Includes Email System and Export Functionality | For technical support, contact the development team</p>
+    </div>
+</body>
+</html>

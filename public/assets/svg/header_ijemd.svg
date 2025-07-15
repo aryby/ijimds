@@ -1,0 +1,60 @@
+<svg width="100%" height="300" viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gradient background -->
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ff4500;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b0000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff8c00;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow3" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background with grid and data overlay -->
+  <rect width="1200" height="300" fill="url(#grad3)"/>
+  <g id="grid-overlay" opacity="0.2">
+    <path d="M10 10 H1190 M10 50 H1190 M10 100 H1190 M10 150 H1190 M10 200 H1190 M10 250 H1190" stroke="#fff" stroke-width="0.5"/>
+    <path d="M10 10 V290 M50 10 V290 M100 10 V290 M150 10 V290 M200 10 V290" stroke="#fff" stroke-width="0.5"/>
+    <g transform="translate(50, 20)">
+      <rect x="0" y="0" width="20" height="20" fill="#ff4500" opacity="0.7"/>
+      <text x="25" y="15" font-size="12" fill="#fff">99%</text>
+      <path d="M60 0 L80 20" stroke="#fff" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- Central globe with dynamic lines -->
+  <circle cx="600" cy="150" r="80" fill="#ff8c00" opacity="0.8">
+    <animate attributeName="r" values="80;85;80" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <g transform="translate(560, 110)">
+    <path d="M0 0 L40 40 M0 40 L40 0" stroke="#fff" stroke-width="2" opacity="0.6"/>
+    <path d="M20 -20 L20 60" stroke="#fff" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- Title and details -->
+  <text x="300" y="90" font-family="Arial, sans-serif" font-size="40" fill="#fff" filter="url(#glow3)">
+    INTERNATIONAL JOURNAL OF
+  </text>
+  <text x="350" y="140" font-family="Arial, sans-serif" font-size="40" fill="#fff" filter="url(#glow3)">
+    ECONOMIC AND MANAGEMENT DECISIONS
+  </text>
+
+  <text x="300" y="230" font-family="Arial, sans-serif" font-size="16" fill="#fff" opacity="0.9">
+    ISSN: 3009-576X | DOI: https://doi.org/10.62241/ijimds...
+  </text>
+
+  <!-- Abstract grid pattern -->
+  <g id="abstract-grid" transform="translate(0, 250)">
+    <rect x="0" y="0" width="1200" height="50" fill="#ffff00" opacity="0.3"/>
+    <g transform="translate(10, -10)">
+      <rect x="0" y="0" width="15" height="15" fill="#ff4500"/>
+      <rect x="20" y="0" width="15" height="15" fill="#00ff00"/>
+      <rect x="40" y="0" width="15" height="15" fill="#0000ff"/>
+    </g>
+  </g>
+</svg>
