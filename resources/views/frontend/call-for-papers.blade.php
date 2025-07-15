@@ -30,18 +30,24 @@
 
             <section class="homepage_about">
                 <h2>Call for Papers</h2>
-                <p>The International Journal of Intelligent Management and Data Systems  (IJIMDS) invites submissions of original research articles, review papers, and case studies focusing on the following areas:</p>
+                <p>The International Journal of Intelligent Management and Data Systems invites submissions of original research articles, review papers, and case studies focusing on the following areas:</p>
                 
                 <p>We welcome submissions in, but not limited to, the following fields:</p>
                 
                 <ul>
-                    <li>Accounting, Control, and Auditing</li>
-                    <li>Financial Markets and Institutions</li>
-                    <li>Banking and Financial Services</li>
+                    <li>Data Management and Analytics</li>
+                    <li>Information Systems and Digital Infrastructure</li>
+                    <li>Digital Transformation and Innovation</li>
+                    <li>Knowledge Management and Organizational Learning</li>
+                    <li>Artificial Intelligence for Information Management</li>
+                    <li>Business Intelligence and Decision Support Systems</li>
+                    <li>Social and Organizational Aspects of Information Use</li>
+                    <li>Information Policy and Governance</li>
+                    <li>Operations and Process Management</li>
+                    <li>Consumer Behavior and Marketing Information Systems</li>
+                    <li>Sustainability in Information Management</li>
+                    <li>Societal Impacts of Information Management</li>
                     <li>Behavioral Economics and Behavioral Finance</li>
-                    <li>Business Intelligence and Data Analytics</li>
-                    <li>Corporate Finance and Investment Strategies</li>
-                    <li>Corporate Social Responsibility (CSR) and Sustainability</li>
                     <li>Derivatives and Structured Financial Products</li>
                     <li>Economic Theory and Applications</li>
                     <li>Entrepreneurship and Business Innovation</li>
@@ -49,14 +55,23 @@
                     <li>Human Resource Management and Organizational Behavior</li>
                     <li>Insurance Markets and Risk Coverage</li>
                     <li>International Economics and Global Trade</li>
-                    <li>International Finance and Cross-Border Investment</li>
-                    <li>Islamic Finance and Ethical Investment</li>
                     <li>Strategic Management and Leadership</li>
                     <li>Market Finance and Capital Markets</li>
                     <li>Marketing Strategies and Consumer Behavior</li>
                     <li>Risk Assessment and Risk Management</li>
                     <li>Artificial Intelligence & Emerging Technologies in economic and management</li>
-                                </ul>
+                </ul>
+
+                <div class="mt-4">
+                    <h3>Submit Your Article</h3>
+                    <p>We invite researchers, academics, and professionals to submit their original and high-quality manuscripts to the International Journal of Intelligent Management and Data Systems. The manuscripts should be submitted by clicking the following link to our journal Submission Portal:</p>
+                    
+                    <div class="text-center mt-3">
+                        <a href="{{ route('register') }}" class="button-home">
+                            Submit your article Now!
+                        </a>
+                    </div>
+                </div>
             </section>
 
         </div><!-- .page -->
@@ -64,6 +79,6 @@
     </div><!-- ijmed_cnt_main -->
 
     @include('components.landing-sidebar')
-                        </div>
+</div>
                         
 @endsection 

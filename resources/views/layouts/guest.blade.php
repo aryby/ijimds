@@ -165,7 +165,7 @@
         </div>
 
         <!-- Site title at the bottom -->
-        <div class="container_imejd">
+        {{-- <div class="container_imejd">
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <h2 class="mx-auto" style="font-size: 40px">
@@ -173,7 +173,7 @@
                     </h2>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </section>
 
     <!-- Navigation -->

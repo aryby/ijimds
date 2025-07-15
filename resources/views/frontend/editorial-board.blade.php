@@ -63,89 +63,106 @@
         <div class="page">
             <h1 class="page_title">EDITORIAL BOARD</h1>
 
-            @if($editorInChief)
+            <!-- Editor-in-Chief -->
             <p><em><strong>
                 <hr class="hr-text" data-content="Editor-in-Chief">
                 </strong></em></p>
             <p>
-                <strong>{{ $editorInChief->name }}
-                    <!-- @if($editorInChief->orcid_link)
-                    <a href="{{ $editorInChief->orcid_link }}" target="_blank">
-                        <i class="fab fa-orcid"></i> ORCID
-                    </a>
-                    @endif -->
-                    @if($editorInChief->scopus_link)
-                    &nbsp;<a href="{{ $editorInChief->scopus_link }}" target="_blank">Scopus</a>&nbsp;
-                    @endif
-                    @if($editorInChief->website_link)
-                    &nbsp;<a href="{{ $editorInChief->website_link }}" target="_blank">Website</a>&nbsp;
-                    @endif
+                <strong>Nassera Habbat
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
                 </strong><br>
-                {{ $editorInChief->full_affiliation }}<br>
-
-                @if($editorInChief->email)
-                <strong>E-mail:</strong> <a href="mailto:{{ $editorInChief->email }}">{{ $editorInChief->email }}</a>
-                @endif
+                Hassan I University of Settat, Morocco<br>
+                <strong>E-mail:</strong> <a href="mailto:editorial@ijimds.org">editorial@ijimds.org</a>
             </p>
 
-            @endif
-            @if($associateEditors && $associateEditors->count() > 0)
+            <!-- Associate Editor -->
             <hr class="hr-text mt-5" data-content="Associate Editor">
-            @foreach($associateEditors as $associateEditor)
             <p>
-                <strong>{{ $associateEditor->name }}
-                    <!-- @if($associateEditor->orcid_link)
-                    <a href="{{ $associateEditor->orcid_link }}" target="_blank">
-                        <i class="fab fa-orcid"></i> ORCID
-                    </a>
-                    @endif -->
-                    @if($associateEditor->scopus_link)
-                    &nbsp;<a href="{{ $associateEditor->scopus_link }}" target="_blank">Scopus</a>&nbsp;
-                    @endif
-                    @if($associateEditor->website_link)
-                    &nbsp;<a href="{{ $associateEditor->website_link }}" target="_blank">Website</a>&nbsp;
-                    @endif
+                <strong>Hicham Nouri
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
                 </strong><br>
-                {{ $associateEditor->full_affiliation }}<br>
-                @if($associateEditor->specialization)
-                <strong>Research Areas:</strong> {{ $associateEditor->specialization }}
-                @endif
+                Hassan II University of Casablanca, Morocco<br>
             </p>
-            @endforeach
-            @endif
-            @if($boardMembers && $boardMembers->count() > 0)
-            <hr class="hr-text mt-5 mb-0" data-content="Editorial Board Members">
-            @foreach($boardMembers as $member)
-            <p>
-                <strong>{{ $member->name }}
-                    <!-- @if($member->orcid_link)
-                    <a href="{{ $member->orcid_link }}" target="_blank">
-                        <i class="fab fa-orcid"></i> ORCID
-                    </a>
-                    @endif -->
-                    @if($member->scopus_link)
-                    &nbsp;<a href="{{ $member->scopus_link }}" target="_blank">Scopus</a>&nbsp;
-                    @endif
-                    @if($member->website_link)
-                    &nbsp;<a href="{{ $member->website_link }}" target="_blank">Website</a>&nbsp;
-                    @endif
-                </strong><br>
-                {{ $member->full_affiliation }}<br>
-                @if($member->specialization)
-                <strong>Research Areas:</strong> {{ $member->specialization }}
-                @endif
-            </p>
-            @endforeach
-            @endif
 
+            <!-- International Board Members -->
+            <hr class="hr-text mt-5 mb-0" data-content="International Board Members">
             
+            <p>
+                <strong>Mohamed Nouri
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
+                </strong><br>
+                Sultan Moulay Slimane University, Morocco<br>
+            </p>
+
+            <p>
+                <strong>Fatima Ezzahraa Ben Bouazza
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
+                </strong><br>
+                Hassan I University of Settat, Morocco<br>
+            </p>
+
+            <p>
+                <strong>Bommisetti Ravi Kumar
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
+                </strong><br>
+                Maris Stella College, India<br>
+            </p>
+
+            <p>
+                <strong>Meriem HOUMER
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
+                </strong><br>
+                Ibn Zohr University, Morocco<br>
+            </p>
+
+            <p>
+                <strong>Zahra BERRADI
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
+                </strong><br>
+                Abdelmalek Essaadi University, Morocco<br>
+            </p>
+
+            <p>
+                <strong>Lamyae BENNIS
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
+                </strong><br>
+                Sidi Mohamed Ben Abdellah University, Morocco<br>
+            </p>
+
+            <p>
+                <strong>Houda Anoun
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
+                </strong><br>
+                Hassan II University, Morocco<br>
+            </p>
+
+            <p>
+                <strong>Naoufal Rouky
+                    <a href="#" target="_blank">Scopus</a>&nbsp;
+                    <a href="#" target="_blank">Website</a>&nbsp;
+                </strong><br>
+                Hassan I University of Settat, Morocco<br>
+            </p>
 
             <div class="join-section">
                 <h3>Join Our Editorial Board</h3>
                 <p>We are always seeking to collaborate with leading academics and practitioners.</p>
-                <p>If you are interested in contributing to International Journal of Economic and Management</p>
-                <p>Decisions as a reviewer or editorial board member, please contact us at <a
-                        href="mailto:editorial@ijimds.org">editorial@ijimds.org</a>.</p>
+                <p>If you are interested in contributing to International Journal of Intelligent Management and Data Systems as a reviewer or editorial board member, please contact us at <a href="mailto:editorial@ijimds.org">editorial@ijimds.org</a>.</p>
+                
+                <div class="text-center mt-3">
+                    <a href="mailto:editorial@ijimds.org" class="cmp_button">
+                        Join Us
+                    </a>
+                </div>
             </div>
 
         </div><!-- .page -->

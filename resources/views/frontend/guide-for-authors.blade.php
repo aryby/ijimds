@@ -17,12 +17,12 @@
                             Home
                         </a>
                         <span class="separator">/</span>
-                                    </li>
+                    </li>
                     <li class="current" aria-current="page">
                         <span aria-current="page">
                             Guide for Authors
                         </span>
-                                    </li>
+                    </li>
                 </ol>
             </nav>
 
@@ -42,15 +42,6 @@
                     </a>
                 </div>
             </section>
-
-            <section class="homepage_about">
-                <h2>Article Types</h2>
-                <p>The following article types are included in the International Journal of Intelligent Management and Data Systems :</p>
-                <ol>
-                    <li><strong>Original Research Article:</strong> Report of original research findings and data.</li>
-                    <li><strong>Review Article:</strong> Critically examines the body of research on a particular subject and gives insights/informed opinions on the direction and future of the research field.</li>
-                </ol>
-</section>
 
             <section class="homepage_about">
                 <h2>Manuscript Presentation</h2>
@@ -118,7 +109,7 @@
                     <li>The technology must be applied with human oversight and control and authors should carefully review and edit the result, as AI can generate authoritative-sounding output that can be incorrect, incomplete or biased. Authors are ultimately responsible and accountable for the contents of the work.</li>
                     <li>Authors must not list or cite AI and AI-assisted technologies as an author or co-author on the manuscript since authorship implies responsibilities and tasks that can only be attributed to and performed by humans.</li>
                     <li>The use of generative AI and AI-assisted technologies in scientific writing must be declared by adding a statement at the end of the manuscript when the paper is first submitted. The statement will appear in the published work and should be placed in a new section before the references list. An example:</li>
-                            </ul>
+                </ul>
                 
                 <p><strong>Title of new section:</strong> Declaration of generative AI and AI-assisted technologies in the writing process.</p>
                 <p><strong>Statement:</strong> During the preparation of this work the author(s) used [NAME TOOL / SERVICE] in order to [REASON]. After using this tool/service, the author(s) reviewed and edited the content as needed and take(s) full responsibility for the content of the published article.</p>
@@ -169,7 +160,7 @@
                 
                 <ul>
                     <li>The submission has not been previously published, nor is it before another journal for consideration (or an explanation has been provided in Comments to the Editor).</li>
-                    <li>The submission file is in Microsoft Word file format, created using the appropriate document template of the International Journal of Intelligent Management and Data Systems .</li>
+                    <li>The submission file is in Microsoft Word file format, created using the appropriate document template of the International Journal of Intelligent Management and Data Systems.</li>
                     <li>The text is written in English and meets this journal's formatting requirements outlined in the Author Guidelines.</li>
                     <li>I have read Conflicts of Interest Policy and agree to declare any and all conflicts involving myself or my co-authors in the "Comments for the Editor" field. If there are no conflicts, I will declare that there are no conflicts in the "Comments for the Editor" field.</li>
                     <li>If you're submitting your paper with a data sharing policy, a data availability statement should be provided with your submission.</li>
@@ -179,7 +170,7 @@
 
             <section class="homepage_about">
                 <h2>Copyright Notice</h2>
-                <p>The International Journal of Intelligent Management and Data Systems  applies the Creative Commons Attribution (CC-BY) license to published articles. Under this license, authors retain ownership of the copyright for their content, but they allow anyone to download, reuse, reprint, modify, distribute and/or copy the content as long as the original authors and source are cited. Appropriate attribution can be provided by simply citing the original article.</p>
+                <p>The International Journal of Intelligent Management and Data Systems applies the Creative Commons Attribution (CC-BY) license to published articles. Under this license, authors retain ownership of the copyright for their content, but they allow anyone to download, reuse, reprint, modify, distribute and/or copy the content as long as the original authors and source are cited. Appropriate attribution can be provided by simply citing the original article.</p>
             </section>
 
             <section class="homepage_about">
@@ -189,8 +180,8 @@
 
             <section class="homepage_about">
                 <h2>Submit Your Article</h2>
-                        <div class="text-center">
-                            <a href="{{ route('register') }}" class="button-home">
+                <div class="text-center">
+                    <a href="{{ route('register') }}" class="button-home">
                         Submit Your Article
                     </a>
                 </div>
@@ -201,6 +192,6 @@
     </div><!-- ijmed_cnt_main -->
 
     @include('components.landing-sidebar')
-                </div>
+</div>
 
 @endsection 

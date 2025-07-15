@@ -758,7 +758,7 @@ template {
 
 .cmp_form .fields>div {
     position: relative;
-    padding-bottom: 2.143rem
+    padding-bottom: 0.45rem
 }
 
 .cmp_form .fields>div .error {
@@ -1740,9 +1740,6 @@ img {
     font-weight: 700
 }
 
-.ijmed_cnt_main h1,.ijmed_cnt_main h2,.ijmed_cnt_main h3,.ijmed_cnt_main h4 {
-    margin: 2.857rem 0 1.43rem
-}
 
 .ijmed_cnt_main h5,.ijmed_cnt_main h6 {
     margin: 1.43rem 0
@@ -2019,7 +2016,7 @@ body.navIsOpen .siteHeader__navToggleIcon>span:last-child {
 
 .pkp_page_index .homepage_about {
     padding-top: 2.143rem;
-    padding-bottom: 2.143rem
+    padding-bottom: 0.45rem
 }
 
 .pkp_page_index .homepage_about h2 {
@@ -2454,7 +2451,7 @@ body.navIsOpen .siteHeader__navToggleIcon>span:last-child {
 .page_register .fields .reviewer_interests.is_visible {
     max-height: 400px;
     overflow: visible;
-    padding-bottom: 2.143rem;
+    padding-bottom: 0.45rem;
     opacity: 1
 }
 

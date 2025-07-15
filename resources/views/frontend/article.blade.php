@@ -304,7 +304,7 @@ Author, A.
 @endif
 ({{ $article->published_date ? $article->published_date->format('Y') : 'n.d.' }}). 
 {{ $article->title }}. 
-<em>International Journal of Intelligent Management and Data Systems </em>.
+<em>International Journal of Intelligent Management and Data Systems</em>.
 @if($article->doi)
 https://doi.org/{{ $article->doi }}
 @endif

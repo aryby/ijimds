@@ -25,7 +25,7 @@
     <!-- Sidebar -->
     <nav class="dashboard-sidebar" id="dashboardSidebar">
         <div class="sidebar-header">
-            <img src="{{ asset('assets/images/EMD.png') }}" alt="International Journal of Intelligent Management and Data Systems Logo" class="sidebar-logo">
+            <img src="{{ asset('assets/images/IJIMDS.png') }}" alt="International Journal of Intelligent Management and Data Systems Logo" class="sidebar-logo">
             <h1 class="sidebar-brand">IJIMDS</h1>
             <p class="sidebar-subtitle">Reviewer Dashboard</p>
         </div>

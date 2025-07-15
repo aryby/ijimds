@@ -23,7 +23,7 @@ Route::get('/test-dropdown', function() {
 
 // Frontend Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about', [HomeController::class, 'index'])->name('about');
+Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/aims-scope', [HomeController::class, 'aimsScope'])->name('aims-scope');
 Route::get('/editorial-board', [HomeController::class, 'editorialBoard'])->name('editorial-board');
 Route::get('/ethical-policies', [HomeController::class, 'ethicalPolicies'])->name('ethical-policies');

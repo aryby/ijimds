@@ -42,7 +42,7 @@
                 
                 <p>
                     We invite researchers, academics, and professionals to submit their original and high-quality 
-                    manuscripts to the International Journal of Intelligent Management and Data Systems . 
+                    manuscripts to the International Journal of Intelligent Management and Data Systems. 
                     The manuscripts should be submitted by clicking the following link to our 
                     journal Submission Portal
                 </p>

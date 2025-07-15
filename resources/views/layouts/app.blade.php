@@ -279,7 +279,7 @@
         <!-- Admin Sidebar -->
         <nav class="admin-sidebar d-flex flex-column" id="adminSidebar">
             <div class="sidebar-header mb-3 w-100 text-center px-3">
-                <img src="{{ asset('assets/images/EMD.png') }}" alt="IJIMDS" class="mb-3 rounded-circle shadow-sm" style="width: 60px; height: 60px;">
+                <img src="{{ asset('assets/images/IJIMDS.png') }}" alt="IJIMDS" class="mb-3 rounded-circle shadow-sm" style="width: 60px; height: 60px;">
                 <div class="fw-bold text-white brand-text">IJIMDS</div>
                 <div class="small text-white-50 brand-text">Admin Panel</div>
             </div>

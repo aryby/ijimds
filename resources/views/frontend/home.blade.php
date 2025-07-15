@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'International Journal of Intelligent Management and Data Systems ')
+@section('title', 'International Journal of Intelligent Management and Data Systems')
 
 @section('content')
 
@@ -14,24 +14,27 @@
                     <h2 class="mt-0">About the Journal</h2>
 
                     <div class="col-md-3">
-                        <img src="{{ asset('assets/images/EMD.png') }}" alt="EMD Journal" class="img-fluid"
+                        <img src="{{ asset('assets/images/IJIMDS.png') }}" alt="IJIMDS Journal" class="img-fluid"
                             style="width: 100%; max-width: 200px;">
                     </div>
                     <div class="col-md-9 mt-0">
-                        <p class="mt-0" style="text-align:justify;text-justify:inter-word;"><b>The International Journal of Intelligent Management and Data Systems  </b>is a
-                            peer-reviewed scientific journal dedicated to advancing academic research and innovative
-                            practices in the fields of economics, finance, entrepreneurship, and strategic management.
-                            The International Journal of Intelligent Management and Data Systems  is published quarterly.</p>
-                        <p  style="text-align:justify;text-justify:inter-word;">The journal aims to foster interdisciplinary dialogue by welcoming theoretical and empirical
-                            contributions that address real-world challenges and decision-making processes within
-                            economic and managerial contexts. By promoting methodological rigor and practical relevance,
-                            the International Journal of Intelligent Management and Data Systems  serves as a valuable platform
-                            for scholars, practitioners, and policymakers seeking to understand and influence the
-                            dynamic landscape of global economies and business strategies.</p>
-                        <p  style="text-align:justify;text-justify:inter-word;">The journal is a <strong>Gold Open Access</strong> journal, online readers don't have to pay
-                            any fees.</p>
-                        <p  style="text-align:justify;text-justify:inter-word;"><strong>The journal is currently free to the authors, and all Article Processing Charges
-                                (APCs) are waived until 31 August 2026.</strong></p>
+                        <h3>International Journal of Intelligent Management and Data Systems</h3>
+                        <p class="mt-0" style="text-align:justify;text-justify:inter-word;">The International Journal of Intelligent Management and Data Systems is a peer-reviewed, gold open access journal committed to advancing empirically grounded, data-driven research in intelligent management, decision systems, and related interdisciplinary domains. The journal serves as a rigorous platform for publishing high-impact studies that bridge theory and practice through the application of intelligent technologies and advanced data analytics in management contexts.</p>
+                        <p style="text-align:justify;text-justify:inter-word;">The journal is a <strong>Gold Open Access</strong> journal, online readers don't have to pay any fees.</p>
+                        <p style="text-align:justify;text-justify:inter-word;"><strong>The journal is currently free to the authors, and all Article Processing Charges (APCs) are waived until 31 August 2027.</strong></p>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h3>Journal Focus</h3>
+                        <p style="text-align:justify;text-justify:inter-word;">International Journal of Intelligent Management and Data Systems is particularly interested in studies that:</p>
+                        <ul style="text-align:justify;text-justify:inter-word;">
+                            <li>Utilize robust analytical methods and sound empirical design</li>
+                            <li>Demonstrate real-world relevance and application</li>
+                            <li>Advance conceptual frameworks through empirical testing</li>
+                            <li>Offer practical recommendations for organizations leveraging intelligent systems</li>
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -39,7 +42,7 @@
             @if($currentIssue)
             <section class="current_issue">
                 <h2>
-                    Current Issue
+                    Latest Publications
                 </h2>
                 <div class="current_issue_title">
                     Vol. {{ $currentIssue->volume }} No. {{ $currentIssue->issue_number }} ({{

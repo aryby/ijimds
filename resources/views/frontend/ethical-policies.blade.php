@@ -15,12 +15,12 @@
                         Home
                     </a>
                     <span class="separator">/</span>
-                                    </li>
+                </li>
                 <li class="current">
                     <span aria-current="page">
                         ETHICAL POLICIES
                     </span>
-                                    </li>
+                </li>
             </ol>
         </nav>
 
@@ -30,14 +30,14 @@
             <section class="homepage_about">
                 <a id="homepageAbout"></a>
                 <h2>Publication Ethics and Malpractice Statement</h2>
-                <p>At the International Journal of Intelligent Management and Data Systems , we are committed to upholding the highest standards of ethical publishing practices.</p>
+                <p>At the International Journal of Intelligent Management and Data Systems, we are committed to upholding the highest standards of ethical publishing practices.</p>
                 <p>Our publication ethics are based on the Principles of Transparency and Best Practice in Scholarly Publishing and the guidelines of the Committee on Publication Ethics (COPE).</p>
                 <p>All parties involved — editors, reviewers, and authors — are expected to adhere to these principles to ensure the integrity and quality of the scientific record.</p>
                 
                 <h2>Duties of Editors</h2>
-                <p>The Editor-in-Chief and editorial team of International Journal of Intelligent Management and Data Systems  are responsible for evaluating all manuscripts based solely on their academic merit, originality, clarity, and relevance to the journal's scope, without regard to race, gender, nationality, religious beliefs, or political philosophy.</p>
+                <p>The Editor-in-Chief and editorial team of International Journal of Intelligent Management and Data Systems are responsible for evaluating all manuscripts based solely on their academic merit, originality, clarity, and relevance to the journal's scope, without regard to race, gender, nationality, religious beliefs, or political philosophy.</p>
                 <ul>
-                    <li>All manuscripts undergo double-blind peer-review by at least two independent reviewers with expertise in the relevant fields of economics, management, finance, and entrepreneurship.</li>
+                    <li>All manuscripts undergo double-blind peer-review by at least two independent reviewers with expertise in the relevant fields of intelligent management, data systems, information management, and related disciplines.</li>
                     <li>The final decision to accept or reject a manuscript rests with the Editor-in-Chief, based on the scientific validity, importance to the research community, reviewers' feedback, and applicable legal requirements, such as libel and copyright infringement.</li>
                     <li>Editors guarantee the confidentiality of all submitted materials and reviewer identities.</li>
                     <li>Editors will not use unpublished materials disclosed in a manuscript for their own research without the author's explicit written consent.</li>
@@ -45,7 +45,7 @@
                 </ul>
                 
                 <h2>Duties of Reviewers</h2>
-                <p>Peer reviewers play a critical role in maintaining the scientific quality and integrity of the International Journal of Intelligent Management and Data Systems .</p>
+                <p>Peer reviewers play a critical role in maintaining the scientific quality and integrity of the International Journal of Intelligent Management and Data Systems.</p>
                 <ul>
                     <li>Reviews must be objective, constructive, and free from personal bias.</li>
                     <li>Reviewers must assess the validity of the methodology, the reliability of results, and the ethical standards of the research.</li>
@@ -55,7 +55,7 @@
                 </ul>
                 
                 <h2>Duties of Authors</h2>
-                <p>Authors submitting to International Journal of Intelligent Management and Data Systems  must adhere to the following ethical standards:</p>
+                <p>Authors submitting to International Journal of Intelligent Management and Data Systems must adhere to the following ethical standards:</p>
                 <ul>
                     <li>Manuscripts must represent original research and must not have been published or submitted elsewhere.</li>
                     <li>Authors are required to participate actively in the peer-review process and respond promptly to editorial queries.</li>
@@ -68,12 +68,12 @@
                 </ul>
                 
                 <h2>Plagiarism and Research Misconduct</h2>
-                <p>International Journal of Intelligent Management and Data Systems  maintains a zero-tolerance policy toward plagiarism and unethical practices.</p>
+                <p>International Journal of Intelligent Management and Data Systems maintains a zero-tolerance policy toward plagiarism and unethical practices.</p>
                 <p>All submissions are screened using plagiarism detection software.</p>
                 <p>Confirmed cases of plagiarism, data fabrication, or manipulation will lead to immediate rejection or retraction of the article, and authors may be subject to further disciplinary measures.</p>
                 
                 <h2>Retractions, Corrections, and Expressions of Concern</h2>
-                <p>In accordance with COPE guidelines, International Journal of Intelligent Management and Data Systems  will:</p>
+                <p>In accordance with COPE guidelines, International Journal of Intelligent Management and Data Systems will:</p>
                 <ul>
                     <li>Issue corrections for honest errors.</li>
                     <li>Issue retractions for ethical violations.</li>
@@ -81,7 +81,7 @@
                 </ul>
                 
                 <h2>Open Access and Copyright Policy</h2>
-                <p>All articles in International Journal of Intelligent Management and Data Systems  are published under an open-access license, ensuring immediate, free access to the full content, while respecting the author's copyright.</p>
+                <p>All articles in International Journal of Intelligent Management and Data Systems are published under an open-access license, ensuring immediate, free access to the full content, while respecting the author's copyright.</p>
             </section>
 
         </div><!-- .page -->
@@ -89,6 +89,6 @@
     </div><!-- ijmed_cnt_main -->
 
     @include('components.landing-sidebar')
-                </div>
+</div>
 
 @endsection 

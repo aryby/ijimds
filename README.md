@@ -1,7 +1,7 @@
 # International Journal of Intelligent Management and Data Systems  (IJIMDS)
 
 <p align="center">
-<img src="public/assets/images/EMD.png" alt="International Journal of Intelligent Management and Data Systems Logo" width="200">
+<img src="public/assets/images/IJIMDS.png" alt="International Journal of Intelligent Management and Data Systems Logo" width="200">
 </p>
 
 <p align="center">
