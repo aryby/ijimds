@@ -28,7 +28,7 @@
     <div class="container">
         <!-- Logo -->
         <a class="navbar-brand" href="{{ route('home') }}">
-            <img src="{{ asset('assets/images/IJIMDS.png') }}" alt="IJIMDS" height="40">
+            <img src="{{ asset('assets/images/EMD.png') }}" alt="IJIMDS" height="40">
             <span class="ms-2 fw-bold">IJIMDS</span>
         </a>
 

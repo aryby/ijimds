@@ -1017,6 +1017,135 @@
     #add-first-reviewer .btn {
         margin-bottom: 0.5rem;
     }
+
+    /* Submission Modal Styles */
+    .submission-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+        backdrop-filter: blur(5px);
+    }
+    
+    .submission-modal {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalSlideIn 0.3s ease-out;
+    }
+    
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    .submission-modal-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .submission-modal-header h3 {
+        margin: 0 0 1rem 0;
+        color: var(--primary-color);
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    
+    .submission-spinner {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+    }
+    
+    .submission-spinner i {
+        color: white;
+        font-size: 1.5rem;
+        animation: bounce 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+    }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    
+    .submission-modal-body {
+        text-align: center;
+    }
+    
+    .progress-container {
+        margin-top: 1rem;
+    }
+    
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #f0f0f0;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        border-radius: 4px;
+        transition: width 0.5s ease-in-out, background-color 0.3s ease;
+        width: 0%;
+    }
+    
+    .progress-text {
+        font-size: 0.9rem;
+        color: var(--medium-gray);
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    /* Responsive modal */
+    @media (max-width: 768px) {
+        .submission-modal {
+            margin: 1rem;
+            padding: 1.5rem;
+        }
+        
+        .submission-modal-header h3 {
+            font-size: 1.1rem;
+        }
+        
+        .submission-spinner {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .submission-spinner i {
+            font-size: 1.2rem;
+        }
+    }
 </style>
 @endpush
 
@@ -1057,11 +1186,11 @@
         const sendSubmissionBtn = document.getElementById('sendSubmissionBtn');
         if (sendSubmissionBtn) {
             sendSubmissionBtn.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent default form submission
+                
                 if (confirmSendSubmission()) {
-                    this.disabled = true;
-                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-                } else {
-                    e.preventDefault();
+                    showSubmissionModal();
+                    submitSubmissionForm(this);
                 }
             });
         }
@@ -1234,6 +1363,126 @@
         
         // Show success message
         showAlert('info', 'Suggested reviewer removed');
+    }
+</script>
+
+@push('scripts')
+<script>
+    function submitSubmissionForm(submitButton) {
+        const form = submitButton.closest('form');
+        const formData = new FormData(form);
+        
+        // Show loading state
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        updateModalProgress('Preparing submission...', 20);
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        })
+        .then(response => {
+            updateModalProgress('Validating submission...', 50);
+            
+            if (!response.ok) {
+                return response.json().then(data => {
+                    throw new Error(data.message || 'Server error occurred');
+                });
+            }
+            return response.text();
+        })
+        .then(html => {
+            updateModalProgress('Sending notifications...', 80);
+            
+            // Wait a bit to show final progress
+            setTimeout(() => {
+                updateModalProgress('Submission completed successfully!', 100);
+                
+                // Wait another moment then redirect or show success
+                setTimeout(() => {
+                    hideSubmissionModal();
+                    
+                    // Check if response contains redirect URL or just show success
+                    if (html.includes('window.location')) {
+                        // Handle redirect from response
+                        document.body.innerHTML = html;
+                    } else {
+                        // Manual redirect to submissions list with success message
+                        window.location.href = '{{ route("author.submissions.index") }}';
+                    }
+                }, 1000);
+            }, 500);
+        })
+        .catch(error => {
+            console.error('Submission error:', error);
+            updateModalProgress('Error: ' + error.message, 0, true);
+            
+            // Reset button state
+            submitButton.disabled = false;
+            submitButton.innerHTML = '<i class="fas fa-paper-plane"></i> Send Submission';
+            
+            // Hide modal after showing error
+            setTimeout(() => {
+                hideSubmissionModal();
+                showAlert('error', 'Failed to send submission: ' + error.message);
+            }, 3000);
+        });
+    }
+    
+    function showSubmissionModal() {
+        // Create modal HTML
+        const modalHTML = `
+            <div id="submissionModal" class="submission-modal-overlay">
+                <div class="submission-modal">
+                    <div class="submission-modal-header">
+                        <h3>Sending Submission</h3>
+                        <div class="submission-spinner">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                    </div>
+                    <div class="submission-modal-body">
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">Initializing...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function updateModalProgress(text, percentage, isError = false) {
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        
+        if (progressFill && progressText) {
+            progressFill.style.width = percentage + '%';
+            progressText.textContent = text;
+            
+            if (isError) {
+                progressFill.style.backgroundColor = '#e74c3c';
+                progressText.style.color = '#e74c3c';
+            } else if (percentage === 100) {
+                progressFill.style.backgroundColor = '#27ae60';
+                progressText.style.color = '#27ae60';
+            }
+        }
+    }
+    
+    function hideSubmissionModal() {
+        const modal = document.getElementById('submissionModal');
+        if (modal) {
+            modal.remove();
+            document.body.style.overflow = '';
+        }
     }
 </script>
 @endpush 

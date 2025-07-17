@@ -88,9 +88,19 @@
                                     </div>
                                 </div>
                                 <div class="activity-actions">
-                                    <a href="{{ route('reviewer.assignment.show', $assignment->id) }}" class="btn btn-primary">
+                                    <a href="{{ route('reviewer.assignment.show', $assignment->id) }}" class="btn btn-outline btn-sm">
                                         <i class="fas fa-eye"></i>
                                         View Details
+                                    </a>
+                                    <a href="{{ route('reviewer.assignment.accept', ['assignment' => $assignment->id, 'token' => hash('sha256', $assignment->id . 'accept' . $assignment->reviewer_id . config('app.key'))]) }}" 
+                                       class="btn btn-success btn-sm" onclick="return confirm('Accept this review assignment?')">
+                                        <i class="fas fa-check"></i>
+                                        Accept
+                                    </a>
+                                    <a href="{{ route('reviewer.assignment.decline', ['assignment' => $assignment->id, 'token' => hash('sha256', $assignment->id . 'decline' . $assignment->reviewer_id . config('app.key'))]) }}" 
+                                       class="btn btn-danger btn-sm" onclick="return confirm('Decline this review assignment? This action cannot be undone.')">
+                                        <i class="fas fa-times"></i>
+                                        Decline
                                     </a>
                                 </div>
                             </div>
@@ -100,13 +110,13 @@
             </div>
         @endif
 
-        @if($activeAssignments->count() > 0)
+        @if($activeAssignments->count() > 0 || (isset($correctionAssignments) && $correctionAssignments->count() > 0))
             <!-- Active Assignments -->
             <div class="card">
                 <div class="card-header">
                     <h2 class="card-title">
                         <i class="fas fa-play"></i>
-                        Active Reviews ({{ $activeAssignments->count() }})
+                        Active Reviews ({{ $activeAssignments->count() + (isset($correctionAssignments) ? $correctionAssignments->count() : 0) }})
                     </h2>
                     <span class="status-badge status-agreed">
                         In Progress
@@ -164,6 +174,65 @@
                                 </div>
                             </div>
                         @endforeach
+
+                        <!-- Correction Assignments -->
+                        @if(isset($correctionAssignments))
+                            @foreach($correctionAssignments as $correctionAssignment)
+                                @php
+                                    $correction = $correctionAssignment->correction;
+                                    $submission = $correction->submission;
+                                    $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+                                @endphp
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        @if($correctionAssignment->status === 'agreed')
+                                            <i class="fas fa-edit text-info"></i>
+                                        @else
+                                            <i class="fas fa-clock text-warning"></i>
+                                        @endif
+                                    </div>
+                                    <div class="activity-content">
+                                        <h4>{{ Str::limit($submission->title, 60) }} - Version {{ $correction->version_number }}</h4>
+                                        <div class="submission-meta">
+                                            <div class="meta-item">
+                                                <i class="fas fa-hashtag"></i>
+                                                <span>ID: {{ $referenceNumber }}</span>
+                                            </div>
+                                            <div class="meta-item">
+                                                <i class="fas fa-user"></i>
+                                                <span>{{ $submission->user->name }}</span>
+                                            </div>
+                                            <div class="meta-item">
+                                                <i class="fas fa-calendar"></i>
+                                                <span>Correction: {{ $correction->created_at->format('M d, Y') }}</span>
+                                            </div>
+                                            <div class="meta-item">
+                                                <i class="fas fa-clock"></i>
+                                                <span>Invited: {{ $correctionAssignment->invited_at->format('M d, Y') }}</span>
+                                            </div>
+                                            <div class="meta-item">
+                                                <span class="correction-badge">
+                                                    Correction Review
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="activity-actions">
+                                        @if($correctionAssignment->status === 'invited')
+                                            <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="btn btn-info">
+                                                <i class="fas fa-eye"></i>
+                                                View Correction
+                                            </a>
+                                        @elseif($correctionAssignment->status === 'agreed')
+                                            <a href="{{ route('reviewer.corrections.comment', $correction->id) }}" class="btn btn-primary">
+                                                <i class="fas fa-comment"></i>
+                                                Review & Comment
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif
                     </div>
                 </div>
             </div>
@@ -320,6 +389,17 @@
         flex-direction: column;
         align-items: center;
     }
+}
+
+.correction-badge {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 </style>
 @endpush

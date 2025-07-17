@@ -137,4 +137,162 @@ class EmailHelper
         
         return "<div style='font-family: Arial, sans-serif; line-height: 1.6; color: #333;'>{$html}</div>";
     }
+
+    /**
+     * Send template-based emails using EmailTemplate
+     */
+    public static function sendTemplateEmail($template, $to, $subject, $adminEmail = null)
+    {
+        return self::sendHtmlWithAdminCopy($template, $to, $subject, $adminEmail);
+    }
+
+    /**
+     * Send user registration email using template
+     */
+    public static function sendUserRegistrationEmail($user, $password = null, $adminEmail = null)
+    {
+        if ($user->role === 'reviewer') {
+            return self::sendReviewerRegistrationEmail($user, $password, $adminEmail);
+        }
+        return self::sendAuthorRegistrationEmail($user, $adminEmail);
+    }
+
+    /**
+     * Send submission confirmation email using template
+     */
+    public static function sendSubmissionConfirmationEmail($submission, $adminEmail = null)
+    {
+        return self::sendSubmissionAcknowledgmentEmail($submission, $adminEmail);
+    }
+
+    /**
+     * Send reviewer assignment email using template
+     */
+    public static function sendReviewerAssignmentEmail($assignment, $adminEmail = null)
+    {
+        return self::sendReviewerInvitationEmail($assignment, $adminEmail);
+    }
+
+    /**
+     * Send reviewer feedback email using template
+     */
+    public static function sendReviewerFeedbackEmail($submission, $assignment, $adminEmail = null)
+    {
+        return self::sendReviewCompletionEmail($assignment, $adminEmail);
+    }
+
+    /**
+     * Send admin new submission notification using template
+     */
+    public static function sendAdminNewSubmissionEmail($submission, $adminEmail = null)
+    {
+        $template = EmailTemplate::adminNewSubmission($submission);
+        $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+        $subject = "New Submission - Manuscript ID {$referenceNumber}";
+        
+        $adminEmails = $adminEmail ? [$adminEmail] : \App\Models\User::where('role', 'admin')->pluck('email')->toArray();
+        
+        $success = true;
+        foreach ($adminEmails as $email) {
+            if (!self::sendTemplateEmail($template, $email, $subject)) {
+                $success = false;
+            }
+        }
+        
+        return $success;
+    }
+
+    /**
+     * Send password reset email using template
+     */
+    public static function sendPasswordResetEmail($user, $token, $adminEmail = null)
+    {
+        $template = EmailTemplate::passwordReset($user, $token);
+        $subject = 'Password Reset Request - IJIMDS';
+        
+        return self::sendTemplateEmail($template, $user->email, $subject, $adminEmail);
+    }
+
+    /**
+     * Send author registration email using template
+     */
+    public static function sendAuthorRegistrationEmail($user, $adminEmail = null)
+    {
+        $template = EmailTemplate::authorRegistration($user);
+        $subject = 'Author Registration Successful – International Journal of Intelligent Management and Data Systems';
+        
+        return self::sendTemplateEmail($template, $user->email, $subject, $adminEmail);
+    }
+
+    /**
+     * Send reviewer registration email using template
+     */
+    public static function sendReviewerRegistrationEmail($user, $password, $adminEmail = null)
+    {
+        $template = EmailTemplate::reviewerRegistration($user, $password);
+        $subject = 'Reviewer Registration Successful – International Journal of Intelligent Management and Data Systems';
+        
+        return self::sendTemplateEmail($template, $user->email, $subject, $adminEmail);
+    }
+
+    /**
+     * Send reviewer invitation email using template
+     */
+    public static function sendReviewerInvitationEmail($assignment, $adminEmail = null)
+    {
+        // Check if this is a new reviewer (has password)
+        if (isset($assignment->password) && $assignment->password) {
+            // Use new reviewer assignment template for new users
+            $template = EmailTemplate::newReviewerAssignment($assignment, $assignment->password);
+            $submission = $assignment->submission;
+            $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+            $subject = "Reviewer Account Created & Manuscript Assigned - {$referenceNumber}";
+        } else {
+            // Use regular invitation template for existing users
+            $template = EmailTemplate::reviewerInvitation($assignment);
+            $submission = $assignment->submission;
+            $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+            $subject = "Invitation to Review Manuscript for the International Journal of Intelligent Management and Data Systems - {$referenceNumber}";
+        }
+        
+        return self::sendTemplateEmail($template, $assignment->reviewer->email, $subject, $adminEmail);
+    }
+
+    /**
+     * Send review completion confirmation email using template
+     */
+    public static function sendReviewCompletionEmail($assignment, $adminEmail = null)
+    {
+        $template = EmailTemplate::reviewCompletion($assignment);
+        $submission = $assignment->submission;
+        $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+        $subject = "Confirmation of Completed Review – International Journal of Intelligent Management and Data Systems - {$referenceNumber}";
+        
+        return self::sendTemplateEmail($template, $assignment->reviewer->email, $subject, $adminEmail);
+    }
+
+    /**
+     * Send review reminder email using template
+     */
+    public static function sendReviewReminderEmail($assignment, $adminEmail = null)
+    {
+        $template = EmailTemplate::reviewReminder($assignment);
+        $submission = $assignment->submission;
+        $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+        $subject = "Friendly Reminder: Reviewer Invitation for the International Journal of Intelligent Management and Data Systems - {$referenceNumber}";
+        
+        return self::sendTemplateEmail($template, $assignment->reviewer->email, $subject, $adminEmail);
+    }
+
+    /**
+     * Send submission acknowledgment email using template
+     */
+    public static function sendSubmissionAcknowledgmentEmail($submission, $adminEmail = null)
+    {
+        $template = EmailTemplate::submissionAcknowledgment($submission);
+        $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+        $subject = "Acknowledgment of Submission – Manuscript ID {$referenceNumber}";
+        
+        return self::sendTemplateEmail($template, $submission->user->email, $subject, $adminEmail);
+    }
 } 

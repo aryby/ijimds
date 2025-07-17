@@ -11,7 +11,15 @@ class ReviewerDashboardController extends Controller
     {
         $user = auth()->user();
         $assignments = $user->reviewerAssignments()->with(['submission.user', 'editor'])->latest('invited_at')->get();
-        return view('reviewer.dashboard', compact('assignments'));
+        
+        // Get correction assignments that need review
+        $correctionAssignments = \App\Models\CorrectionReviewerComment::where('reviewer_id', $user->id)
+            ->with(['correction.submission.user', 'correction.user', 'reviewer', 'editor'])
+            ->whereIn('status', ['invited', 'agreed'])
+            ->latest('invited_at')
+            ->get();
+        
+        return view('reviewer.dashboard', compact('assignments', 'correctionAssignments'));
     }
 
     public function profile()
@@ -26,7 +34,47 @@ class ReviewerDashboardController extends Controller
         $notifications = $user->notifications()->latest()->paginate(20);
         $unreadCount = $user->unreadNotifications()->count();
         
-        return view('reviewer.notifications', compact('notifications', 'unreadCount'));
+        // Get pending review invitations
+        $pendingInvitations = $user->reviewerAssignments()
+            ->where('status', 'invited')
+            ->with(['submission.user', 'submission.category'])
+            ->latest('invited_at')
+            ->get();
+        
+        // Get pending correction assignments
+        $pendingCorrections = \App\Models\CorrectionReviewerComment::where('reviewer_id', $user->id)
+            ->whereIn('status', ['invited', 'agreed'])
+            ->with(['correction.submission.user', 'correction.user'])
+            ->latest('invited_at')
+            ->get();
+        
+        // Get recent submission assignments (last 30 days)
+        $recentAssignments = $user->reviewerAssignments()
+            ->where('invited_at', '>=', now()->subDays(30))
+            ->with(['submission.user', 'submission.category'])
+            ->latest('invited_at')
+            ->limit(10)
+            ->get();
+        
+        // Get new submissions that might interest this reviewer (last 14 days)
+        $newSubmissions = \App\Models\Submission::where('status', 'submitted')
+            ->where('submission_date', '>=', now()->subDays(14))
+            ->whereDoesntHave('reviewerAssignments', function($query) use ($user) {
+                $query->where('reviewer_id', $user->id);
+            })
+            ->with(['user', 'category'])
+            ->latest('submission_date')
+            ->limit(10)
+            ->get();
+        
+        return view('reviewer.notifications', compact(
+            'notifications', 
+            'unreadCount', 
+            'pendingInvitations', 
+            'pendingCorrections', 
+            'recentAssignments',
+            'newSubmissions'
+        ));
     }
 
     public function support()
@@ -55,6 +103,44 @@ class ReviewerDashboardController extends Controller
         return redirect()->back()->with('success', 'All notifications marked as read.');
     }
 
+    public function expressInterest(Request $request, $submissionId)
+    {
+        $user = auth()->user();
+        $submission = \App\Models\Submission::findOrFail($submissionId);
+        
+        // Check if reviewer is already assigned to this submission
+        $existingAssignment = $user->reviewerAssignments()
+            ->where('submission_id', $submissionId)
+            ->first();
+            
+        if ($existingAssignment) {
+            return response()->json([
+                'success' => false,
+                'message' => 'You are already assigned to this submission.'
+            ]);
+        }
+        
+        // Create a notification for the admin about reviewer interest
+        $adminUsers = \App\Models\User::where('role', 'admin')->get();
+        
+        foreach ($adminUsers as $admin) {
+            $admin->notify(new \App\Notifications\ReviewerInterestNotification($submission, $user));
+        }
+        
+        // Log the interest expression
+        \Log::info('Reviewer expressed interest in submission', [
+            'reviewer_id' => $user->id,
+            'reviewer_name' => $user->name,
+            'submission_id' => $submissionId,
+            'submission_title' => $submission->title
+        ]);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Interest expressed successfully. The editorial team will be notified.'
+        ]);
+    }
+
     public function assignments()
     {
         $user = auth()->user();
@@ -63,7 +149,15 @@ class ReviewerDashboardController extends Controller
             ->whereIn('status', ['invited', 'agreed'])
             ->latest('invited_at')
             ->get();
-        return view('reviewer.assignments', compact('assignments'));
+            
+        // Get correction assignments that need review
+        $correctionAssignments = \App\Models\CorrectionReviewerComment::where('reviewer_id', $user->id)
+            ->with(['correction.submission.user', 'correction.user', 'reviewer', 'editor'])
+            ->whereIn('status', ['invited', 'agreed'])
+            ->latest('invited_at')
+            ->get();
+            
+        return view('reviewer.assignments', compact('assignments', 'correctionAssignments'));
     }
 
     public function completed()
@@ -74,13 +168,31 @@ class ReviewerDashboardController extends Controller
             ->whereIn('status', ['submitted', 'completed'])
             ->latest('agreed_at')
             ->get();
-        return view('reviewer.completed', compact('assignments'));
+            
+        // Get completed correction assignments
+        $completedCorrections = \App\Models\CorrectionReviewerComment::where('reviewer_id', $user->id)
+            ->with(['correction.submission.user', 'correction.user', 'reviewer', 'editor'])
+            ->where('status', 'completed')
+            ->latest('reviewed_at')
+            ->get();
+            
+        return view('reviewer.completed', compact('assignments', 'completedCorrections'));
     }
 
     public function show($assignmentId)
     {
         $assignment = auth()->user()->reviewerAssignments()->with('submission.user')->findOrFail($assignmentId);
-        return view('reviewer.assignment_show', compact('assignment'));
+        
+        // Get corrections for this submission that this reviewer needs to review
+        $correctionAssignments = \App\Models\CorrectionReviewerComment::where('reviewer_id', auth()->id())
+            ->whereHas('correction', function($query) use ($assignment) {
+                $query->where('submission_id', $assignment->submission_id);
+            })
+            ->with(['correction.submission.user', 'correction.user'])
+            ->latest('invited_at')
+            ->get();
+            
+        return view('reviewer.assignment_show', compact('assignment', 'correctionAssignments'));
     }
 
     public function recommendForm($assignmentId)
@@ -108,7 +220,17 @@ class ReviewerDashboardController extends Controller
     public function viewComments($assignmentId)
     {
         $assignment = auth()->user()->reviewerAssignments()->findOrFail($assignmentId);
-        return view('reviewer.assignment_comments', compact('assignment'));
+        
+        // Get corrections for this submission that this reviewer has reviewed
+        $correctionAssignments = \App\Models\CorrectionReviewerComment::where('reviewer_id', auth()->id())
+            ->whereHas('correction', function($query) use ($assignment) {
+                $query->where('submission_id', $assignment->submission_id);
+            })
+            ->with(['correction.submission.user', 'correction.user'])
+            ->latest('invited_at')
+            ->get();
+            
+        return view('reviewer.assignment_comments', compact('assignment', 'correctionAssignments'));
     }
 
     public function acceptAssignment(Request $request, $assignmentId)
@@ -147,6 +269,34 @@ class ReviewerDashboardController extends Controller
         ]);
         
         return view('reviewer.assignment_declined', compact('assignment'));
+    }
+
+    public function viewSubmission($submissionId)
+    {
+        $user = auth()->user();
+        
+        // Check if the reviewer has any assignment for this submission
+        $assignment = $user->reviewerAssignments()
+            ->with(['submission.user', 'submission.category'])
+            ->where('submission_id', $submissionId)
+            ->first();
+            
+        // Also check if they have correction assignments for this submission
+        $correctionAssignment = \App\Models\CorrectionReviewerComment::where('reviewer_id', $user->id)
+            ->whereHas('correction', function($query) use ($submissionId) {
+                $query->where('submission_id', $submissionId);
+            })
+            ->with(['correction.submission.user', 'correction.submission.category'])
+            ->first();
+        
+        if (!$assignment && !$correctionAssignment) {
+            abort(403, 'You do not have access to view this submission.');
+        }
+        
+        // Get the submission from either assignment or correction
+        $submission = $assignment ? $assignment->submission : $correctionAssignment->correction->submission;
+        
+        return view('reviewer.submission_show', compact('submission', 'assignment', 'correctionAssignment'));
     }
 
     public function search(Request $request)

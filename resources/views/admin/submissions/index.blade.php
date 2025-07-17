@@ -37,14 +37,17 @@
                 <p class="text-muted mb-0">{{ $submissions->total() }} submissions found</p>
             </div>
             <div class="d-flex gap-2">
-                <input type="search" class="form-control" placeholder="Search submissions..." style="min-width: 250px;">
-                <select class="form-control" style="min-width: 150px;">
-                    <option value="">All Status</option>
-                    <option value="submitted">Submitted</option>
-                    <option value="under_review">Under Review</option>
-                    <option value="accepted">Accepted</option>
-                    <option value="rejected">Rejected</option>
-                </select>
+                <form method="GET" action="" class="d-flex gap-2" style="width:100%">
+                    <input type="search" name="search" class="form-control" placeholder="Search submissions..." style="min-width: 250px;" value="{{ request('search') }}">
+                    <select name="status" class="form-control" style="min-width: 150px;" onchange="this.form.submit()">
+                        <option value="">All Status</option>
+                        <option value="submitted" {{ request('status') == 'submitted' ? 'selected' : '' }}>Submitted</option>
+                        <option value="under_review" {{ request('status') == 'under_review' ? 'selected' : '' }}>Under Review</option>
+                        <option value="accepted" {{ request('status') == 'accepted' ? 'selected' : '' }}>Accepted</option>
+                        <option value="rejected" {{ request('status') == 'rejected' ? 'selected' : '' }}>Rejected</option>
+                    </select>
+                    <button type="submit" class="material-btn material-btn-primary">Search</button>
+                </form>
             </div>
         </div>
         

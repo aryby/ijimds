@@ -2131,3 +2131,124 @@ body {
     display: none;
   }
 } 
+
+/* ===== SUBMISSION DETAILS LAYOUT ===== */
+.submission-details-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--admin-spacing-xl);
+  margin-top: var(--admin-spacing-xl);
+}
+
+.submission-main-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.submission-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.submission-info-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--admin-spacing-lg);
+  align-items: start;
+}
+
+.submission-info-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.submission-info-sidebar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.keywords-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--admin-spacing-sm);
+}
+
+.files-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--admin-spacing-lg);
+}
+
+.file-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.file-empty {
+  grid-column: 1 / -1;
+}
+
+.reviewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--admin-spacing-md);
+}
+
+.reviewer-status {
+  display: flex;
+  gap: var(--admin-spacing-sm);
+}
+
+.comments-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--admin-spacing-lg);
+}
+
+.comment-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.actions-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-spacing-md);
+}
+
+.actions-container .material-btn {
+  width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .submission-details-grid {
+    grid-template-columns: 1fr;
+    gap: var(--admin-spacing-lg);
+  }
+  .submission-info-layout {
+    grid-template-columns: 1fr;
+    gap: var(--admin-spacing-md);
+  }
+  .files-grid {
+    grid-template-columns: 1fr;
+  }
+  .comments-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .submission-details-grid {
+    margin-top: var(--admin-spacing-lg);
+  }
+  .reviewer-header {
+    flex-direction: column;
+    gap: var(--admin-spacing-sm);
+  }
+  .reviewer-status {
+    align-self: flex-start;
+  }
+} 

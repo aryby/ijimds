@@ -12,6 +12,13 @@
     $pendingReviews = $user->reviewerAssignments->where('status', 'invited')->count();
     $activeReviews = $user->reviewerAssignments->where('status', 'agreed')->count();
     $overdueReviews = $user->reviewerAssignments->where('status', 'agreed')->where('review_due_at', '<', now())->count();
+    
+    // Corrections statistics
+    $totalCorrections = $correctionAssignments->count();
+    $pendingCorrections = $correctionAssignments->where('status', 'invited')->count();
+    $activeCorrections = $correctionAssignments->where('status', 'agreed')->count();
+    $completedCorrections = \App\Models\CorrectionReviewerComment::where('reviewer_id', $user->id)
+        ->where('status', 'completed')->count();
 @endphp
 
 <div class="profile-page">
@@ -121,6 +128,166 @@
                 @endif
             </div>
         </div>
+
+        <!-- Corrections Statistics -->
+        @if($totalCorrections > 0 || $completedCorrections > 0)
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-history"></i>
+                    Corrections Statistics
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">{{ $pendingCorrections }}</div>
+                            <div class="stat-label">Pending Corrections</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">{{ $activeCorrections }}</div>
+                            <div class="stat-label">Active Corrections</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">{{ $completedCorrections }}</div>
+                            <div class="stat-label">Corrections Completed</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">{{ $totalCorrections + $completedCorrections }}</div>
+                            <div class="stat-label">Total Corrections</div>
+                        </div>
+                    </div>
+                </div>
+
+                @if($totalCorrections + $completedCorrections > 0)
+                <div class="review-performance">
+                    <h3>Corrections Performance</h3>
+                    <div class="performance-grid">
+                        <div class="performance-item">
+                            <div class="performance-label">Completion Rate</div>
+                            <div class="performance-value">{{ ($totalCorrections + $completedCorrections) > 0 ? round(($completedCorrections / ($totalCorrections + $completedCorrections)) * 100) : 0 }}%</div>
+                        </div>
+                        <div class="performance-item">
+                            <div class="performance-label">In Progress</div>
+                            <div class="performance-value">{{ $activeCorrections }}</div>
+                        </div>
+                        <div class="performance-item">
+                            <div class="performance-label">Awaiting Response</div>
+                            <div class="performance-value">{{ $pendingCorrections }}</div>
+                        </div>
+                    </div>
+                </div>
+                @endif
+            </div>
+        </div>
+        @endif
+
+        <!-- Pending Corrections -->
+        @if(isset($correctionAssignments) && $correctionAssignments->count() > 0)
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-edit"></i>
+                    Pending Corrections Review
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="activity-timeline">
+                    @foreach($correctionAssignments as $correctionAssignment)
+                        @php
+                            $correction = $correctionAssignment->correction;
+                            $submission = $correction->submission;
+                            $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+                        @endphp
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                @if($correctionAssignment->status === 'completed')
+                                    <i class="fas fa-check-circle text-success"></i>
+                                @elseif($correctionAssignment->status === 'agreed')
+                                    <i class="fas fa-edit text-info"></i>
+                                @else
+                                    <i class="fas fa-clock text-warning"></i>
+                                @endif
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-meta">
+                                    <h4>{{ Str::limit($submission->title, 60) }} - Version {{ $correction->version_number }}</h4>
+                                    <div class="activity-status">
+                                        <span class="status-badge status-{{ $correctionAssignment->status }}">
+                                            {{ ucfirst($correctionAssignment->status) }}
+                                        </span>
+                                        <span class="correction-badge">
+                                            Correction Review
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="submission-meta">
+                                    <div class="meta-item">
+                                        <i class="fas fa-hashtag"></i>
+                                        <span>ID: {{ $referenceNumber }}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fas fa-user"></i>
+                                        <span>Author: {{ $submission->user->name }}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fas fa-calendar"></i>
+                                        <span>Correction Submitted: {{ $correction->created_at->format('M d, Y') }}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Invited: {{ $correctionAssignment->invited_at->format('M d, Y') }}</span>
+                                    </div>
+                                </div>
+
+                                <div class="activity-actions">
+                                    @if($correctionAssignment->status === 'invited')
+                                        <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                            View Correction
+                                        </a>
+                                    @elseif($correctionAssignment->status === 'agreed')
+                                        <a href="{{ route('reviewer.corrections.comment', $correction->id) }}" class="btn btn-primary btn-sm">
+                                            <i class="fas fa-comment"></i>
+                                            Review & Comment
+                                        </a>
+                                    @elseif($correctionAssignment->status === 'completed')
+                                        <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="btn btn-outline btn-sm">
+                                            <i class="fas fa-eye"></i>
+                                            View Review
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+        @endif
 
         <!-- Recent Assignments -->
         <div class="card">
@@ -309,5 +476,18 @@
         </div>
     </div>
 </div>
+
+<style>
+.correction-badge {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+</style>
 
 @endsection 

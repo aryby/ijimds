@@ -19,14 +19,34 @@ class SubmissionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = auth()->user();
         $query = Submission::with(['user', 'category'])->latest('submission_date');
         if ($user->role === 'author') {
             $query->where('user_id', $user->id);
         }
-        $submissions = $query->paginate(15);
+        // Search functionality
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('abstract', 'like', "%{$search}%")
+                  ->orWhere('keywords', 'like', "%{$search}%")
+                  ->orWhereHas('user', function($userQuery) use ($search) {
+                      $userQuery->where('name', 'like', "%{$search}%")
+                                ->orWhere('email', 'like', "%{$search}%");
+                  })
+                  ->orWhereHas('category', function($categoryQuery) use ($search) {
+                      $categoryQuery->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+        // Filter by status
+        if ($request->filled('status') && $request->status !== '') {
+            $query->where('status', $request->status);
+        }
+        $submissions = $query->paginate(15)->withQueryString();
         return view('admin.submissions.index', compact('submissions'));
     }
 
@@ -93,7 +113,15 @@ class SubmissionController extends Controller
      */
     public function show(string $id)
     {
-        $submission = Submission::with(['user', 'category'])->findOrFail($id);
+        $submission = Submission::with([
+            'user', 
+            'category', 
+            'reviewerAssignments.reviewer', 
+            'reviewerAssignments.editor',
+            'corrections.reviewerComments.reviewer',
+            'corrections.reviewerComments.editor',
+            'corrections.user'
+        ])->findOrFail($id);
         
         return view('admin.submissions.show', compact('submission'));
     }
@@ -103,7 +131,16 @@ class SubmissionController extends Controller
      */
     public function edit(string $id)
     {
-        $submission = Submission::findOrFail($id);
+        $submission = Submission::with([
+            'user',
+            'category',
+            'suggestedReviewers',
+            'reviewerAssignments.reviewer',
+            'reviewerAssignments.editor',
+            'corrections.reviewerComments.reviewer',
+            'corrections.reviewerComments.editor',
+            'corrections.user'
+        ])->findOrFail($id);
         $categories = Category::all();
         $users = User::all();
         
@@ -424,7 +461,7 @@ class SubmissionController extends Controller
                     'password' => $password
                 ];
 
-                // Send invitation email
+                // Send invitation email with password for new user
                 $this->sendReviewerInvitationEmail($user, $submission, $password);
             }
         }
@@ -502,8 +539,8 @@ class SubmissionController extends Controller
                         'password' => $password
                     ];
 
-                    // Send invitation email
-                    $this->sendReviewerInvitationEmail($user, $submission, $password);
+                                    // Send invitation email with password for new user
+                $this->sendReviewerInvitationEmail($user, $submission, $password);
                 }
             } elseif ($reviewerType === 'user') {
                 // Handle existing user reviewer
@@ -564,107 +601,34 @@ class SubmissionController extends Controller
      */
     private function sendReviewerInvitationEmail(User $reviewer, Submission $submission, $password = null)
     {
-        $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
-        
-        if ($password) {
-            // New reviewer account with password
-            $emailContent = "
-# Invitation to Review Manuscript for the International Journal of Intelligent Management and Data Systems
-
-Dear Dr./Prof. {$reviewer->name},<br>
-
-I hope this message finds you well.<br>
-
-On behalf of the Editorial Board of the International Journal of Intelligent Management and Data Systems, I am pleased to invite you to review a manuscript that has been submitted for possible publication in our journal.
-<br>
-**Manuscript Title:** \"{$submission->title}\"  
-<br>
-**Manuscript ID:** {$referenceNumber}
-<br>
-**Abstract:**  
-{$submission->abstract}
-<br>
-Given your expertise, we believe you would provide valuable insights and constructive feedback to ensure the quality and relevance of the research.
-<br>
-Should you accept this invitation, we kindly ask that you complete your review within **14 days** from the date of acceptance.
-<br>
-To respond to this invitation and access the manuscript, please log into our submission system:
-<br>
-## Reviewer Login Details:<br>
-- **Username:** {$reviewer->email}
-<br>
-- **Password:** {$password}<br>
-
-## Next Steps:<br>
-1. Login to your reviewer dashboard at: " . route('login') . "<br>
-2. Navigate to your assigned submissions<br>
-3. Download and review the manuscript<br>
-4. Submit your review comments and recommendation<br>
-<br>
-We appreciate your time and dedication to supporting scholarly publishing, and we hope you will be able to assist us in this important process.<br>
-<br>
-Please don't hesitate to contact us if you have any questions or require further information.<br>
-<br>
-Warm regards,<br>
-<br>
-**Editorial Office**
-<br>
-International Journal of Intelligent Management and Data Systems<br>
-Email: editor@ijimds.org<br>
-Website: https://www.ijimds.org<br>
-            ";
-        } else {
-            // Existing reviewer
-            $emailContent = "
-# Invitation to Review Manuscript for the International Journal of Intelligent Management and Data Systems
-<br>
-Dear Dr./Prof. {$reviewer->name},<br>
-<br>
-I hope this message finds you well.<br>
-
-On behalf of the Editorial Board of the International Journal of Intelligent Management and Data Systems, I am pleased to invite you to review a manuscript that has been submitted for possible publication in our journal.
-<br>
-**Manuscript Title:** \"{$submission->title}\"  <br>
-**Manuscript ID:** {$referenceNumber}
-<br>
-**Abstract:**  
-{$submission->abstract}
-<br>    
-Given your expertise, we believe you would provide valuable insights and constructive feedback to ensure the quality and relevance of the research.
-<br>
-Should you accept this invitation, we kindly ask that you complete your review within **14 days** from the date of acceptance.
-<br>
-To respond to this invitation and access the manuscript, please log into our submission system:
-<br>
-## Reviewer Login Details:
-- **Username:** {$reviewer->email}
-- **Password:** Use your existing password
-<br>
-## Next Steps:
-1. Login to your reviewer dashboard at: " . route('login') . "<br>
-2. Navigate to your assigned submissions<br>
-3. Download and review the manuscript<br>
-4. Submit your review comments and recommendation<br>
-<br>
-We appreciate your time and dedication to supporting scholarly publishing, and we hope you will be able to assist us in this important process.
-<br>
-Please don't hesitate to contact us if you have any questions or require further information.<br>
-<br>
-Warm regards,<br>
-<br>
-**Editorial Office**  <br>
-International Journal of Intelligent Management and Data Systems  <br>
-Email: editor@ijimds.org  <br>
-Website: https://www.ijimds.org<br>
-            ";
-        }
-
         try {
-            \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($reviewer, $submission) {
-                $message->to($reviewer->email)
-                        ->subject('Invitation to Review Manuscript for the International Journal of Intelligent Management and Data Systems')
-                        ->from(config('mail.from.address'), config('mail.from.name'));
-            }, 'Invitation to Review Manuscript for the International Journal of Intelligent Management and Data Systems');
+            // Get or create reviewer assignment
+            $assignment = ReviewerSubmissionAssignment::where('submission_id', $submission->id)
+                ->where('reviewer_id', $reviewer->id)
+                ->first();
+            
+            if (!$assignment) {
+                $assignment = ReviewerSubmissionAssignment::create([
+                    'submission_id' => $submission->id,
+                    'reviewer_id' => $reviewer->id,
+                    'editor_id' => auth()->id(),
+                    'invited_at' => now(),
+                    'status' => 'invited'
+                ]);
+            }
+
+            // Set review due date if not set (14 days from now)
+            if (!$assignment->review_due_at) {
+                $assignment->update(['review_due_at' => now()->addDays(14)]);
+            }
+
+            // Store password temporarily in assignment for email template
+            if ($password) {
+                $assignment->password = $password;
+            }
+
+            return \App\Helpers\EmailHelper::sendReviewerAssignmentEmail($assignment);
+            
         } catch (\Exception $e) {
             \Log::error('Failed to send reviewer invitation email', [
                 'reviewer_id' => $reviewer->id,
@@ -674,8 +638,6 @@ Website: https://www.ijimds.org<br>
             ]);
             return false;
         }
-        
-        return true;
     }
 
     /**

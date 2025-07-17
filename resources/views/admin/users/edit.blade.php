@@ -50,6 +50,10 @@
                     <label for="password_confirmation" class="form-label">Confirm Password</label>
                     <input type="password" class="form-control" id="password_confirmation" name="password_confirmation">
                 </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="email_verified_at" name="email_verified_at" value="1" {{ old('email_verified_at', $user->email_verified_at) ? 'checked' : '' }}>
+                    <label class="form-check-label" for="email_verified_at">Email Verified</label>
+                </div>
                 <button type="submit" class="btn btn-primary">Update User</button>
                 <a href="{{ route('admin.users.index') }}" class="btn btn-secondary">Cancel</a>
             </form>

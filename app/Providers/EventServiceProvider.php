@@ -7,6 +7,8 @@ use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Event;
 use App\Listeners\SendNewUserRegistrationNotification;
+use App\Events\NewSubmissionCreated;
+use App\Listeners\NotifyReviewersOfNewSubmission;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -19,6 +21,9 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
             SendNewUserRegistrationNotification::class,
+        ],
+        NewSubmissionCreated::class => [
+            NotifyReviewersOfNewSubmission::class,
         ],
     ];
 

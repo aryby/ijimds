@@ -36,7 +36,7 @@
                 <div class="col-md-4">
                     <input type="search" name="search" class="form-control" placeholder="Search by name or email..." value="{{ request('search') }}">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <select name="role" class="form-control">
                         <option value="">All Roles</option>
                         <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
@@ -45,12 +45,19 @@
                         <option value="author" {{ request('role') == 'author' ? 'selected' : '' }}>Author</option>
                     </select>
                 </div>
+                <div class="col-md-2">
+                    <select name="email_verified" class="form-control">
+                        <option value="">All Email Status</option>
+                        <option value="verified" {{ request('email_verified') == 'verified' ? 'selected' : '' }}>Verified</option>
+                        <option value="unverified" {{ request('email_verified') == 'unverified' ? 'selected' : '' }}>Unverified</option>
+                    </select>
+                </div>
                 <div class="col-md-3">
                     <button type="submit" class="material-btn material-btn-secondary">
                         <i class="material-icon">search</i>
                         <span>Search</span>
                     </button>
-                    @if(request('search') || request('role'))
+                    @if(request('search') || request('role') || request('email_verified'))
                         <a href="{{ route('admin.users.index') }}" class="material-btn material-btn-text">
                             <i class="material-icon">clear</i>
                             <span>Clear</span>

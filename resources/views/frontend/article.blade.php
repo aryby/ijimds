@@ -230,21 +230,21 @@
                     <div class="journalcard__metrics">
                         <span class="sc-kPVwWT hZDpyF">
                             <span class="sc-hwwEjo cdchLr">
-                                <strong>Submission to First Decision: </strong>26 days
+                                <strong>Submission to First Decision: </strong>15 days
                             </span>
                         </span>
                     </div>
                     <div class="journalcard__metrics">
                         <span class="sc-kPVwWT hZDpyF">
                             <span class="sc-hwwEjo cdchLr">
-                                <strong>Submission to Acceptance:</strong> 86 days
+                                <strong>Submission to Acceptance:</strong> 45 days
                             </span>
                         </span>
                     </div>
                     <div class="journalcard__metrics">
                         <span class="sc-kPVwWT hZDpyF">
                             <span class="sc-hwwEjo cdchLr">
-                                <strong>Accept to Publish:</strong> 21 days
+                                <strong>Accept to Publish:</strong> 11 days
                             </span>
                         </span>
                     </div>

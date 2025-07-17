@@ -61,6 +61,22 @@ class Submission extends Model
         return $this->hasMany(\App\Models\SuggestedReviewer::class);
     }
 
+    /**
+     * Get submission corrections (historic versions)
+     */
+    public function corrections()
+    {
+        return $this->hasMany(SubmissionCorrection::class)->orderBy('version_number');
+    }
+
+    /**
+     * Get the latest correction for this submission
+     */
+    public function latestCorrection()
+    {
+        return $this->hasOne(SubmissionCorrection::class)->latestOfMany('version_number');
+    }
+
     public function scopeSubmitted($query)
     {
         return $query->where('status', 'submitted');

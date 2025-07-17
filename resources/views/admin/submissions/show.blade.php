@@ -26,9 +26,9 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="submission-details-grid">
         <!-- Main Content -->
-        <div class="col-lg-8">
+        <div class="submission-main-content">
             <!-- Submission Information -->
             <div class="material-card material-elevation-1 mb-4">
                 <div class="material-card-header">
@@ -38,8 +38,8 @@
                     </div>
                 </div>
                 <div class="material-card-content">
-                    <div class="row">
-                        <div class="col-md-8">
+                    <div class="submission-info-layout">
+                        <div class="submission-info-main">
                             <h2 class="mb-3" style="font-size: 1.4rem; line-height: 1.3;">{{ $submission->title }}</h2>
                             <div class="mb-3">
                                 <div class="mb-2">
@@ -73,7 +73,7 @@
                                 @endif
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="submission-info-sidebar">
                             <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width: 180px; height: 225px;">
                                 <i class="material-icon text-muted" style="font-size: 2.5rem;">description</i>
                             </div>
@@ -105,7 +105,7 @@
                         </div>
                     </div>
                     <div class="material-card-content">
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="keywords-container">
                             @foreach(explode(',', $submission->keywords) as $keyword)
                                 <span class="material-chip material-chip-outlined" style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">{{ trim($keyword) }}</span>
                             @endforeach
@@ -140,9 +140,9 @@
                     </div>
                 </div>
                 <div class="material-card-content">
-                    <div class="row">
+                    <div class="files-grid">
                         @if($submission->manuscript_file)
-                            <div class="col-md-6 mb-3">
+                            <div class="file-item">
                                 <div class="material-file-preview">
                                     <div class="material-file-preview-icon">
                                         <i class="material-icon">picture_as_pdf</i>
@@ -164,7 +164,7 @@
                         @endif
                         
                         @if($submission->supplementary_files)
-                            <div class="col-md-6 mb-3">
+                            <div class="file-item">
                                 <div class="material-file-preview">
                                     <div class="material-file-preview-icon">
                                         <i class="material-icon">folder</i>
@@ -186,7 +186,7 @@
                         @endif
                         
                         @if(!$submission->manuscript_file && !$submission->supplementary_files)
-                            <div class="col-12">
+                            <div class="file-empty">
                                 <div class="material-empty-state">
                                     <div class="material-empty-state-icon">
                                         <i class="material-icon">attach_file</i>
@@ -209,45 +209,251 @@
                     </div>
                 </div>
                 <div class="material-card-content">
-                    <div class="row">
-                        <div class="col-md-6 mb-4">
-                            <h6 class="fw-semibold mb-3">
-                                <i class="material-icon">person</i> Reviewer Comments
-                            </h6>
+                    @if($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0)
+                        <div class="material-list">
+                            @foreach($submission->reviewerAssignments as $assignment)
+                                <div class="material-list-item material-elevation-1 mb-3">
+                                    <div class="material-list-item-content">
+                                        <div class="material-list-item-primary">
+                                            <div class="reviewer-header">
+                                                <div class="material-list-item-title" style="font-size: 0.9rem;">
+                                                    <i class="material-icon">person</i>
+                                                    {{ $assignment->reviewer->name ?? 'Unknown Reviewer' }}
+                                                </div>
+                                                <div class="reviewer-status">
+                                                    <span class="material-chip material-chip-{{ $assignment->status === 'submitted' ? 'success' : ($assignment->status === 'agreed' ? 'info' : ($assignment->status === 'invited' ? 'info' : 'secondary')) }}" style="font-size: 0.65rem; padding:0.1rem 0.3rem;">
+                                                        {{ ucfirst($assignment->status) }}
+                                                    </span>
+                                                    @if($assignment->recommendation)
+                                                        <span class="material-chip material-chip-outlined" style="font-size: 0.65rem; padding:0.1rem 0.3rem;">
+                                                            {{ ucfirst($assignment->recommendation) }}
+                                                        </span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="material-list-item-subtitle" style="font-size: 0.8rem; color: var(--md-text-secondary);">
+                                                <i class="material-icon">schedule</i>
+                                                Assigned: {{ $assignment->invited_at ? $assignment->invited_at->format('M d, Y') : 'N/A' }}
+                                                @if($assignment->agreed_at)
+                                                    | Agreed: {{ $assignment->agreed_at->format('M d, Y') }}
+                                                @endif
+                                                @if($assignment->review_due_at)
+                                                    | Due: {{ $assignment->review_due_at->format('M d, Y') }}
+                                                @endif
+                                            </div>
+                                            
+                                            @if($assignment->reviewer_comments)
+                                                <div class="mt-3">
+                                                    <h6 class="fw-semibold mb-2" style="font-size: 0.85rem;">Review Comments:</h6>
+                                                    <div class="bg-light p-3 rounded" style="font-size: 0.85rem; line-height: 1.5;">
+                                                        {{ $assignment->reviewer_comments }}
+                                                    </div>
+                                                </div>
+                                            @endif
+                                            
+                                            @if($assignment->recommendation)
+                                                <div class="mt-2">
+                                                    <h6 class="fw-semibold mb-2" style="font-size: 0.85rem;">Recommendation:</h6>
+                                                    <div class="bg-light p-2 rounded" style="font-size: 0.85rem;">
+                                                        <strong>{{ ucfirst($assignment->recommendation) }}</strong>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="text-center py-4">
+                            <i class="material-icon text-muted" style="font-size:3rem;">comment</i>
+                            <h4 class="text-muted mt-3">No Review Assignments</h4>
+                            <p class="text-muted mb-0">No reviewers have been assigned to this submission yet.</p>
+                        </div>
+                    @endif
+                    
+                    <!-- Legacy Comments Section -->
+                    @if($submission->reviewer_comments || $submission->editor_comments)
+                        <hr class="my-4">
+                        <h6 class="fw-semibold mb-3">Additional Comments</h6>
+                        <div class="comments-grid">
                             @if($submission->reviewer_comments)
-                                <div class="bg-light p-3 rounded" style="font-size: 0.9rem; line-height: 1.6;">
-                                    {{ $submission->reviewer_comments }}
-                                </div>
-                            @else
-                                <div class="text-center py-3">
-                                    <i class="material-icon text-muted" style="font-size: 2rem;">comment</i>
-                                    <p class="text-muted mb-0 mt-2">No reviewer comments yet</p>
+                                <div class="comment-item">
+                                    <h6 class="fw-semibold mb-2" style="font-size: 0.85rem;">
+                                        <i class="material-icon">person</i> General Reviewer Comments
+                                    </h6>
+                                    <div class="bg-light p-3 rounded" style="font-size: 0.85rem; line-height: 1.5;">
+                                        {{ $submission->reviewer_comments }}
+                                    </div>
                                 </div>
                             @endif
-                        </div>
-                        
-                        <div class="col-md-6 mb-4">
-                            <h6 class="fw-semibold mb-3">
-                                <i class="material-icon">edit</i> Editor Comments
-                            </h6>
+                            
                             @if($submission->editor_comments)
-                                <div class="bg-light p-3 rounded" style="font-size: 0.9rem; line-height: 1.6;">
-                                    {{ $submission->editor_comments }}
-                                </div>
-                            @else
-                                <div class="text-center py-3">
-                                    <i class="material-icon text-muted" style="font-size: 2rem;">comment</i>
-                                    <p class="text-muted mb-0 mt-2">No editor comments yet</p>
+                                <div class="comment-item">
+                                    <h6 class="fw-semibold mb-2" style="font-size: 0.85rem;">
+                                        <i class="material-icon">edit</i> Editor Comments
+                                    </h6>
+                                    <div class="bg-light p-3 rounded" style="font-size: 0.85rem; line-height: 1.5;">
+                                        {{ $submission->editor_comments }}
+                                    </div>
                                 </div>
                             @endif
                         </div>
+                    @endif
+                </div>
+            </div>
+
+            <!-- Corrections History -->
+            @if($submission->corrections && $submission->corrections->count() > 0)
+            <div class="material-card material-elevation-1 mb-4">
+                <div class="material-card-header">
+                    <div class="material-card-title">
+                        <i class="material-icon">history</i>
+                        <span>Corrections History</span>
+                    </div>
+                </div>
+                <div class="material-card-content">
+                    <div class="corrections-timeline">
+                        @foreach($submission->corrections->sortByDesc('version_number') as $correction)
+                            @php
+                                $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+                            @endphp
+                            <div class="correction-item">
+                                <div class="correction-header">
+                                    <div class="correction-info">
+                                        <h5 class="correction-title">
+                                            <i class="material-icon">edit</i>
+                                            Version {{ $correction->version_number }}
+                                        </h5>
+                                        <div class="correction-meta">
+                                            <span class="meta-item">
+                                                <i class="material-icon">person</i>
+                                                {{ $correction->user->name }}
+                                            </span>
+                                            <span class="meta-item">
+                                                <i class="material-icon">schedule</i>
+                                                {{ $correction->created_at->format('M d, Y H:i') }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="correction-content">
+                                    <!-- Change Summary -->
+                                    <div class="correction-section">
+                                        <h6 class="section-title">
+                                            <i class="material-icon">list_alt</i>
+                                            Summary of Changes
+                                        </h6>
+                                        <div class="section-content">
+                                            {!! nl2br(e($correction->change_summary)) !!}
+                                        </div>
+                                    </div>
+
+                                    <!-- Response to Reviewers -->
+                                    <div class="correction-section">
+                                        <h6 class="section-title">
+                                            <i class="material-icon">reply</i>
+                                            Response to Reviewers
+                                        </h6>
+                                        <div class="section-content">
+                                            {!! nl2br(e($correction->response_to_reviewers)) !!}
+                                        </div>
+                                    </div>
+
+                                    <!-- Manuscript File -->
+                                    @if($correction->corrected_manuscript_path)
+                                    <div class="correction-section">
+                                        <h6 class="section-title">
+                                            <i class="material-icon">attach_file</i>
+                                            Corrected Manuscript
+                                        </h6>
+                                        <div class="section-content">
+                                            <div class="file-download">
+                                                <div class="file-info">
+                                                    <i class="material-icon">picture_as_pdf</i>
+                                                    <span class="file-name">Corrected_Manuscript_V{{ $correction->version_number }}.pdf</span>
+                                                </div>
+                                                <a href="{{ Storage::url($correction->corrected_manuscript_path) }}" 
+                                                   class="material-btn material-btn-outlined material-btn-sm" 
+                                                   target="_blank">
+                                                    <i class="material-icon">download</i>
+                                                    <span>Download</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @endif
+
+                                    <!-- Reviewer Comments on this Correction -->
+                                    @if($correction->reviewerComments && $correction->reviewerComments->count() > 0)
+                                    <div class="correction-section">
+                                        <h6 class="section-title">
+                                            <i class="material-icon">rate_review</i>
+                                            Reviewer Comments
+                                        </h6>
+                                        <div class="correction-reviews">
+                                            @foreach($correction->reviewerComments as $reviewerComment)
+                                                <div class="review-item">
+                                                    <div class="review-header">
+                                                        <div class="reviewer-info">
+                                                            <span class="reviewer-name">{{ $reviewerComment->reviewer->name }}</span>
+                                                            <span class="review-status status-{{ $reviewerComment->status }}">
+                                                                {{ ucfirst($reviewerComment->status) }}
+                                                            </span>
+                                                        </div>
+                                                        @if($reviewerComment->reviewed_at)
+                                                        <div class="review-date">
+                                                            {{ $reviewerComment->reviewed_at->format('M d, Y') }}
+                                                        </div>
+                                                        @endif
+                                                    </div>
+
+                                                    @if($reviewerComment->status === 'completed')
+                                                    <div class="review-content">
+                                                        @if($reviewerComment->recommendation)
+                                                        <div class="review-recommendation">
+                                                            <strong>Recommendation:</strong> 
+                                                            <span class="recommendation-badge recommendation-{{ $reviewerComment->recommendation }}">
+                                                                {{ ucwords(str_replace('_', ' ', $reviewerComment->recommendation)) }}
+                                                            </span>
+                                                        </div>
+                                                        @endif
+
+                                                        @if($reviewerComment->reviewer_comments)
+                                                        <div class="review-comments">
+                                                            <strong>Comments:</strong>
+                                                            <div class="comments-content">
+                                                                {!! nl2br(e($reviewerComment->reviewer_comments)) !!}
+                                                            </div>
+                                                        </div>
+                                                        @endif
+                                                    </div>
+                                                    @else
+                                                    <div class="review-pending">
+                                                        <span class="text-muted">
+                                                            <i class="material-icon">schedule</i>
+                                                            Review pending
+                                                        </span>
+                                                    </div>
+                                                    @endif
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
+            @endif
         </div>
 
         <!-- Sidebar -->
-        <div class="col-lg-4">
+        <div class="submission-sidebar">
             <!-- Suggested Reviewers -->
             <div class="material-card material-elevation-1 mb-4">
                 <div class="material-card-header">
@@ -337,7 +543,7 @@
                     </div>
                 </div>
                 <div class="material-card-content">
-                    <div class="d-grid gap-2">
+                    <div class="actions-container">
                         <a href="{{ route('admin.submissions.edit', $submission->id) }}" class="material-btn material-btn-primary">
                             <i class="material-icon">edit</i>
                             <span>Edit Submission</span>
@@ -418,6 +624,245 @@
     
     .material-card-content {
         padding: 0.75rem;
+    }
+}
+
+/* Corrections Timeline Styles */
+.corrections-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.correction-item {
+    border: 1px solid var(--md-surface-container-high);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--md-surface);
+}
+
+.correction-header {
+    background: var(--md-surface-container);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--md-surface-container-high);
+}
+
+.correction-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--md-text-primary);
+    margin: 0 0 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.correction-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--md-text-secondary);
+    font-size: 0.875rem;
+}
+
+.correction-content {
+    padding: 1.5rem;
+}
+
+.correction-section {
+    margin-bottom: 2rem;
+}
+
+.correction-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--md-text-primary);
+    margin: 0 0 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section-content {
+    color: var(--md-text-secondary);
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+.file-download {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--md-surface-container);
+    border-radius: 8px;
+    border: 1px solid var(--md-surface-container-high);
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--md-text-primary);
+}
+
+.file-info .material-icon {
+    color: var(--md-error);
+    font-size: 1.5rem;
+}
+
+.correction-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.review-item {
+    background: var(--md-surface-container);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--md-surface-container-high);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.reviewer-name {
+    font-weight: 600;
+    color: var(--md-text-primary);
+}
+
+.review-status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.status-invited {
+    background: var(--md-tertiary-container);
+    color: var(--md-on-tertiary-container);
+}
+
+.status-agreed {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+}
+
+.status-completed {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+}
+
+.review-date {
+    font-size: 0.8rem;
+    color: var(--md-text-secondary);
+}
+
+.review-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.review-recommendation {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.recommendation-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.recommendation-accept {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+}
+
+.recommendation-minor_revision {
+    background: var(--md-tertiary-container);
+    color: var(--md-on-tertiary-container);
+}
+
+.recommendation-major_revision {
+    background: var(--md-error-container);
+    color: var(--md-on-error-container);
+}
+
+.recommendation-reject {
+    background: var(--md-error-container);
+    color: var(--md-on-error-container);
+}
+
+.review-comments {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.comments-content {
+    background: var(--md-surface-container-high);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--md-primary);
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.review-pending {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    color: var(--md-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .correction-header, .correction-content {
+        padding: 1rem;
+    }
+    
+    .correction-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .file-download {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .review-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
     }
 }
 </style>

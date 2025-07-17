@@ -5,1233 +5,990 @@
 @section('header', 'Edit Submission')
 
 @section('content')
-<div class="material-dashboard">
+<div class="container-fluid py-4">
     <!-- Page Header -->
-    <div class="page-header">
-        <div class="page-header-content">
-            <div>
-                <h1 class="page-header-title">Edit Submission</h1>
-                <p class="text-muted mb-0">{{ Str::limit($submission->title, 80) }}</p>
-            </div>
-            <div class="page-header-actions">
-                <a href="{{ route('admin.submissions.show', $submission->id) }}" class="material-btn material-btn-secondary">
-                    <i class="material-icon">visibility</i>
-                    <span>View Submission</span>
-                </a>
-                <button type="submit" form="editSubmissionForm" class="material-btn material-btn-primary material-btn-elevated">
-                    <i class="material-icon">save</i>
-                    <span>Update Submission</span>
-                </button>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h3 mb-1">Edit Submission</h1>
+                            <p class="text-muted mb-0">{{ Str::limit($submission->title, 80) }}</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="{{ route('admin.submissions.show', $submission->id) }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+                            <button type="submit" form="editSubmissionForm" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <form id="editSubmissionForm" action="{{ route('admin.submissions.update', $submission->id) }}" method="POST" enctype="multipart/form-data">
-        @csrf
-        @method('PUT')
-        
-        <div class="material-edit-grid">
-            <!-- Main Content -->
-            <div class="material-edit-main">
-                <!-- Basic Information -->
-                <div class="material-card material-elevation-2">
-                    <div class="material-card-header">
-                        <div class="material-card-title">
-                            <i class="material-icon">article</i>
-                            <span>Manuscript Details</span>
-                        </div>
-                    </div>
-                    <div class="material-card-content">
-                        <div class="material-form-grid">
-                            <div class="material-form-field material-form-field-full">
-                                <label for="title" class="material-form-label">Manuscript Title <span class="material-required">*</span></label>
-                                <input type="text" class="material-form-input @error('title') material-form-input-error @enderror" 
-                                       id="title" name="title" value="{{ old('title', $submission->title) }}" required>
-                                @error('title')
-                                    <div class="material-form-error">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="material-form-field material-form-field-full">
-                                <label for="abstract" class="material-form-label">Abstract <span class="material-required">*</span></label>
-                                <textarea class="material-form-textarea @error('abstract') material-form-input-error @enderror" 
-                                          id="abstract" name="abstract" rows="4" required>{{ old('abstract', $submission->abstract) }}</textarea>
-                                @error('abstract')
-                                    <div class="material-form-error">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="material-form-field material-form-field-full">
-                                <label for="keywords" class="material-form-label">Keywords <span class="material-required">*</span></label>
-                                <input type="text" class="material-form-input @error('keywords') material-form-input-error @enderror" 
-                                       id="keywords" name="keywords" value="{{ old('keywords', $submission->keywords) }}" 
-                                       placeholder="e.g., artificial intelligence, machine learning, data science" required>
-                                <div class="material-form-help">Separate keywords with commas</div>
-                                @error('keywords')
-                                    <div class="material-form-error">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="material-form-field material-form-field-full">
-                                <label for="cover_letter" class="material-form-label">Cover Letter</label>
-                                <textarea class="material-form-textarea @error('cover_letter') material-form-input-error @enderror" 
-                                          id="cover_letter" name="cover_letter" rows="4">{{ old('cover_letter', $submission->cover_letter) }}</textarea>
-                                @error('cover_letter')
-                                    <div class="material-form-error">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
+    <!-- Main Content -->
+    <div class="row">
+        <!-- Left Column - Main Form -->
+        <div class="col-lg-8">
+            <!-- Submission Form -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-file-alt"></i> Submission Details</h5>
                 </div>
-
-                <!-- Files Section -->
-                <div class="material-card material-elevation-2">
-                    <div class="material-card-header">
-                        <div class="material-card-title">
-                            <i class="material-icon">attach_file</i>
-                            <span>Submission Files</span>
+                <div class="card-body">
+                    <form id="editSubmissionForm" action="{{ route('admin.submissions.update', $submission->id) }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        @method('PUT')
+                        
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('title') is-invalid @enderror" 
+                                   id="title" name="title" value="{{ old('title', $submission->title) }}" required>
+                            @error('title')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
-                    </div>
-                    <div class="material-card-content">
-                        <div class="material-form-grid">
-                            @if($submission->manuscript_file)
-                                <div class="material-form-field material-form-field-full">
-                                    <label class="material-form-label">Current Manuscript</label>
-                                    <div class="material-file-preview">
-                                        <div class="material-file-preview-icon">
-                                            <i class="material-icon">picture_as_pdf</i>
-                                        </div>
-                                        <div class="material-file-preview-content">
-                                            <div class="material-file-preview-title">Current Manuscript File</div>
-                                            <a href="{{ Storage::url($submission->manuscript_file) }}" 
-                                               target="_blank" 
-                                               class="material-btn material-btn-text">
-                                                <i class="material-icon">open_in_new</i>
-                                                <span>View Current File</span>
+
+                        <!-- Abstract -->
+                        <div class="mb-3">
+                            <label for="abstract" class="form-label">Abstract <span class="text-danger">*</span></label>
+                            <textarea class="form-control @error('abstract') is-invalid @enderror" 
+                                      id="abstract" name="abstract" rows="4" required>{{ old('abstract', $submission->abstract) }}</textarea>
+                            @error('abstract')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Keywords -->
+                        <div class="mb-3">
+                            <label for="keywords" class="form-label">Keywords</label>
+                            <input type="text" class="form-control @error('keywords') is-invalid @enderror" 
+                                   id="keywords" name="keywords" value="{{ old('keywords', $submission->keywords) }}" 
+                                   placeholder="e.g., artificial intelligence, machine learning, data science">
+                            <div class="form-text">Separate keywords with commas</div>
+                            @error('keywords')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Files Section -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="manuscript_file" class="form-label">Manuscript File</label>
+                                    @if($submission->manuscript_file)
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-file-pdf"></i> Current file available
+                                            <a href="{{ Storage::url($submission->manuscript_file) }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                                <i class="fas fa-download"></i> Download
                                             </a>
                                         </div>
-                                    </div>
+                                    @endif
+                                    <input type="file" class="form-control @error('manuscript_file') is-invalid @enderror" 
+                                           id="manuscript_file" name="manuscript_file" accept=".pdf,.doc,.docx">
+                                    <div class="form-text">Upload new file to replace current one. Max size: 10MB</div>
+                                    @error('manuscript_file')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
-                            @endif
-
-                            <div class="material-form-field material-form-field-full">
-                                <label for="manuscript_file" class="material-form-label">Update Manuscript File</label>
-                                <input type="file" class="material-form-file @error('manuscript_file') material-form-input-error @enderror" 
-                                       id="manuscript_file" name="manuscript_file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-                                <div class="material-form-help">Max size: 10MB. Formats: PDF, DOC, DOCX</div>
-                                @error('manuscript_file')
-                                    <div class="material-form-error">{{ $message }}</div>
-                                @enderror
                             </div>
-
-                            @if($submission->supplementary_files)
-                                <div class="material-form-field material-form-field-full">
-                                    <label class="material-form-label">Current Supplementary Files</label>
-                                    <div class="material-file-preview">
-                                        <div class="material-file-preview-icon">
-                                            <i class="material-icon">folder</i>
-                                        </div>
-                                        <div class="material-file-preview-content">
-                                            <div class="material-file-preview-title">Current Supplementary Files</div>
-                                            <a href="{{ Storage::url($submission->supplementary_files) }}" 
-                                               target="_blank" 
-                                               class="material-btn material-btn-text">
-                                                <i class="material-icon">open_in_new</i>
-                                                <span>View Current Files</span>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="supplementary_files" class="form-label">Supplementary Files</label>
+                                    @if($submission->supplementary_files)
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-file-archive"></i> Current files available
+                                            <a href="{{ Storage::url($submission->supplementary_files) }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                                <i class="fas fa-download"></i> Download
                                             </a>
                                         </div>
-                                    </div>
+                                    @endif
+                                    <input type="file" class="form-control @error('supplementary_files') is-invalid @enderror" 
+                                           id="supplementary_files" name="supplementary_files" accept=".pdf,.doc,.docx,.zip,.rar">
+                                    <div class="form-text">Upload new files to replace current ones. Max size: 20MB</div>
+                                    @error('supplementary_files')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
-                            @endif
-
-                            <div class="material-form-field material-form-field-full">
-                                <label for="supplementary_files" class="material-form-label">Update Supplementary Files</label>
-                                <input type="file" class="material-form-file @error('supplementary_files') material-form-input-error @enderror" 
-                                       id="supplementary_files" name="supplementary_files" accept=".pdf,.doc,.docx,.zip,.rar,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/zip,application/x-zip-compressed,application/x-rar-compressed">
-                                <div class="material-form-help">Max size: 20MB. Formats: PDF, DOC, DOCX, ZIP, RAR</div>
-                                @error('supplementary_files')
-                                    <div class="material-form-error">{{ $message }}</div>
-                                @enderror
                             </div>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Review Comments -->
-                <div class="material-card material-elevation-2">
-                    <div class="material-card-header">
-                        <div class="material-card-title">
-                            <i class="material-icon">comment</i>
-                            <span>Review Comments</span>
-                        </div>
-                    </div>
-                    <div class="material-card-content">
-                        <div class="material-form-row">
-                            <div class="material-form-field material-form-field-half">
-                                <label for="reviewer_comments" class="material-form-label">Reviewer Comments</label>
-                                <textarea class="material-form-textarea @error('reviewer_comments') material-form-input-error @enderror" 
-                                          id="reviewer_comments" name="reviewer_comments" rows="3">{{ old('reviewer_comments', $submission->reviewer_comments) }}</textarea>
-                                @error('reviewer_comments')
-                                    <div class="material-form-error">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            
-                            <div class="material-form-field material-form-field-half">
-                                <label for="editor_comments" class="material-form-label">Editor Comments</label>
-                                <textarea class="material-form-textarea @error('editor_comments') material-form-input-error @enderror" 
-                                          id="editor_comments" name="editor_comments" rows="3">{{ old('editor_comments', $submission->editor_comments) }}</textarea>
-                                @error('editor_comments')
-                                    <div class="material-form-error">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sidebar -->
-            <div class="material-edit-sidebar">
-                <!-- Submission Details -->
-                <div class="material-card material-elevation-2">
-                    <div class="material-card-header">
-                        <div class="material-card-title">
-                            <i class="material-icon">settings</i>
-                            <span>Submission Details</span>
-                        </div>
-                    </div>
-                    <div class="material-card-content">
-                        <div class="material-form-field">
-                            <label for="user_id" class="material-form-label">Submitter <span class="material-required">*</span></label>
-                            <select class="material-form-select @error('user_id') material-form-input-error @enderror" 
-                                    id="user_id" name="user_id" required>
-                                <option value="">Select Submitter</option>
-                                @foreach($users as $user)
-                                    <option value="{{ $user->id }}" 
-                                            {{ old('user_id', $submission->user_id) == $user->id ? 'selected' : '' }}>
-                                        {{ $user->name }} ({{ $user->email }})
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('user_id')
-                                <div class="material-form-error">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div class="material-form-field">
-                            <label for="category_id" class="material-form-label">Category <span class="material-required">*</span></label>
-                            <select class="material-form-select @error('category_id') material-form-input-error @enderror" 
-                                    id="category_id" name="category_id" required>
-                                <option value="">Select Category</option>
-                                @foreach($categories as $category)
-                                    <option value="{{ $category->id }}" 
-                                            {{ old('category_id', $submission->category_id) == $category->id ? 'selected' : '' }}>
-                                        {{ $category->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('category_id')
-                                <div class="material-form-error">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div class="material-form-field">
-                            <label for="status" class="material-form-label">Status <span class="material-required">*</span></label>
-                            <select class="material-form-select @error('status') material-form-input-error @enderror" 
-                                    id="status" name="status" required>
-                                <option value="submitted" {{ old('status', $submission->status) == 'submitted' ? 'selected' : '' }}>Submitted</option>
-                                <option value="under_review" {{ old('status', $submission->status) == 'under_review' ? 'selected' : '' }}>Under Review</option>
-                                <option value="accepted" {{ old('status', $submission->status) == 'accepted' ? 'selected' : '' }}>Accepted</option>
-                                <option value="rejected" {{ old('status', $submission->status) == 'rejected' ? 'selected' : '' }}>Rejected</option>
-                            </select>
-                            @error('status')
-                                <div class="material-form-error">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div class="material-form-field">
-                            <label for="submission_date" class="material-form-label">Submission Date <span class="material-required">*</span></label>
-                            <input type="date" class="material-form-input @error('submission_date') material-form-input-error @enderror" 
-                                   id="submission_date" name="submission_date" 
-                                   value="{{ old('submission_date', $submission->submission_date->format('Y-m-d')) }}" required>
-                            @error('submission_date')
-                                <div class="material-form-error">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div class="material-form-field">
-                            <label for="review_deadline" class="material-form-label">Review Deadline</label>
-                            <input type="date" class="material-form-input @error('review_deadline') material-form-input-error @enderror" 
-                                   id="review_deadline" name="review_deadline" 
-                                   value="{{ old('review_deadline', $submission->review_deadline ? $submission->review_deadline->format('Y-m-d') : '') }}">
-                            @error('review_deadline')
-                                <div class="material-form-error">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Suggested Reviewers -->
-                <div class="material-card material-elevation-2">
-                    <div class="material-card-header">
-                        <div class="material-card-title">
-                            <i class="material-icon">people</i>
-                            <span>Suggested Reviewers</span>
-                        </div>
-                    </div>
-                    <div class="material-card-content">
-                        @if($submission->suggestedReviewers && $submission->suggestedReviewers->count() > 0)
-                            <div class="material-list">
-                                @foreach($submission->suggestedReviewers as $reviewer)
-                                    <div class="material-list-item material-elevation-1">
-                                        <div class="material-list-item-content">
-                                            <div class="material-list-item-primary">
-                                                <div class="material-list-item-title" style="font-size: 0.85rem;">
-                                                    {{ $reviewer->firstname }} {{ $reviewer->lastname }}
-                                                </div>
-                                                <div class="material-list-item-subtitle" style="font-size: 0.8rem;">
-                                                    {{ $reviewer->email }}
-                                                </div>
-                                                @if($reviewer->affiliation)
-                                                    <div class="material-list-item-meta">
-                                                        <span class="material-chip material-chip-outlined" style="font-size: 0.65rem; padding: 0.1rem 0.3rem;">
-                                                            {{ Str::limit($reviewer->affiliation, 40) }}
-                                                        </span>
-                                                    </div>
-                                                @endif
-                                                @if($reviewer->notes)
-                                                    <div class="mt-2">
-                                                        <small class="text-muted" style="font-size: 0.75rem; line-height: 1.4;">
-                                                            <strong>Notes:</strong> {{ Str::limit($reviewer->notes, 100) }}
-                                                        </small>
-                                                    </div>
-                                                @endif
-                                            </div>
-                                            <div class="material-list-item-actions">
-                                                <button type="button" class="material-btn material-btn-icon" 
-                                                        onclick="editReviewer({{ $reviewer->id }})" 
-                                                        title="Edit Reviewer">
-                                                    <i class="material-icon">edit</i>
-                                                </button>
-                                                <button type="button" class="material-btn material-btn-icon" 
-                                                        onclick="deleteReviewer({{ $reviewer->id }})" 
-                                                        title="Delete Reviewer"
-                                                        style="color: var(--md-error);">
-                                                    <i class="material-icon">delete</i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-                            <div class="mt-3">
-                                <button type="button" class="material-btn material-btn-secondary w-100" onclick="addReviewer()">
-                                    <i class="material-icon">person_add</i>
-                                    <span>Add Reviewer</span>
-                                </button>
-                            </div>
-                        @else
-                            <div class="material-empty-state">
-                                <div class="material-empty-state-icon">
-                                    <i class="material-icon">people</i>
+                        <!-- Comments -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="reviewer_comments" class="form-label">Reviewer Comments</label>
+                                    <textarea class="form-control @error('reviewer_comments') is-invalid @enderror" 
+                                              id="reviewer_comments" name="reviewer_comments" rows="3">{{ old('reviewer_comments', $submission->reviewer_comments) }}</textarea>
+                                    @error('reviewer_comments')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
                                 </div>
-                                <h3 class="material-empty-state-title">No Suggested Reviewers</h3>
-                                <p class="material-empty-state-subtitle">No reviewers have been suggested for this submission</p>
-                                <button type="button" class="material-btn material-btn-primary" onclick="addReviewer()">
-                                    <i class="material-icon">person_add</i>
-                                    <span>Add First Reviewer</span>
-                                </button>
                             </div>
-                        @endif
-                    </div>
-                </div>
-
-                <!-- Submission Metadata -->
-                <div class="material-card material-elevation-2">
-                    <div class="material-card-header">
-                        <div class="material-card-title">
-                            <i class="material-icon">info</i>
-                            <span>Submission Info</span>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="editor_comments" class="form-label">Editor Comments</label>
+                                    <textarea class="form-control @error('editor_comments') is-invalid @enderror" 
+                                              id="editor_comments" name="editor_comments" rows="3">{{ old('editor_comments', $submission->editor_comments) }}</textarea>
+                                    @error('editor_comments')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="material-card-content">
+
+                        <!-- Cover Letter -->
                         <div class="mb-3">
-                            <strong style="font-size: 0.85rem;">Days Since Submission:</strong>
-                            <div style="font-size: 0.85rem;">{{ $submission->getDaysSinceSubmission() }} days</div>
+                            <label for="cover_letter" class="form-label">Cover Letter</label>
+                            <textarea class="form-control @error('cover_letter') is-invalid @enderror" 
+                                      id="cover_letter" name="cover_letter" rows="4">{{ old('cover_letter', $submission->cover_letter) }}</textarea>
+                            @error('cover_letter')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
-                        
-                        @if($submission->getEstimatedReviewDate())
-                            <div class="mb-3">
-                                <strong style="font-size: 0.85rem;">Estimated Review Date:</strong>
-                                <div style="font-size: 0.85rem;">{{ $submission->getEstimatedReviewDate()->format('M d, Y') }}</div>
-                            </div>
-                        @endif
-                        
-                        <div class="mb-3">
-                            <strong style="font-size: 0.85rem;">Last Updated:</strong>
-                            <div class="text-muted" style="font-size: 0.8rem;">{{ $submission->updated_at->format('M d, Y H:i') }}</div>
-                        </div>
-                    </div>
+                    </form>
                 </div>
             </div>
-        </div>
 
-        <!-- Action Buttons -->
-        <div class="material-edit-actions">
-            <a href="{{ route('admin.submissions.index') }}" class="material-btn material-btn-secondary">
-                <i class="material-icon">arrow_back</i>
-                <span>Back to Submissions</span>
-            </a>
-            <div class="material-edit-actions-right">
-                <a href="{{ route('admin.submissions.show', $submission->id) }}" class="material-btn material-btn-outlined">
-                    <i class="material-icon">visibility</i>
-                    <span>View Submission</span>
-                </a>
-                <button type="submit" class="material-btn material-btn-primary material-btn-elevated">
-                    <i class="material-icon">save</i>
-                    <span>Update Submission</span>
-                </button>
-            </div>
-        </div>
-    </form>
-
-    <!-- Reviewer Management Section -->
-    <div class="material-card material-elevation-2 mt-4">
-        <div class="material-card-header">
-            <div class="material-card-title">
-                <i class="material-icon">assignment</i>
-                <span>Reviewer Management</span>
-            </div>
-        </div>
-        <div class="material-card-content">
-            <p class="text-muted mb-4">Assign and manage reviewers for this submission. Convert suggested reviewers to actual reviewer accounts.</p>
-            
-            <!-- Suggested Reviewers to Assign -->
-            @if($submission->suggestedReviewers && $submission->suggestedReviewers->count() > 0)
-                <div class="mb-4">
-                    <h6 class="fw-semibold mb-3">
-                        <i class="material-icon">people</i> Suggested Reviewers to Assign
-                    </h6>
-                    <div class="material-list">
-                        @foreach($submission->suggestedReviewers as $suggestedReviewer)
-                            @php
-                                $existingUser = \App\Models\User::where('email', $suggestedReviewer->email)->first();
-                                $isAssigned = $existingUser && $submission->reviewers()->where('reviewer_id', $existingUser->id)->exists();
-                            @endphp
-                            <div class="material-list-item material-elevation-1">
-                                <div class="material-list-item-content">
-                                    <div class="material-list-item-primary">
-                                        <div class="material-list-item-title" style="font-size: 0.85rem;">
-                                            {{ $suggestedReviewer->firstname }} {{ $suggestedReviewer->lastname }}
-                                        </div>
-                                        <div class="material-list-item-subtitle" style="font-size: 0.8rem;">
-                                            {{ $suggestedReviewer->email }}
-                                        </div>
-                                        @if($suggestedReviewer->affiliation)
-                                            <div class="material-list-item-meta">
-                                                <span class="material-chip material-chip-outlined" style="font-size: 0.65rem; padding: 0.1rem 0.3rem;">
-                                                    {{ Str::limit($suggestedReviewer->affiliation, 40) }}
-                                                </span>
-                                            </div>
-                                        @endif
-                                        <div class="mt-2">
-                                            @if($existingUser)
-                                                @if($existingUser->role === 'reviewer')
-                                                    <span class="material-chip material-chip-success" style="font-size: 0.65rem; padding: 0.1rem 0.3rem;">
-                                                        <i class="material-icon" style="font-size: 0.75rem;">check_circle</i> Existing Reviewer
-                                                    </span>
-                                                @else
-                                                    <span class="material-chip material-chip-warning" style="font-size: 0.65rem; padding: 0.1rem 0.3rem;">
-                                                        <i class="material-icon" style="font-size: 0.75rem;">warning</i> User exists ({{ $existingUser->role }})
-                                                    </span>
-                                                @endif
-                                            @else
-                                                <span class="material-chip material-chip-info" style="font-size: 0.65rem; padding: 0.1rem 0.3rem;">
-                                                    <i class="material-icon" style="font-size: 0.75rem;">person_add</i> New User
-                                                </span>
-                                            @endif
-                                            
-                                            @if($isAssigned)
-                                                <span class="material-chip material-chip-primary" style="font-size: 0.65rem; padding: 0.1rem 0.3rem;">
-                                                    <i class="material-icon" style="font-size: 0.75rem;">assignment</i> Assigned
-                                                </span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="material-list-item-actions">
-                                        @if($existingUser && $existingUser->role === 'reviewer' && !$isAssigned)
-                                            <button type="button" class="material-btn material-btn-icon" 
-                                                    onclick="assignReviewer({{ $existingUser->id }}, '{{ $suggestedReviewer->firstname }} {{ $suggestedReviewer->lastname }}')" 
-                                                    title="Assign Reviewer">
-                                                <i class="material-icon">assignment</i>
-                                            </button>
-                                        @elseif(!$existingUser)
-                                            <button type="button" class="material-btn material-btn-icon" 
-                                                    onclick="createAndAssignReviewer({{ $suggestedReviewer->id }})" 
-                                                    title="Create & Assign Reviewer">
-                                                <i class="material-icon">person_add</i>
-                                            </button>
-                                        @elseif($isAssigned)
-                                            <button type="button" class="material-btn material-btn-icon" 
-                                                    onclick="unassignReviewer({{ $existingUser->id }})" 
-                                                    title="Unassign Reviewer"
-                                                    style="color: var(--md-error);">
-                                                <i class="material-icon">assignment_return</i>
-                                            </button>
-                                        @endif
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @else
-                <div class="material-empty-state">
-                    <div class="material-empty-state-icon">
-                        <i class="material-icon">people</i>
-                    </div>
-                    <h3 class="material-empty-state-title">No Suggested Reviewers</h3>
-                    <p class="material-empty-state-subtitle">Add suggested reviewers first to assign them to this submission</p>
-                </div>
-            @endif
-
-            <!-- Currently Assigned Reviewers -->
-            @if($submission->reviewers && $submission->reviewers->count() > 0)
-                <div class="mb-4">
-                    <h6 class="fw-semibold mb-3">
-                        <i class="material-icon">assignment_ind</i> Currently Assigned Reviewers
-                    </h6>
-                    <div class="material-list">
-                        @foreach($submission->reviewers as $reviewer)
-                            @php
-                                $assignment = $submission->reviewerAssignments()->where('reviewer_id', $reviewer->id)->first();
-                            @endphp
-                            <div class="material-list-item material-elevation-1">
-                                <div class="material-list-item-content">
-                                    <div class="material-list-item-primary">
-                                        <div class="material-list-item-title" style="font-size: 0.85rem;">
-                                            {{ $reviewer->name }}
-                                        </div>
-                                        <div class="material-list-item-subtitle" style="font-size: 0.8rem;">
-                                            {{ $reviewer->email }}
-                                        </div>
-                                        <div class="mt-2">
-                                            <span class="material-chip material-chip-primary" style="font-size: 0.65rem; padding: 0.1rem 0.3rem;">
-                                                <i class="material-icon" style="font-size: 0.75rem;">assignment</i> Assigned
-                                            </span>
-                                            @if($assignment)
-                                                <span class="material-chip material-chip-outlined" style="font-size: 0.65rem; padding: 0.1rem 0.3rem;">
-                                                    Invited: {{ $assignment->invited_at ? $assignment->invited_at->format('M d, Y') : 'N/A' }}
-                                                </span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="material-list-item-actions">
-                                        <button type="button" class="material-btn material-btn-icon" 
-                                                onclick="unassignReviewer({{ $reviewer->id }})" 
-                                                title="Unassign Reviewer"
-                                                style="color: var(--md-error);">
-                                            <i class="material-icon">assignment_return</i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-
-            <!-- Bulk Actions -->
-            @if($submission->suggestedReviewers && $submission->suggestedReviewers->count() > 0)
-                <div class="mt-4 pt-3 border-top">
-                    <h6 class="fw-semibold mb-3">Bulk Actions</h6>
-                    
-                    <!-- Select Specific Reviewers -->
-                    <div class="mb-4">
-                        <label class="material-form-label">Select Specific Reviewers to Assign</label>
-                        <div class="material-select-container">
-                            <select id="bulkReviewerSelect" class="material-form-select" multiple style="min-height: 120px;">
-                                <!-- Suggested Reviewers Section -->
-                                @if($submission->suggestedReviewers && $submission->suggestedReviewers->count() > 0)
-                                    <optgroup label="Suggested Reviewers">
-                                        @foreach($submission->suggestedReviewers as $suggestedReviewer)
-                                            @php
-                                                $existingUser = \App\Models\User::where('email', $suggestedReviewer->email)->first();
-                                                $isAssigned = $existingUser && $submission->reviewers()->where('reviewer_id', $existingUser->id)->exists();
-                                            @endphp
-                                            <option value="suggested_{{ $suggestedReviewer->id }}" 
-                                                    data-email="{{ $suggestedReviewer->email }}"
-                                                    data-name="{{ $suggestedReviewer->firstname }} {{ $suggestedReviewer->lastname }}"
-                                                    data-affiliation="{{ $suggestedReviewer->affiliation }}"
-                                                    data-existing="{{ $existingUser ? 'true' : 'false' }}"
-                                                    data-role="{{ $existingUser ? $existingUser->role : '' }}"
-                                                    data-assigned="{{ $isAssigned ? 'true' : 'false' }}"
-                                                    data-type="suggested"
-                                                    {{ $isAssigned ? 'disabled' : '' }}>
-                                                {{ $suggestedReviewer->firstname }} {{ $suggestedReviewer->lastname }} 
-                                                ({{ $suggestedReviewer->email }})
-                                                @if($existingUser)
-                                                    - {{ $existingUser->role === 'reviewer' ? 'Existing Reviewer' : 'User exists (' . $existingUser->role . ')' }}
-                                                @else
-                                                    - New User
-                                                @endif
-                                                @if($isAssigned)
-                                                    - Already Assigned
-                                                @endif
-                                            </option>
-                                        @endforeach
-                                    </optgroup>
-                                @endif
-
-                                <!-- All Available Reviewers Section -->
-                                @php
-                                    $allReviewers = \App\Models\User::where('role', 'reviewer')->orderBy('name')->get();
-                                @endphp
-                                @if($allReviewers->count() > 0)
-                                    <optgroup label="All Available Reviewers">
-                                        @foreach($allReviewers as $reviewer)
-                                            @php
-                                                $isAssigned = $submission->reviewers()->where('reviewer_id', $reviewer->id)->exists();
-                                                $isSuggested = $submission->suggestedReviewers->where('email', $reviewer->email)->count() > 0;
-                                            @endphp
-                                            <option value="user_{{ $reviewer->id }}" 
-                                                    data-email="{{ $reviewer->email }}"
-                                                    data-name="{{ $reviewer->name }}"
-                                                    data-affiliation=""
-                                                    data-existing="true"
-                                                    data-role="reviewer"
-                                                    data-assigned="{{ $isAssigned ? 'true' : 'false' }}"
-                                                    data-type="user"
-                                                    {{ $isAssigned ? 'disabled' : '' }}
-                                                    style="{{ $isSuggested ? 'font-style: italic;' : '' }}">
-                                                {{ $reviewer->name }} ({{ $reviewer->email }})
-                                                @if($isSuggested)
-                                                    - Also in Suggested Reviewers
-                                                @endif
-                                                @if($isAssigned)
-                                                    - Already Assigned
-                                                @endif
-                                            </option>
-                                        @endforeach
-                                    </optgroup>
-                                @endif
-                            </select>
-                            <div class="material-form-help">Hold Ctrl/Cmd to select multiple reviewers. Already assigned reviewers are disabled. Suggested reviewers will create new accounts if they don't exist.</div>
-                        </div>
-                        <div class="d-flex gap-2 mt-3">
-                            <button type="button" class="material-btn material-btn-primary" onclick="assignSelectedReviewers()">
-                                <i class="material-icon">assignment</i>
-                                <span>Assign Selected Reviewers</span>
-                            </button>
-                            <button type="button" class="material-btn material-btn-secondary" onclick="clearSelection()">
-                                <i class="material-icon">clear</i>
-                                <span>Clear Selection</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- All Reviewers Actions -->
-                    <div class="d-flex gap-2">
-                        <button type="button" class="material-btn material-btn-primary" onclick="assignAllReviewers()">
-                            <i class="material-icon">assignment</i>
-                            <span>Assign All Suggested Reviewers</span>
-                        </button>
-                        <button type="button" class="material-btn material-btn-secondary" onclick="sendInvitations()">
-                            <i class="material-icon">mail</i>
-                            <span>Send Invitation Emails</span>
-                        </button>
-                    </div>
-                </div>
-            @endif
-        </div>
-    </div>
-</div>
-
-<!-- Add/Edit Reviewer Modal -->
-<div class="modal fade" id="reviewerModal" tabindex="-1" aria-labelledby="reviewerModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <form id="reviewerForm" enctype="multipart/form-data" style="padding: 0 1.5rem 1.5rem 1.5rem;">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="reviewerModalLabel">
-                        <i class="material-icon">person_add</i> 
-                        <span id="modalTitle">Add Suggested Reviewer</span>
+            <!-- Corrections Historic Section -->
+            @if($submission->corrections && $submission->corrections->count() > 0)
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history text-primary"></i> 
+                        Corrections Historic ({{ $submission->corrections->count() }} {{ Str::plural('version', $submission->corrections->count()) }})
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
-                    <div class="material-form-grid" style="max-width: 340px; margin: 0 auto;">
-                        <input type="hidden" id="reviewer_id" name="reviewer_id">
-                        
-                        <div class="material-form-field">
-                            <label for="reviewer_firstname" class="material-form-label">First Name <span class="material-required">*</span></label>
-                            <input type="text" class="material-form-input" id="reviewer_firstname" name="firstname" required style="max-width: 320px;">
+                <div class="card-body">
+                    <p class="text-muted mb-4">View and manage all correction versions submitted by the author.</p>
+                    
+                    @foreach($submission->corrections->sortByDesc('version_number') as $correction)
+                        <div class="border rounded p-4 mb-4 bg-light">
+                            <!-- Correction Header -->
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h6 class="text-primary mb-1">
+                                        <i class="fas fa-edit"></i> Version {{ $correction->version_number }}
+                                    </h6>
+                                    <div class="text-muted small">
+                                        <i class="fas fa-user"></i> {{ $correction->user->name }} • 
+                                        <i class="fas fa-clock"></i> {{ $correction->created_at->format('M d, Y H:i') }}
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="viewCorrectionDetails({{ $correction->id }})">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </button>
+                                    @if($correction->reviewerComments->where('status', 'invited')->count() > 0)
+                                    <button type="button" class="btn btn-sm btn-warning" onclick="sendAllCorrectionReminders({{ $correction->id }})">
+                                        <i class="fas fa-bell"></i> Send Reminders
+                                    </button>
+                                    @endif
+                                    @if($correction->reviewerComments->where('status', 'completed')->count() === $correction->reviewerComments->count() && $correction->reviewerComments->count() > 0)
+                                    <button type="button" class="btn btn-sm btn-success" onclick="markCorrectionComplete({{ $correction->id }})">
+                                        <i class="fas fa-check-circle"></i> Mark Complete
+                                    </button>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <!-- Correction Content -->
+                            <div class="row">
+                                <!-- Change Summary -->
+                                <div class="col-md-6 mb-3">
+                                    <h6><i class="fas fa-list"></i> Summary of Changes</h6>
+                                    <div class="bg-white p-3 rounded border">
+                                        {!! nl2br(e($correction->change_summary)) !!}
+                                    </div>
+                                </div>
+
+                                <!-- Response to Reviewers -->
+                                <div class="col-md-6 mb-3">
+                                    <h6><i class="fas fa-reply"></i> Response to Reviewers</h6>
+                                    <div class="bg-white p-3 rounded border">
+                                        {!! nl2br(e($correction->response_to_reviewers)) !!}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Manuscript File -->
+                            @if($correction->manuscript_file)
+                            <div class="mb-3">
+                                <h6><i class="fas fa-file-pdf"></i> Corrected Manuscript</h6>
+                                <div class="d-flex align-items-center bg-white p-3 rounded border">
+                                    <i class="fas fa-file-pdf text-danger fs-3 me-3"></i>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-semibold">Corrected_Manuscript_V{{ $correction->version_number }}.pdf</div>
+                                        <div class="text-muted small">{{ $correction->created_at->format('M d, Y') }}</div>
+                                    </div>
+                                    <a href="{{ Storage::url($correction->manuscript_file) }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-download"></i> Download
+                                    </a>
+                                </div>
+                            </div>
+                            @endif
+
+                            <!-- Reviewer Comments -->
+                            @if($correction->reviewerComments && $correction->reviewerComments->count() > 0)
+                            <div class="mb-3">
+                                <h6><i class="fas fa-comments"></i> Reviewer Comments</h6>
+                                @foreach($correction->reviewerComments as $reviewerComment)
+                                    <div class="bg-white border rounded p-3 mb-2">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <strong>{{ $reviewerComment->reviewer->name }}</strong>
+                                                <span class="badge 
+                                                    @if($reviewerComment->status === 'completed') bg-success
+                                                    @elseif($reviewerComment->status === 'agreed') bg-primary
+                                                    @else bg-warning @endif ms-2">
+                                                    {{ ucfirst($reviewerComment->status) }}
+                                                </span>
+                                            </div>
+                                            <div class="d-flex gap-2">
+                                                @if($reviewerComment->reviewed_at)
+                                                    <small class="text-muted">{{ $reviewerComment->reviewed_at->format('M d, Y') }}</small>
+                                                @endif
+                                                @if($reviewerComment->status !== 'completed')
+                                                    <button type="button" class="btn btn-sm btn-outline-warning" onclick="sendCorrectionReminder({{ $reviewerComment->id }})">
+                                                        <i class="fas fa-bell"></i> Remind
+                                                    </button>
+                                                @endif
+                                            </div>
+                                        </div>
+
+                                        @if($reviewerComment->status === 'completed')
+                                            @if($reviewerComment->recommendation)
+                                            <div class="mb-2">
+                                                <strong>Recommendation:</strong> 
+                                                <span class="badge 
+                                                    @if($reviewerComment->recommendation === 'accept') bg-success
+                                                    @elseif($reviewerComment->recommendation === 'minor_revision') bg-warning
+                                                    @elseif($reviewerComment->recommendation === 'major_revision') bg-danger
+                                                    @else bg-secondary @endif">
+                                                    {{ ucwords(str_replace('_', ' ', $reviewerComment->recommendation)) }}
+                                                </span>
+                                            </div>
+                                            @endif
+
+                                            @if($reviewerComment->reviewer_comments)
+                                            <div>
+                                                <strong>Comments:</strong>
+                                                <div class="mt-2 p-2 bg-light rounded">
+                                                    {!! nl2br(e($reviewerComment->reviewer_comments)) !!}
+                                                </div>
+                                            </div>
+                                            @endif
+                                        @else
+                                            <div class="text-muted">
+                                                <i class="fas fa-clock"></i> Review pending
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                            @endif
                         </div>
-                        
-                        <div class="material-form-field">
-                            <label for="reviewer_lastname" class="material-form-label">Last Name <span class="material-required">*</span></label>
-                            <input type="text" class="material-form-input" id="reviewer_lastname" name="lastname" required style="max-width: 320px;">
-                        </div>
-                        
-                        <div class="material-form-field">
-                            <label for="reviewer_email" class="material-form-label">Email <span class="material-required">*</span></label>
-                            <input type="email" class="material-form-input" id="reviewer_email" name="email" required style="max-width: 320px;">
-                        </div>
-                        
-                        <div class="material-form-field">
-                            <label for="reviewer_affiliation" class="material-form-label">Affiliation</label>
-                            <input type="text" class="material-form-input" id="reviewer_affiliation" name="affiliation" style="max-width: 320px;">
-                        </div>
-                        
-                        <div class="material-form-field">
-                            <label for="reviewer_notes" class="material-form-label">Notes</label>
-                            <textarea class="material-form-input" id="reviewer_notes" name="notes" rows="3" style="max-width: 320px;"></textarea>
-                        </div>
-                        
-                        <div id="reviewerError" class="alert alert-danger d-none" style="max-width: 320px;"></div>
+                    @endforeach
+                </div>
+            </div>
+            @else
+            <!-- No Corrections Message -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-history text-muted"></i> Corrections Historic</h5>
+                </div>
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-history text-muted" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted mt-3">No Corrections Yet</h5>
+                    <p class="text-muted">No correction versions have been submitted for this manuscript.</p>
+                </div>
+            </div>
+            @endif
+        </div>
+
+        <!-- Right Column - Sidebar -->
+        <div class="col-lg-4">
+            <!-- Submission Info -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-info-circle"></i> Submission Info</h6>
+                </div>
+                <div class="card-body">
+                    <!-- Submitter -->
+                    <div class="mb-3">
+                        <label for="user_id" class="form-label">Submitter <span class="text-danger">*</span></label>
+                        <select class="form-select @error('user_id') is-invalid @enderror" 
+                                id="user_id" name="user_id" form="editSubmissionForm" required>
+                            <option value="">Select Submitter</option>
+                            @foreach($users as $user)
+                                <option value="{{ $user->id }}" 
+                                        {{ old('user_id', $submission->user_id) == $user->id ? 'selected' : '' }}>
+                                    {{ $user->name }} ({{ $user->email }})
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('user_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label">Category <span class="text-danger">*</span></label>
+                        <select class="form-select @error('category_id') is-invalid @enderror" 
+                                id="category_id" name="category_id" form="editSubmissionForm" required>
+                            <option value="">Select Category</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" 
+                                        {{ old('category_id', $submission->category_id) == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('category_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <!-- Status -->
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                        <select class="form-select @error('status') is-invalid @enderror" 
+                                id="status" name="status" form="editSubmissionForm" required>
+                            <option value="submitted" {{ old('status', $submission->status) == 'submitted' ? 'selected' : '' }}>Submitted</option>
+                            <option value="under_review" {{ old('status', $submission->status) == 'under_review' ? 'selected' : '' }}>Under Review</option>
+                            <option value="accepted" {{ old('status', $submission->status) == 'accepted' ? 'selected' : '' }}>Accepted</option>
+                            <option value="rejected" {{ old('status', $submission->status) == 'rejected' ? 'selected' : '' }}>Rejected</option>
+                        </select>
+                        @error('status')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <!-- Dates -->
+                    <div class="mb-3">
+                        <label for="submission_date" class="form-label">Submission Date <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control @error('submission_date') is-invalid @enderror" 
+                               id="submission_date" name="submission_date" form="editSubmissionForm"
+                               value="{{ old('submission_date', $submission->submission_date->format('Y-m-d')) }}" required>
+                        @error('submission_date')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="review_deadline" class="form-label">Review Deadline</label>
+                        <input type="date" class="form-control @error('review_deadline') is-invalid @enderror" 
+                               id="review_deadline" name="review_deadline" form="editSubmissionForm"
+                               value="{{ old('review_deadline', $submission->review_deadline ? $submission->review_deadline->format('Y-m-d') : '') }}">
+                        @error('review_deadline')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
-                <div class="modal-footer" style="max-width: 340px; margin: 0 auto;">
-                    <button type="button" class="material-btn material-btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="material-btn material-btn-primary">
-                        <span id="submitButtonText">Add Reviewer</span>
+            </div>
+
+            <!-- Reviewer Comments -->
+            @if($submission->reviewerAssignments && $submission->reviewerAssignments->count())
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-comments"></i> Current Reviews</h6>
+                </div>
+                <div class="card-body">
+                    @foreach($submission->reviewerAssignments as $assignment)
+                        <div class="border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <strong>{{ $assignment->reviewer ? $assignment->reviewer->name : 'Reviewer' }}</strong>
+                                <span class="badge bg-{{ $assignment->status === 'completed' ? 'success' : 'warning' }}">
+                                    {{ ucfirst(str_replace('_', ' ', $assignment->status)) }}
+                                </span>
+                            </div>
+                            @if($assignment->reviewed_at)
+                                <small class="text-muted d-block mb-2">Reviewed: {{ $assignment->reviewed_at->format('M d, Y') }}</small>
+                            @endif
+                            @if($assignment->reviewer_comments)
+                                <div class="small bg-light p-2 rounded">
+                                    {!! nl2br(e(Str::limit($assignment->reviewer_comments, 150))) !!}
+                                </div>
+                            @endif
+                            @if($assignment->recommendation)
+                                <div class="mt-2">
+                                    <span class="badge bg-secondary">{{ ucfirst(str_replace('_', ' ', $assignment->recommendation)) }}</span>
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            @endif
+
+            <!-- Suggested Reviewers -->
+            @if($submission->suggestedReviewers && $submission->suggestedReviewers->count() > 0)
+            <div class="card shadow-sm mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0"><i class="fas fa-user-friends"></i> Suggested Reviewers</h6>
+                    <span class="badge bg-info">{{ $submission->suggestedReviewers->count() }}</span>
+                </div>
+                <div class="card-body">
+                    @foreach($submission->suggestedReviewers as $reviewer)
+                        @php
+                            // Check if this suggested reviewer is already assigned
+                            $existingUser = \App\Models\User::where('email', $reviewer->email)->first();
+                            $isAssigned = false;
+                            $assignmentId = null;
+                            if ($existingUser) {
+                                $assignment = $submission->reviewerAssignments()->where('reviewer_id', $existingUser->id)->first();
+                                $isAssigned = $assignment !== null;
+                                $assignmentId = $assignment ? $assignment->id : null;
+                            }
+                        @endphp
+                        <div class="suggested-reviewer-item border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <strong>{{ $reviewer->firstname }} {{ $reviewer->lastname }}</strong>
+                                        @if($isAssigned)
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-check"></i> Assigned
+                                            </span>
+                                        @elseif($existingUser)
+                                            <span class="badge bg-info">
+                                                <i class="fas fa-user"></i> User Exists
+                                            </span>
+                                        @else
+                                            <span class="badge bg-secondary">
+                                                <i class="fas fa-user-plus"></i> New User
+                                            </span>
+                                        @endif
+                                    </div>
+                                    @if($reviewer->email)
+                                        <div class="small text-muted">
+                                            <i class="fas fa-envelope"></i> {{ $reviewer->email }}
+                                        </div>
+                                    @endif
+                                    @if($reviewer->affiliation)
+                                        <div class="small text-muted">
+                                            <i class="fas fa-university"></i> {{ $reviewer->affiliation }}
+                                        </div>
+                                    @endif
+                                    @if($isAssigned && $existingUser)
+                                        <div class="small text-muted">
+                                            <i class="fas fa-user-check"></i> Assigned as: {{ ucfirst($existingUser->role) }}
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="reviewer-actions d-flex gap-1">
+                                    <!-- Edit Button -->
+                                    <button class="btn btn-sm btn-outline-primary" onclick="editSuggestedReviewer({{ $reviewer->id }})" title="Edit Details">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    
+                                    <!-- Assign/Unassign Button -->
+                                    @if($isAssigned)
+                                        <button class="btn btn-sm btn-outline-warning" onclick="unassignReviewer({{ $assignmentId }}, '{{ $reviewer->firstname }} {{ $reviewer->lastname }}')" title="Unassign Reviewer">
+                                            <i class="fas fa-user-minus"></i>
+                                        </button>
+                                    @else
+                                        <button class="btn btn-sm btn-outline-success" onclick="assignSuggestedReviewer({{ $reviewer->id }})" title="Assign as Reviewer">
+                                            <i class="fas fa-user-plus"></i>
+                                        </button>
+                                    @endif
+                                    
+                                    <!-- View Profile Button (if user exists and not assigned) -->
+                                    @if($existingUser && !$isAssigned)
+                                        <button class="btn btn-sm btn-outline-info" onclick="viewUserProfile({{ $existingUser->id }})" title="View User Profile">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    @endif
+                                    
+                                    <!-- Remove Button -->
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteSuggestedReviewer({{ $reviewer->id }})" title="Remove">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            @if($reviewer->notes)
+                                <div class="small bg-light p-2 rounded">
+                                    <strong>Notes:</strong> {{ $reviewer->notes }}
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                    
+                    <div class="text-center">
+                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="addSuggestedReviewer()">
+                            <i class="fas fa-plus"></i> Add New Suggested Reviewer
+                        </button>
+                    </div>
+                </div>
+            </div>
+            @else
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-user-friends"></i> Suggested Reviewers</h6>
+                </div>
+                <div class="card-body text-center">
+                    <div class="text-muted mb-3">
+                        <i class="fas fa-user-friends fa-2x"></i>
+                        <p class="mt-2">No suggested reviewers found</p>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="addSuggestedReviewer()">
+                        <i class="fas fa-plus"></i> Add Suggested Reviewer
                     </button>
                 </div>
-            </form>
+            </div>
+            @endif
+
+            <!-- Quick Stats -->
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-chart-bar"></i> Quick Stats</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="fw-bold text-primary fs-4">{{ $submission->getDaysSinceSubmission() }}</div>
+                            <small class="text-muted">Days Since Submission</small>
+                        </div>
+                        <div class="col-6">
+                            <div class="fw-bold text-success fs-4">{{ $submission->corrections ? $submission->corrections->count() : 0 }}</div>
+                            <small class="text-muted">Correction Versions</small>
+                        </div>
+                    </div>
+                    @if($submission->getEstimatedReviewDate())
+                    <hr>
+                    <div class="text-center">
+                        <small class="text-muted">Estimated Review Date</small>
+                        <div class="fw-semibold">{{ $submission->getEstimatedReviewDate()->format('M d, Y') }}</div>
+                    </div>
+                    @endif
+                </div>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Delete Confirmation Modal -->
-<div class="modal fade" id="deleteReviewerModal" tabindex="-1" aria-labelledby="deleteReviewerModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="deleteReviewerModalLabel">
-                    <i class="material-icon">delete</i> Delete Suggested Reviewer
-                </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p>Are you sure you want to delete this suggested reviewer?</p>
-                <p class="text-muted">This action cannot be undone.</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="material-btn material-btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="material-btn material-btn-error" id="confirmDeleteReviewer">Delete Reviewer</button>
+    <!-- Action Buttons -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <a href="{{ route('admin.submissions.index') }}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Submissions
+                            </a>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="{{ route('admin.submissions.show', $submission->id) }}" class="btn btn-outline-primary">
+                                <i class="fas fa-eye"></i> View Submission
+                            </a>
+                            <button type="submit" form="editSubmissionForm" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Submission
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    let reviewerModal = new bootstrap.Modal(document.getElementById('reviewerModal'));
-    let deleteReviewerModal = new bootstrap.Modal(document.getElementById('deleteReviewerModal'));
-    let currentReviewerId = null;
+// Correction Management Functions
+function sendCorrectionReminder(commentId) {
+    if (!confirm('Send reminder email to this reviewer?')) return;
+    
+    showLoading();
+    fetch(`/admin/corrections/comment/${commentId}/reminder`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            showNotification('Reminder sent successfully', 'success');
+        } else {
+            showNotification('Failed to send reminder', 'error');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showNotification('Error sending reminder', 'error');
+    });
+}
 
-    // Add Reviewer
-    window.addReviewer = function() {
-        document.getElementById('modalTitle').textContent = 'Add Suggested Reviewer';
-        document.getElementById('submitButtonText').textContent = 'Add Reviewer';
-        document.getElementById('reviewerForm').reset();
-        document.getElementById('reviewer_id').value = '';
-        document.getElementById('reviewerError').classList.add('d-none');
-        currentReviewerId = null;
-        reviewerModal.show();
-    };
+function sendAllCorrectionReminders(correctionId) {
+    if (!confirm('Send reminder emails to all pending reviewers for this correction?')) return;
+    
+    showLoading();
+    fetch(`/admin/corrections/${correctionId}/reminders`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            showNotification(`Reminders sent to ${data.count} reviewer(s)`, 'success');
+        } else {
+            showNotification('Failed to send reminders', 'error');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showNotification('Error sending reminders', 'error');
+    });
+}
 
-    // Edit Reviewer
-    window.editReviewer = function(reviewerId) {
-        // Fetch reviewer data and populate form
-        fetch(`/admin/submissions/{{ $submission->id }}/suggested-reviewers/${reviewerId}`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    document.getElementById('modalTitle').textContent = 'Edit Suggested Reviewer';
-                    document.getElementById('submitButtonText').textContent = 'Update Reviewer';
-                    document.getElementById('reviewer_id').value = reviewerId;
-                    document.getElementById('reviewer_firstname').value = data.reviewer.firstname;
-                    document.getElementById('reviewer_lastname').value = data.reviewer.lastname;
-                    document.getElementById('reviewer_email').value = data.reviewer.email;
-                    document.getElementById('reviewer_affiliation').value = data.reviewer.affiliation || '';
-                    document.getElementById('reviewer_notes').value = data.reviewer.notes || '';
-                    document.getElementById('reviewerError').classList.add('d-none');
-                    currentReviewerId = reviewerId;
-                    reviewerModal.show();
-                }
-            })
-            .catch(err => {
-                console.error('Error fetching reviewer data:', err);
-            });
-    };
+function viewCorrectionDetails(correctionId) {
+    window.open(`/admin/corrections/${correctionId}`, '_blank');
+}
 
-    // Delete Reviewer
-    window.deleteReviewer = function(reviewerId) {
-        currentReviewerId = reviewerId;
-        deleteReviewerModal.show();
-    };
+function markCorrectionComplete(correctionId) {
+    if (!confirm('Mark this correction as complete? This will notify the author.')) return;
+    
+    showLoading();
+    fetch(`/admin/corrections/${correctionId}/complete`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            showNotification('Correction marked as complete', 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Failed to mark correction complete', 'error');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showNotification('Error marking correction complete', 'error');
+    });
+}
 
-    // Handle reviewer form submission
-    document.getElementById('reviewerForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const form = e.target;
-        const formData = new FormData(form);
-        
-        const url = currentReviewerId 
-            ? `/admin/submissions/{{ $submission->id }}/suggested-reviewers/${currentReviewerId}`
-            : `/admin/submissions/{{ $submission->id }}/suggested-reviewers`;
-        
-        const method = currentReviewerId ? 'PUT' : 'POST';
-        
-        fetch(url, {
-            method: method,
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                'Accept': 'application/json'
-            },
-            body: formData
+function showNotification(message, type) {
+    const toast = document.createElement('div');
+    toast.className = `alert alert-${type === 'success' ? 'success' : 'danger'} position-fixed`;
+    toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    toast.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'} me-2"></i>
+            ${message}
+            <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+        </div>
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 5000);
+}
+
+function showLoading() {
+    const loading = document.createElement('div');
+    loading.id = 'loading-overlay';
+    loading.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+        background: rgba(0,0,0,0.3); z-index: 9999; 
+        display: flex; align-items: center; justify-content: center;
+    `;
+    loading.innerHTML = '<div class="spinner-border text-primary" role="status"></div>';
+    document.body.appendChild(loading);
+}
+
+function hideLoading() {
+    const loading = document.getElementById('loading-overlay');
+    if (loading) loading.remove();
+}
+
+// Suggested Reviewers Management
+function addSuggestedReviewer() {
+    const modal = createSuggestedReviewerModal();
+    document.body.appendChild(modal);
+    modal.style.display = 'block';
+}
+
+function editSuggestedReviewer(reviewerId) {
+    showLoading();
+    fetch(`/admin/submissions/{{ $submission->id }}/suggested-reviewers/${reviewerId}`)
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            const modal = createSuggestedReviewerModal(data.reviewer);
+            document.body.appendChild(modal);
+            modal.style.display = 'block';
+        } else {
+            showNotification('Failed to load reviewer data', 'error');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showNotification('Error loading reviewer data', 'error');
+    });
+}
+
+function assignSuggestedReviewer(reviewerId) {
+    if (!confirm('Create user account and assign this suggested reviewer?')) return;
+    
+    showLoading();
+    fetch(`/admin/submissions/{{ $submission->id }}/assign-selected-reviewers`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            selected_reviewers: [{
+                id: `suggested_${reviewerId}`,
+                type: 'suggested'
+            }]
         })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                reviewerModal.hide();
-                location.reload(); // Refresh to show updated data
-            } else {
-                document.getElementById('reviewerError').textContent = data.message || 'Failed to save reviewer.';
-                document.getElementById('reviewerError').classList.remove('d-none');
-            }
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            showNotification('Reviewer assigned successfully', 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Failed to assign reviewer', 'error');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showNotification('Error assigning reviewer', 'error');
+    });
+}
+
+function deleteSuggestedReviewer(reviewerId) {
+    if (!confirm('Are you sure you want to remove this suggested reviewer?')) return;
+    
+    showLoading();
+    fetch(`/admin/submissions/{{ $submission->id }}/suggested-reviewers/${reviewerId}`, {
+        method: 'DELETE',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            showNotification('Suggested reviewer removed', 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Failed to remove reviewer', 'error');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showNotification('Error removing reviewer', 'error');
+    });
+}
+
+function createSuggestedReviewerModal(reviewer = null) {
+    const isEdit = reviewer !== null;
+    
+    const modal = document.createElement('div');
+    modal.className = 'modal fade show';
+    modal.style.cssText = 'display: block; background: rgba(0,0,0,0.5);';
+    modal.innerHTML = `
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">${isEdit ? 'Edit' : 'Add'} Suggested Reviewer</h5>
+                    <button type="button" class="btn-close" onclick="this.closest('.modal').remove()"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="suggestedReviewerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name <span class="text-danger">*</span></label>
+                                <input type="text" name="firstname" class="form-control" value="${reviewer?.firstname || ''}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" name="lastname" class="form-control" value="${reviewer?.lastname || ''}" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" name="email" class="form-control" value="${reviewer?.email || ''}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Affiliation</label>
+                                <input type="text" name="affiliation" class="form-control" value="${reviewer?.affiliation || ''}">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea name="notes" class="form-control" rows="3">${reviewer?.notes || ''}</textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="this.closest('.modal').remove()">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveSuggestedReviewer(${reviewer?.id || 'null'})">${isEdit ? 'Update' : 'Add'} Reviewer</button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    return modal;
+}
+
+function saveSuggestedReviewer(reviewerId) {
+    const form = document.getElementById('suggestedReviewerForm');
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+    
+    if (!data.firstname || !data.lastname || !data.email) {
+        showNotification('Please fill in all required fields', 'error');
+        return;
+    }
+    
+    const isEdit = reviewerId !== null;
+    const url = isEdit 
+        ? `/admin/submissions/{{ $submission->id }}/suggested-reviewers/${reviewerId}`
+        : `/admin/submissions/{{ $submission->id }}/suggested-reviewers`;
+    const method = isEdit ? 'PUT' : 'POST';
+    
+    showLoading();
+    fetch(url, {
+        method: method,
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            showNotification(data.message, 'success');
+            document.querySelector('.modal').remove();
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Failed to save reviewer', 'error');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showNotification('Error saving reviewer', 'error');
+    });
+}
+
+function unassignReviewer(assignmentId, reviewerName) {
+    if (!confirm(`Are you sure you want to unassign ${reviewerName} from this submission?`)) return;
+    
+    showLoading();
+    fetch(`/admin/submissions/{{ $submission->id }}/unassign-reviewer`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            assignment_id: assignmentId
         })
-        .catch(err => {
-            document.getElementById('reviewerError').textContent = 'Failed to save reviewer.';
-            document.getElementById('reviewerError').classList.remove('d-none');
-        });
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideLoading();
+        if (data.success) {
+            showNotification(`${reviewerName} has been unassigned successfully`, 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Failed to unassign reviewer', 'error');
+        }
+    })
+    .catch(error => {
+        hideLoading();
+        showNotification('Error unassigning reviewer', 'error');
     });
+}
 
-    // Handle delete confirmation
-    document.getElementById('confirmDeleteReviewer').addEventListener('click', function() {
-        if (currentReviewerId) {
-            fetch(`/admin/submissions/{{ $submission->id }}/suggested-reviewers/${currentReviewerId}`, {
-                method: 'DELETE',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    deleteReviewerModal.hide();
-                    location.reload(); // Refresh to show updated data
-                }
-            })
-            .catch(err => {
-                console.error('Error deleting reviewer:', err);
-            });
-        }
-    });
-
-    // Reviewer Management Functions
-    window.assignReviewer = function(userId, reviewerName) {
-        if (confirm(`Assign ${reviewerName} as a reviewer for this submission?`)) {
-            fetch(`/admin/submissions/{{ $submission->id }}/assign-reviewer`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ user_id: userId })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    alert(data.message || 'Reviewer assigned successfully and invitation email sent.');
-                    location.reload();
-                } else {
-                    alert(data.message || 'Failed to assign reviewer.');
-                }
-            })
-            .catch(err => {
-                console.error('Error assigning reviewer:', err);
-                alert('Failed to assign reviewer.');
-            });
-        }
-    };
-
-    window.createAndAssignReviewer = function(suggestedReviewerId) {
-        if (confirm('Create a new reviewer account and assign them to this submission?')) {
-            fetch(`/admin/submissions/{{ $submission->id }}/create-and-assign-reviewer`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ suggested_reviewer_id: suggestedReviewerId })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    alert(`Reviewer account created successfully!\n\nEmail: ${data.email}\nPassword: ${data.password}\n\nInvitation email has been sent to the reviewer.`);
-                    location.reload();
-                } else {
-                    alert(data.message || 'Failed to create and assign reviewer.');
-                }
-            })
-            .catch(err => {
-                console.error('Error creating reviewer:', err);
-                alert('Failed to create and assign reviewer.');
-            });
-        }
-    };
-
-    window.unassignReviewer = function(userId) {
-        if (confirm('Unassign this reviewer from the submission?')) {
-            fetch(`/admin/submissions/{{ $submission->id }}/unassign-reviewer`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ user_id: userId })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    location.reload();
-                } else {
-                    alert(data.message || 'Failed to unassign reviewer.');
-                }
-            })
-            .catch(err => {
-                console.error('Error unassigning reviewer:', err);
-                alert('Failed to unassign reviewer.');
-            });
-        }
-    };
-
-    window.assignAllReviewers = function() {
-        if (confirm('Assign all suggested reviewers to this submission? This will create new accounts for reviewers who don\'t exist yet.')) {
-            fetch(`/admin/submissions/{{ $submission->id }}/assign-all-reviewers`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    if (data.created_accounts && data.created_accounts.length > 0) {
-                        let message = 'Reviewers assigned successfully!\n\nNew accounts created:\n';
-                        data.created_accounts.forEach(account => {
-                            message += `Email: ${account.email}, Password: ${account.password}\n`;
-                        });
-                        message += '\nInvitation emails have been sent to all assigned reviewers.';
-                        alert(message);
-                    } else {
-                        alert('All reviewers assigned successfully and invitation emails sent!');
-                    }
-                    location.reload();
-                } else {
-                    alert(data.message || 'Failed to assign all reviewers.');
-                }
-            })
-            .catch(err => {
-                console.error('Error assigning all reviewers:', err);
-                alert('Failed to assign all reviewers.');
-            });
-        }
-    };
-
-    window.sendInvitations = function() {
-        if (confirm('Send invitation emails to all assigned reviewers?')) {
-            fetch(`/admin/submissions/{{ $submission->id }}/send-invitations`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                    'Accept': 'application/json'
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    alert(`Invitation emails sent to ${data.sent_count} reviewers.`);
-                } else {
-                    alert(data.message || 'Failed to send invitations.');
-                }
-            })
-            .catch(err => {
-                console.error('Error sending invitations:', err);
-                alert('Failed to send invitations.');
-            });
-        }
-    };
-
-    // Bulk Selection Functions
-    window.assignSelectedReviewers = function() {
-        const select = document.getElementById('bulkReviewerSelect');
-        const selectedOptions = Array.from(select.selectedOptions);
-        
-        if (selectedOptions.length === 0) {
-            alert('Please select at least one reviewer to assign.');
-            return;
-        }
-
-        const selectedReviewers = selectedOptions.map(option => ({
-            id: option.value,
-            name: option.dataset.name,
-            email: option.dataset.email,
-            existing: option.dataset.existing === 'true',
-            role: option.dataset.role,
-            type: option.dataset.type
-        }));
-
-        const reviewerNames = selectedReviewers.map(r => r.name).join(', ');
-        if (confirm(`Assign the following reviewers to this submission?\n\n${reviewerNames}`)) {
-            fetch(`/admin/submissions/{{ $submission->id }}/assign-selected-reviewers`, {
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
-                    'Accept': 'application/json',
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ 
-                    selected_reviewers: selectedReviewers
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    if (data.created_accounts && data.created_accounts.length > 0) {
-                        let message = 'Reviewers assigned successfully!\n\nNew accounts created:\n';
-                        data.created_accounts.forEach(account => {
-                            message += `Email: ${account.email}, Password: ${account.password}\n`;
-                        });
-                        message += '\nInvitation emails have been sent to all assigned reviewers.';
-                        alert(message);
-                    } else {
-                        alert('Selected reviewers assigned successfully and invitation emails sent!');
-                    }
-                    location.reload();
-                } else {
-                    alert(data.message || 'Failed to assign selected reviewers.');
-                }
-            })
-            .catch(err => {
-                console.error('Error assigning selected reviewers:', err);
-                alert('Failed to assign selected reviewers.');
-            });
-        }
-    };
-
-    window.clearSelection = function() {
-        const select = document.getElementById('bulkReviewerSelect');
-        Array.from(select.options).forEach(option => {
-            option.selected = false;
-        });
-    };
-
-    // Add search functionality to the select
-    document.addEventListener('DOMContentLoaded', function() {
-        const select = document.getElementById('bulkReviewerSelect');
-        if (select) {
-            // Create search input
-            const searchContainer = document.createElement('div');
-            searchContainer.className = 'material-search-container mb-2';
-            searchContainer.innerHTML = `
-                <input type="text" id="reviewerSearch" class="material-form-input" 
-                       placeholder="Search reviewers..." style="width: 100%;">
-            `;
-            select.parentNode.insertBefore(searchContainer, select);
-
-            const searchInput = document.getElementById('reviewerSearch');
-            
-            searchInput.addEventListener('input', function() {
-                const searchTerm = this.value.toLowerCase();
-                Array.from(select.options).forEach(option => {
-                    const text = option.text.toLowerCase();
-                    if (text.includes(searchTerm)) {
-                        option.style.display = '';
-                    } else {
-                        option.style.display = 'none';
-                    }
-                });
-            });
-
-            // Clear search when selection is cleared
-            window.clearSelection = function() {
-                const select = document.getElementById('bulkReviewerSelect');
-                Array.from(select.options).forEach(option => {
-                    option.selected = false;
-                });
-                document.getElementById('reviewerSearch').value = '';
-                Array.from(select.options).forEach(option => {
-                    option.style.display = '';
-                });
-            };
-        }
-    });
-});
+function viewUserProfile(userId) {
+    window.open(`/admin/users/${userId}`, '_blank');
+}
 </script>
 
 <style>
-/* Material list adjustments for suggested reviewers */
-.material-list-item {
+.fs-3 { font-size: 1.75rem !important; }
+.card { transition: box-shadow 0.15s ease-in-out; }
+.card:hover { box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important; }
+.badge { font-size: 0.75em; }
+.btn-sm { padding: 0.25rem 0.5rem; font-size: 0.875rem; }
+
+/* Suggested Reviewers Styling */
+.suggested-reviewer-item {
+    transition: background-color 0.2s ease;
+    border-radius: 6px;
     padding: 0.75rem;
-    margin-bottom: 0.5rem;
+    margin: 0 -0.75rem 1rem -0.75rem;
 }
 
-.material-list-item-title {
-    font-size: 0.85rem !important;
-    font-weight: 600;
+.suggested-reviewer-item:hover {
+    background-color: #f8f9fa;
 }
 
-.material-list-item-subtitle {
-    font-size: 0.8rem !important;
-    color: var(--md-text-secondary);
+.reviewer-actions {
+    flex-shrink: 0;
 }
 
-/* Bulk selection styles */
-.material-select-container {
-    position: relative;
-}
-
-.material-search-container {
-    position: relative;
-}
-
-.material-search-container input {
-    padding-left: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: 0.75rem center;
-    background-size: 1rem;
-}
-
-#bulkReviewerSelect {
-    border: 1px solid var(--md-secondary-light);
-    border-radius: var(--md-radius-md);
-    padding: 0.5rem;
-    font-size: var(--md-font-size-small);
-    background: var(--md-surface);
-    color: var(--md-text-primary);
-    transition: all var(--md-transition-fast);
-}
-
-#bulkReviewerSelect:focus {
-    outline: none;
-    border-color: var(--md-primary);
-    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
-}
-
-#bulkReviewerSelect option {
-    padding: 0.5rem;
-    border-bottom: 1px solid var(--md-surface-container-high);
-}
-
-#bulkReviewerSelect option:disabled {
-    color: var(--md-text-disabled);
-    background-color: var(--md-surface-variant);
-}
-
-#bulkReviewerSelect option:checked {
-    background-color: var(--md-primary);
-    color: var(--md-text-on-primary);
-}
-
-/* Responsive adjustments for bulk selection */
-@media (max-width: 768px) {
-    .material-select-container {
-        margin-bottom: 1rem;
-    }
-    
-    #bulkReviewerSelect {
-        min-height: 100px;
-    }
-}
-
-.material-list-item-meta {
-    margin-top: 0.5rem;
-}
-
-.material-list-item-actions {
+.reviewer-actions .btn {
+    width: 36px;
+    height: 36px;
     display: flex;
-    gap: 0.25rem;
-    opacity: 0.7;
-    transition: opacity var(--md-transition-fast);
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s ease;
 }
 
-.material-list-item:hover .material-list-item-actions {
-    opacity: 1;
+.reviewer-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Material chip adjustments */
-.material-chip {
-    font-size: 0.75rem !important;
-    padding: 0.2rem 0.5rem !important;
-    border-radius: 12px !important;
-}
-
-/* Card header adjustments */
-.material-card-header {
-    padding: 0.75rem 1rem;
-}
-
-.material-card-title {
-    font-size: 0.95rem;
-}
-
-/* Content padding adjustments */
-.material-card-content {
-    padding: 1rem;
+.reviewer-actions .btn i {
+    font-size: 0.875rem;
 }
 
 /* Responsive adjustments */
-@media (max-width: 1200px) {
-    .material-edit-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .material-edit-sidebar {
-        order: -1;
-    }
-}
-
 @media (max-width: 768px) {
-    .material-edit-page {
-        padding: var(--md-spacing-md);
+    .reviewer-actions {
+        flex-wrap: wrap;
+        gap: 0.25rem !important;
     }
     
-    .material-page-header-content {
-        flex-direction: column;
-        gap: var(--md-spacing-md);
-        text-align: center;
+    .reviewer-actions .btn {
+        width: 32px;
+        height: 32px;
     }
     
-    .material-page-header-actions {
-        width: 100%;
-        justify-content: center;
-    }
-    
-    .material-form-row {
-        flex-direction: column;
-    }
-    
-    .material-form-field-half {
-        width: 100%;
-    }
-    
-    .material-edit-actions {
-        flex-direction: column;
-        gap: var(--md-spacing-md);
-    }
-    
-    .material-edit-actions-right {
-        width: 100%;
-        justify-content: center;
+    .reviewer-actions .btn i {
+        font-size: 0.75rem;
     }
 }
 </style>
+
 @endsection 

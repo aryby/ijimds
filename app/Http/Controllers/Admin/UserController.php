@@ -34,6 +34,15 @@ class UserController extends Controller
             $query->where('role', $request->role);
         }
         
+        // Filter by email verification status
+        if ($request->filled('email_verified')) {
+            if ($request->email_verified === 'verified') {
+                $query->whereNotNull('email_verified_at');
+            } elseif ($request->email_verified === 'unverified') {
+                $query->whereNull('email_verified_at');
+            }
+        }
+        
         $users = $query->orderByDesc('created_at')->paginate(15);
         return view('admin.users.index', compact('users'));
     }
@@ -116,6 +125,13 @@ class UserController extends Controller
         $user->name = $validated['name'];
         $user->email = $validated['email'];
         $user->role = $validated['role'];
+        
+        // Handle email verification checkbox
+        if ($request->has('email_verified_at')) {
+            $user->email_verified_at = now();
+        } else {
+            $user->email_verified_at = null;
+        }
         $user->save();
         return redirect()->route('admin.users.index')->with('success', 'User updated successfully!');
     }
@@ -159,6 +175,15 @@ class UserController extends Controller
         
         if ($request->filled('role')) {
             $query->where('role', $request->role);
+        }
+        
+        // Filter by email verification status
+        if ($request->filled('email_verified')) {
+            if ($request->email_verified === 'verified') {
+                $query->whereNotNull('email_verified_at');
+            } elseif ($request->email_verified === 'unverified') {
+                $query->whereNull('email_verified_at');
+            }
         }
         
         $users = $query->orderByDesc('created_at')->get();

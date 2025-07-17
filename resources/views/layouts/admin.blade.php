@@ -45,7 +45,7 @@
         <nav class="admin-sidebar" id="adminSidebar">
             <div class="sidebar-header">
                 <img src="{{ asset('assets/images/logo.png') }}" alt="IJIMDS" class="mb-3">
-                <div class="brand-text">IJIMDS</div>
+                <div class="brand-text">{{ Auth::user()->name }}</div>
                 <div class="small">Admin Panel</div>
             </div>
             

@@ -23,7 +23,7 @@ Route::get('/test-dropdown', function() {
 
 // Frontend Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/about', [HomeController::class, 'index'])->name('about');
 Route::get('/aims-scope', [HomeController::class, 'aimsScope'])->name('aims-scope');
 Route::get('/editorial-board', [HomeController::class, 'editorialBoard'])->name('editorial-board');
 Route::get('/ethical-policies', [HomeController::class, 'ethicalPolicies'])->name('ethical-policies');
@@ -120,6 +120,12 @@ Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->name('admin.'
     // Editorial Board Management
     Route::resource('editorial-board', \App\Http\Controllers\Admin\EditorialBoardController::class);
     Route::post('editorial-board/update-order', [\App\Http\Controllers\Admin\EditorialBoardController::class, 'updateOrder'])->name('editorial-board.update-order');
+    
+    // Correction management
+    Route::post('corrections/comment/{commentId}/reminder', [\App\Http\Controllers\Admin\CorrectionController::class, 'sendReminder'])->name('corrections.comment.reminder');
+    Route::post('corrections/{correctionId}/reminders', [\App\Http\Controllers\Admin\CorrectionController::class, 'sendAllReminders'])->name('corrections.reminders');
+    Route::post('corrections/{correctionId}/complete', [\App\Http\Controllers\Admin\CorrectionController::class, 'markComplete'])->name('corrections.complete');
+    Route::get('corrections/{correctionId}', [\App\Http\Controllers\Admin\CorrectionController::class, 'show'])->name('corrections.show');
 });
 
 // Author Dashboard
@@ -146,6 +152,14 @@ Route::middleware(['auth'])->prefix('author')->name('author.')->group(function (
     Route::post('/submissions/{submission}/submit-draft', [App\Http\Controllers\Author\SubmissionController::class, 'submitDraft'])->name('submissions.submit-draft');
     Route::post('/submissions/{submission}/send-submission', [App\Http\Controllers\Author\SubmissionController::class, 'sendSubmission'])->name('submissions.send-submission');
     Route::delete('/submissions/{submission}/delete-draft', [App\Http\Controllers\Author\SubmissionController::class, 'deleteDraft'])->name('submissions.delete-draft');
+
+    // Submission Corrections
+    Route::get('/submissions/{submission}/corrections/create', [App\Http\Controllers\Author\SubmissionCorrectionController::class, 'create'])->name('submissions.corrections.create');
+    Route::post('/submissions/{submission}/corrections', [App\Http\Controllers\Author\SubmissionCorrectionController::class, 'store'])->name('submissions.corrections.store');
+    Route::get('/submissions/{submission}/corrections/{correction}', [App\Http\Controllers\Author\SubmissionCorrectionController::class, 'show'])->name('submissions.corrections.show');
+    Route::get('/submissions/{submission}/corrections/{correction}/edit', [App\Http\Controllers\Author\SubmissionCorrectionController::class, 'edit'])->name('submissions.corrections.edit');
+    Route::put('/submissions/{submission}/corrections/{correction}', [App\Http\Controllers\Author\SubmissionCorrectionController::class, 'update'])->name('submissions.corrections.update');
+    Route::delete('/submissions/{submission}/corrections/{correction}', [App\Http\Controllers\Author\SubmissionCorrectionController::class, 'destroy'])->name('submissions.corrections.destroy');
 });
 
 // Reviewer Dashboard and Actions
@@ -167,8 +181,19 @@ Route::middleware(['auth', 'role:reviewer'])->prefix('reviewer')->name('reviewer
     Route::get('/assignment/{assignment}/accept', [ReviewerDashboardController::class, 'acceptAssignment'])->name('assignment.accept');
     Route::get('/assignment/{assignment}/decline', [ReviewerDashboardController::class, 'declineAssignment'])->name('assignment.decline');
     
+    // Correction review routes
+    Route::get('/corrections/{correction}', [App\Http\Controllers\Reviewer\CorrectionController::class, 'show'])->name('corrections.show');
+    Route::get('/corrections/{correction}/comment', [App\Http\Controllers\Reviewer\CorrectionController::class, 'comment'])->name('corrections.comment');
+    Route::post('/corrections/{correction}/comment', [App\Http\Controllers\Reviewer\CorrectionController::class, 'storeComment'])->name('corrections.comment.store');
+    
+    // Submission view for reviewers (limited access)
+    Route::get('/submissions/{submission}', [ReviewerDashboardController::class, 'viewSubmission'])->name('submissions.show');
+    
     // Search functionality
     Route::get('/search', [ReviewerDashboardController::class, 'search'])->name('search');
+    
+    // Express interest in new submissions
+    Route::post('/express-interest/{submission}', [ReviewerDashboardController::class, 'expressInterest'])->name('express-interest');
 });
 
 

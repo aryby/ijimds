@@ -10,6 +10,10 @@
     $submittedReviews = $assignments->where('status', 'submitted');
     $completedReviews = $assignments->where('status', 'completed');
     $acceptedRecommendations = $assignments->where('recommendation', 'accept');
+    
+    // Corrections statistics
+    $acceptedCorrections = $completedCorrections->where('recommendation', 'accept');
+    $revisionCorrections = $completedCorrections->whereIn('recommendation', ['minor_revision', 'major_revision']);
 @endphp
 
 <div class="profile-page">
@@ -38,6 +42,10 @@
                 <div class="stat-item">
                     <span class="stat-number">{{ $acceptedRecommendations->count() }}</span>
                     <span class="stat-label">Accepted</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">{{ $completedCorrections->count() }}</span>
+                    <span class="stat-label">Corrections Reviewed</span>
                 </div>
             </div>
         </div>
@@ -221,6 +229,91 @@
                     </div>
                 </div>
             </div>
+        @endif
+
+        <!-- Completed Corrections -->
+        @if($completedCorrections->count() > 0)
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-history"></i>
+                    Completed Corrections Reviews
+                </h2>
+                <div class="card-subtitle">
+                    {{ $completedCorrections->count() }} {{ Str::plural('correction', $completedCorrections->count()) }} reviewed
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="assignments-list">
+                    @foreach($completedCorrections as $correctionComment)
+                        @php
+                            $correction = $correctionComment->correction;
+                            $submission = $correction->submission;
+                            $submissionRef = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+                            $badgeClass = match($correctionComment->recommendation) {
+                                'accept' => 'success',
+                                'minor_revision' => 'warning',
+                                'major_revision' => 'error',
+                                'reject' => 'error',
+                                default => 'info'
+                            };
+                        @endphp
+                        <div class="assignment-item">
+                            <div class="assignment-header">
+                                <div class="assignment-title">
+                                    <h3>{{ Str::limit($submission->title, 60) }}</h3>
+                                    <div class="assignment-meta">
+                                        <span class="meta-item">
+                                            <i class="fas fa-file-alt"></i>
+                                            {{ $submissionRef }} - Version {{ $correction->version_number }}
+                                        </span>
+                                        <span class="meta-item">
+                                            <i class="fas fa-user"></i>
+                                            {{ $correction->user->name }}
+                                        </span>
+                                        <span class="meta-item">
+                                            <i class="fas fa-calendar"></i>
+                                            Reviewed {{ $correctionComment->reviewed_at->format('M d, Y') }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="assignment-status">
+                                    <span class="status-badge {{ $badgeClass }}">
+                                        <i class="fas fa-check-circle"></i>
+                                        {{ ucwords(str_replace('_', ' ', $correctionComment->recommendation)) }}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="assignment-body">
+                                @if($correctionComment->reviewer_comments)
+                                <div class="assignment-comments">
+                                    <h4><i class="fas fa-comment"></i> Your Review Comments:</h4>
+                                    <div class="comments-content">
+                                        {{ Str::limit($correctionComment->reviewer_comments, 200) }}
+                                        @if(strlen($correctionComment->reviewer_comments) > 200)
+                                            <span class="text-muted">... <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="text-primary">Read more</a></span>
+                                        @endif
+                                    </div>
+                                </div>
+                                @endif
+                                
+                                <div class="assignment-actions">
+                                    <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="btn btn-outline">
+                                        <i class="fas fa-eye"></i>
+                                        View Correction Details
+                                    </a>
+                                    <a href="{{ route('reviewer.submissions.show', $submission->id) }}" class="btn btn-secondary">
+                                        <i class="fas fa-file-alt"></i>
+                                        View Original Submission
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </div>
         @endif
 
         <!-- Quick Actions -->

@@ -31,8 +31,8 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validationRules = [
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'username' => ['required', 'string', 'max:32', 'unique:'.User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
+            'username' => ['required', 'string', 'max:32', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'given_name' => ['required', 'string', 'max:100'],
             'family_name' => ['nullable', 'string', 'max:100'],
@@ -44,11 +44,11 @@ class RegisteredUserController extends Controller
             'review_experience' => ['nullable', 'string', 'max:1000'],
         ];
 
-        /* 
-        // Make specialization required for reviewers
-        if ($request->role === 'reviewer') {
-            $validationRules['specialization'] = ['required', 'string', 'max:500'];
-        }
+        /*
+         * // Make specialization required for reviewers
+         * if ($request->role === 'reviewer') {
+         *     $validationRules['specialization'] = ['required', 'string', 'max:500'];
+         * }
          */
 
         $request->validate($validationRules);
@@ -61,6 +61,7 @@ class RegisteredUserController extends Controller
             'username' => $request->username,
             'password' => Hash::make($request->password),
             'role' => $request->role,
+            'email_verified_at' => now(),
         ]);
 
         // Create or update author record based on email
@@ -104,89 +105,8 @@ class RegisteredUserController extends Controller
      */
     private function sendWelcomeEmail(User $user, string $role): void
     {
-        $roleText = ucfirst($role);
-        $dashboardUrl = $role === 'reviewer' 
-            ? route('reviewer.dashboard') 
-            : route('author.dashboard');
-
-        if ($role === 'author') {
-            $emailContent = "
-# Author Registration Successful – International Journal of Intelligent Management and Data Systems
-<br>
-Dear {$user->name},<br>
-<br>
-Thank you for registering with the International Journal of Intelligent Management and Data Systems.<br>
-<br>
-We are pleased to confirm that your author account has been successfully created on our journal's submission platform. You may now log in to submit new manuscripts, track the status of your submissions, and communicate with our editorial team.
-<br>
-## Your Registration Details:<br>
-<br>
-- **Registered Name:** {$user->name}
-<br>
-- **Username:** {$user->username}
-<br>
-- **Registration Date:** " . $user->created_at->format('F d, Y') . "
-<br>
-- **Website:** https://www.ijimds.org
-<br>
-To submit your manuscript, please log in to your account and follow the submission steps provided in the author guidelines.
-<br>
-🔗 **Login here:** {$dashboardUrl}
-<br>
-📄 **Submission Guidelines:** https://ijimds.org/guide-for-authors
-<br>
-If you have any questions or require assistance, feel free to contact us at editor@ijimds.org.
-<br>
-We look forward to receiving your valuable contributions and thank you for choosing IJIMDS as a platform for your research.
-<br>
-Best regards,
-<br>
-**Editorial Office**  <br>
-International Journal of Intelligent Management and Data Systems  <br>
-Email: editor@ijimds.org  <br>
-Website: https://www.ijimds.org<br>
-            ";
-        } else {
-            // Reviewer registration
-            $emailContent = "
-# Reviewer Registration Successful – International Journal of Intelligent Management and Data Systems
-<br>
-Dear {$user->name},<br>
-<br>
-We are pleased to inform you that your registration as a reviewer for the International Journal of Intelligent Management and Data Systems has been successfully completed.<br>
-<br>
-Your expertise is highly valued, and we appreciate your willingness to contribute to the peer review process. As a reviewer, your insights will play a critical role in maintaining the academic rigor and quality of the journal.
-<br>
-You can now access your reviewer account through our submission and review system at: https://ijimds.org/login
-<br>
-## Reviewer Login Details:<br>
-<br>
-- **Username:** {$user->email}
-<br>
-- **Password:** Use the password you set during registration
-<br>
-<br>
-**Login to Reviewer Dashboard:** {$dashboardUrl}
-<br>
-If you have any questions or encounter any issues, please feel free to contact us at editor@ijimds.org.
-<br>
-Thank you once again for joining our reviewer community. We look forward to your valuable contributions.
-<br>
-Best regards,
-<br>
-**Editorial Office**  <br>
-International Journal of Intelligent Management and Data Systems  <br>
-Email: editor@ijimds.org  <br>
-Website: https://www.ijimds.org<br>
-            ";
-        }
-
         try {
-            \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($user, $roleText) {
-                $message->to($user->email)
-                        ->subject("{$roleText} Registration Successful – International Journal of Intelligent Management and Data Systems")
-                        ->from(config('mail.from.address'), config('mail.from.name'));
-            }, "{$roleText} Registration Successful – International Journal of Intelligent Management and Data Systems");
+            \App\Helpers\EmailHelper::sendUserRegistrationEmail($user);
         } catch (\Exception $e) {
             \Log::error('Failed to send welcome email', [
                 'user_id' => $user->id,
@@ -241,9 +161,10 @@ Website: https://www.ijimds.org
         foreach ($adminUsers as $admin) {
             try {
                 \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($admin, $roleText) {
-                    $message->to($admin->email)
-                            ->subject("New {$roleText} Registration - IJIMDS")
-                            ->from(config('mail.from.address'), config('mail.from.name'));
+                    $message
+                        ->to($admin->email)
+                        ->subject("New {$roleText} Registration - IJIMDS")
+                        ->from(config('mail.from.address'), config('mail.from.name'));
                 }, "New {$roleText} Registration - IJIMDS");
             } catch (\Exception $e) {
                 \Log::error('Failed to send admin notification', [

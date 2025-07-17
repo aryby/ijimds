@@ -23,8 +23,8 @@
         <!-- Sidebar -->
         <nav class="dashboard-sidebar" id="dashboardSidebar">
             <div class="sidebar-header">
-                <img src="{{ asset('assets/images/IJIMDS.png') }}" alt="International Journal of Intelligent Management and Data Systems Logo" class="sidebar-logo">
-                <h1 class="sidebar-brand">IJIMDS</h1>
+                <img src="{{ asset('assets/images/EMD.png') }}" alt="International Journal of Intelligent Management and Data Systems Logo" class="sidebar-logo">
+                <h1 class="sidebar-brand">{{ Auth::user()->name }}</h1>
                 <p class="sidebar-subtitle">Author Dashboard</p>
             </div>
             

@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'IJIMDS') }} - @yield('title', 'International Journal of Intelligent Management and Data Systems ')</title>
-
+    <link rel="icon" href="{{ asset('logo.jpg') }}" type="image/x-icon">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

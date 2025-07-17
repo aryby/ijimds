@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('app.name', 'IJIMDS') }} - @yield('title', 'Admin Dashboard')</title>
-<link rel="icon" type="image/x-icon" href="{{ asset('favicon.png') }}">
+        <link rel="icon" type="image/x-icon" href="{{ asset('favicon.png') }}">
         <!-- CSS -->
         <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v={{ time() }}">
         
@@ -279,8 +279,8 @@
         <!-- Admin Sidebar -->
         <nav class="admin-sidebar d-flex flex-column" id="adminSidebar">
             <div class="sidebar-header mb-3 w-100 text-center px-3">
-                <img src="{{ asset('assets/images/IJIMDS.png') }}" alt="IJIMDS" class="mb-3 rounded-circle shadow-sm" style="width: 60px; height: 60px;">
-                <div class="fw-bold text-white brand-text">IJIMDS</div>
+                <img src="{{ asset('assets/images/EMD.png') }}" alt="IJIMDS" class="mb-3 rounded-circle shadow-sm" style="width: 60px; height: 60px;">
+                <div class="fw-bold text-white brand-text">{{ Auth::user()->name }}</div>
                 <div class="small text-white-50 brand-text">Admin Panel</div>
             </div>
             

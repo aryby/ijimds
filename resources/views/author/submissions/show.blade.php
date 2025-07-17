@@ -301,7 +301,7 @@
         </div>
 
         <!-- Comments Section -->
-        @if($submission->reviewer_comments || $submission->editor_comments)
+        @if($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0 || $submission->reviewer_comments || $submission->editor_comments)
             <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">
@@ -310,31 +310,264 @@
                     </h3>
                 </div>
                 <div class="card-body">
-                    @if($submission->reviewer_comments)
-                        <div class="comment-section">
-                            <h4 class="comment-title">
+                    @if($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0)
+                        <div class="reviewer-comments-section">
+                            <h4 class="section-title">
                                 <i class="fas fa-user-graduate"></i>
-                                Reviewer Comments
+                                Reviewer Feedback
                             </h4>
-                            <div class="comment-content">
-                                {{ $submission->reviewer_comments }}
+                            <div class="reviewer-comments-list">
+                                @foreach($submission->reviewerAssignments as $assignment)
+                                    <div class="reviewer-comment-item">
+                                        <div class="reviewer-comment-header">
+                                            <div class="reviewer-info">
+                                                <h5 class="reviewer-name">
+                                                    <i class="fas fa-user"></i>
+                                                    {{ $assignment->reviewer->name ?? 'Unknown Reviewer' }}
+                                                </h5>
+                                                <div class="reviewer-meta">
+                                                    <span class="review-date">
+                                                        <i class="fas fa-calendar"></i>
+                                                        {{ $assignment->agreed_at ? $assignment->agreed_at->format('M d, Y') : 'N/A' }}
+                                                    </span>
+                                                    @if($assignment->recommendation)
+                                                        <span class="recommendation-badge {{ strtolower($assignment->recommendation) }}">
+                                                            {{ ucfirst($assignment->recommendation) }}
+                                                        </span>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        @if($assignment->reviewer_comments)
+                                            <div class="reviewer-comment-content">
+                                                <h6 class="comment-subtitle">Review Comments:</h6>
+                                                <div class="comment-text">
+                                                    {{ $assignment->reviewer_comments }}
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($assignment->recommendation)
+                                            <div class="recommendation-section">
+                                                <h6 class="comment-subtitle">Recommendation:</h6>
+                                                <div class="recommendation-text">
+                                                    <strong>{{ ucfirst($assignment->recommendation) }}</strong>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
                     @endif
                     
-                    @if($submission->editor_comments)
-                        <div class="comment-section">
-                            <h4 class="comment-title">
-                                <i class="fas fa-user-edit"></i>
-                                Editor Comments
-                            </h4>
-                            <div class="comment-content">
-                                {{ $submission->editor_comments }}
-                            </div>
+                    <!-- Legacy Comments Section -->
+                    @if($submission->reviewer_comments || $submission->editor_comments)
+                        @if($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0)
+                            <hr class="my-4">
+                        @endif
+                        <div class="legacy-comments-section">
+                            <h4 class="section-title">Additional Comments</h4>
+                            @if($submission->reviewer_comments)
+                                <div class="comment-section">
+                                    <h5 class="comment-title">
+                                        <i class="fas fa-user-graduate"></i>
+                                        General Reviewer Comments
+                                    </h5>
+                                    <div class="comment-content">
+                                        {{ $submission->reviewer_comments }}
+                                    </div>
+                                </div>
+                            @endif
+                            
+                            @if($submission->editor_comments)
+                                <div class="comment-section">
+                                    <h5 class="comment-title">
+                                        <i class="fas fa-user-edit"></i>
+                                        Editor Comments
+                                    </h5>
+                                    <div class="comment-content">
+                                        {{ $submission->editor_comments }}
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     @endif
                 </div>
             </div>
+        @endif
+
+        <!-- Historic Corrections Section -->
+        @if($submission->corrections && $submission->corrections->count() > 0)
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-history"></i>
+                        Historic Corrections
+                    </h3>
+                    <p class="card-subtitle text-muted">
+                        Version history and reviewer feedback on corrections
+                    </p>
+                </div>
+                <div class="card-body">
+                    <div class="corrections-timeline">
+                        @foreach($submission->corrections->reverse() as $correction)
+                            <div class="correction-item">
+                                <div class="correction-header">
+                                    <div class="correction-meta">
+                                        <h4 class="correction-title">
+                                            <i class="fas fa-code-branch"></i>
+                                            Version {{ $correction->version_number }}
+                                        </h4>
+                                        <div class="correction-info">
+                                            <span class="correction-date">
+                                                <i class="fas fa-calendar"></i>
+                                                {{ $correction->created_at->format('M d, Y H:i') }}
+                                            </span>
+                                            <span class="correction-status-badge {{ str_replace('_', '-', $correction->status) }}">
+                                                <i class="fas fa-circle status-icon"></i>
+                                                {{ ucfirst(str_replace('_', ' ', $correction->status)) }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="correction-content">
+                                    <div class="correction-details">
+                                        <h5 class="correction-subtitle">{{ $correction->title }}</h5>
+                                        
+                                        @if($correction->change_summary)
+                                            <div class="change-summary-section">
+                                                <h6 class="detail-label">
+                                                    <i class="fas fa-edit"></i>
+                                                    Summary of Changes:
+                                                </h6>
+                                                <div class="change-summary-content">
+                                                    {{ $correction->change_summary }}
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        @if($correction->response_to_reviewers)
+                                            <div class="response-section">
+                                                <h6 class="detail-label">
+                                                    <i class="fas fa-reply"></i>
+                                                    Response to Reviewers:
+                                                </h6>
+                                                <div class="response-content">
+                                                    {{ $correction->response_to_reviewers }}
+                                                </div>
+                                            </div>
+                                        @endif
+                                        
+                                        <!-- Correction Files -->
+                                        @if($correction->manuscript_file || $correction->supplementary_files)
+                                            <div class="correction-files">
+                                                <h6 class="detail-label">
+                                                    <i class="fas fa-paperclip"></i>
+                                                    Files:
+                                                </h6>
+                                                <div class="files-list">
+                                                    @if($correction->manuscript_file)
+                                                        <a href="{{ Storage::url($correction->manuscript_file) }}" target="_blank" class="file-link">
+                                                            <i class="fas fa-file-pdf"></i>
+                                                            Manuscript (v{{ $correction->version_number }})
+                                                        </a>
+                                                    @endif
+                                                    @if($correction->supplementary_files)
+                                                        <a href="{{ Storage::url($correction->supplementary_files) }}" target="_blank" class="file-link">
+                                                            <i class="fas fa-file-archive"></i>
+                                                            Supplementary Files (v{{ $correction->version_number }})
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    
+                                    <!-- Reviewer Comments on This Correction -->
+                                    @if($correction->reviewerComments && $correction->reviewerComments->count() > 0)
+                                        <div class="correction-reviewer-comments">
+                                            <h6 class="detail-label">
+                                                <i class="fas fa-comments"></i>
+                                                Reviewer Feedback on Version {{ $correction->version_number }}:
+                                            </h6>
+                                            <div class="correction-comments-list">
+                                                @foreach($correction->reviewerComments as $comment)
+                                                    <div class="correction-comment-item">
+                                                        <div class="comment-header">
+                                                            <span class="reviewer-name">
+                                                                <i class="fas fa-user"></i>
+                                                                {{ $comment->reviewer->name ?? 'Unknown Reviewer' }}
+                                                            </span>
+                                                            @if($comment->reviewed_at)
+                                                                <span class="comment-date">
+                                                                    <i class="fas fa-calendar"></i>
+                                                                    {{ $comment->reviewed_at->format('M d, Y') }}
+                                                                </span>
+                                                            @endif
+                                                            @if($comment->recommendation)
+                                                                <span class="recommendation-badge {{ strtolower($comment->recommendation) }}">
+                                                                    {{ ucfirst($comment->recommendation) }}
+                                                                </span>
+                                                            @endif
+                                                        </div>
+                                                        @if($comment->reviewer_comments)
+                                                            <div class="comment-content">
+                                                                {{ $comment->reviewer_comments }}
+                                                            </div>
+                                                        @endif
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    
+                    <!-- Create New Correction Button -->
+                    @if(in_array($submission->status, ['under_review', 'revision_requested']) && 
+                        (($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0) || 
+                         $submission->reviewer_comments || 
+                         $submission->editor_comments))
+                        <div class="correction-actions">
+                            <a href="{{ route('author.submissions.corrections.create', $submission) }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Create New Correction
+                            </a>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        @else
+            <!-- No Corrections Yet -->
+            @if(in_array($submission->status, ['under_review', 'revision_requested']) && 
+                (($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0) || 
+                 $submission->reviewer_comments || 
+                 $submission->editor_comments))
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-history"></i>
+                            Corrections
+                        </h3>
+                    </div>
+                    <div class="card-body text-center">
+                        <div class="empty-state">
+                            <i class="fas fa-code-branch empty-icon"></i>
+                            <h4>No Corrections Yet</h4>
+                            <p class="text-muted">Based on reviewer feedback, you can create correction versions here.</p>
+                            <a href="{{ route('author.submissions.corrections.create', $submission) }}" class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Create First Correction
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endif
         @endif
     </div>
 
@@ -822,6 +1055,336 @@
         font-size: 0.875rem;
         font-weight: 600;
         color: var(--primary-color);
+    }
+
+    /* New styles for reviewer comments */
+    .reviewer-comments-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .reviewer-comments-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .reviewer-comment-item {
+        background: var(--light-gray);
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border-color);
+        padding: 1rem;
+    }
+
+    .reviewer-comment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .reviewer-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .reviewer-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .reviewer-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--medium-gray);
+    }
+
+    .review-date {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .recommendation-badge {
+        background: var(--info-color);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .reviewer-comment-content {
+        margin-top: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .comment-subtitle {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .comment-text {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--dark-gray);
+        background: var(--light-gray);
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border-color);
+    }
+
+    .recommendation-section {
+        margin-top: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .recommendation-text {
+        font-size: 0.875rem;
+        color: var(--dark-gray);
+        font-style: italic;
+    }
+
+    .legacy-comments-section {
+        margin-top: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-title i {
+        color: var(--secondary-color);
+    }
+
+    /* New styles for corrections timeline */
+    .corrections-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .correction-item {
+        background: var(--light-gray);
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border-color);
+        padding: 1rem;
+    }
+
+    .correction-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .correction-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .correction-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .correction-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--medium-gray);
+    }
+
+    .correction-date {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .correction-status-badge {
+        background: var(--info-color);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .correction-content {
+        margin-top: 0.75rem;
+    }
+
+    .correction-details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .correction-subtitle {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .change-summary-section, .response-section {
+        background: var(--light-gray);
+        padding: 1rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border-color);
+    }
+
+    .detail-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .change-summary-content, .response-content {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--dark-gray);
+    }
+
+    .correction-files {
+        margin-top: 0.75rem;
+    }
+
+    .files-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .file-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: var(--info-color);
+        color: white;
+        border-radius: var(--border-radius);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .correction-reviewer-comments {
+        margin-top: 1.5rem;
+    }
+
+    .correction-comments-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .correction-comment-item {
+        background: var(--light-gray);
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border-color);
+        padding: 0.75rem;
+    }
+
+    .comment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .correction-comment-item .reviewer-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .correction-comment-item .comment-date {
+        font-size: 0.75rem;
+        color: var(--medium-gray);
+    }
+
+    .correction-comment-item .recommendation-badge {
+        background: var(--info-color);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+    .correction-comment-item .comment-content {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--dark-gray);
+        background: var(--light-gray);
+        padding: 0.75rem;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--border-color);
+    }
+
+    .correction-actions {
+        margin-top: 1.5rem;
+        text-align: center;
+    }
+
+    .correction-actions .btn {
+        padding: 0.75rem 1.5rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+
+    .empty-icon {
+        font-size: 3rem;
+        color: var(--medium-gray);
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h4 {
+        font-size: 1.25rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+        font-size: 0.9rem;
+        color: var(--medium-gray);
+        margin-bottom: 1.5rem;
     }
 
     @media (max-width: 768px) {

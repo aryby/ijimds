@@ -106,11 +106,11 @@
                                     <div class="accordion-body">
                                         <p><strong>International Journal of Intelligent Management and Data Systems Timeline:</strong></p>
                                         <ul>
-                                            <li><strong>Submission to First Decision:</strong> 26 days</li>
-                                            <li><strong>Submission to Acceptance:</strong> 86 days</li>
-                                            <li><strong>Accept to Publish:</strong> 21 days</li>
+                                            <li><strong>Submission to First Decision:</strong> 15 days</li>
+                                            <li><strong>Submission to Acceptance:</strong> 45 days</li>
+                                            <li><strong>Accept to Publish:</strong> 11 days</li>
                                         </ul>
-                                        <p>The initial review typically takes 3-4 weeks. The complete editorial process, including revisions, usually takes 86 days from submission to acceptance.</p>
+                                        <p>The initial review typically takes 3-4 weeks. The complete editorial process, including revisions, usually takes 45 days from submission to acceptance.</p>
                                     </div>
                                 </div>
                             </div>

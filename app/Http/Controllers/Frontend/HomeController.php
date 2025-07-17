@@ -244,7 +244,7 @@ class HomeController extends Controller
 
     public function issues()
     {
-        $issues = Issue::published()->latest()->paginate(12);
+        $issues = Issue::published()->latest()->paginate(4);
         return view('frontend.issues', compact('issues'));
     }
 

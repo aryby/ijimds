@@ -130,6 +130,9 @@ class SubmissionController extends Controller
 
         $submission->update($updateData);
 
+        // Fire event for new submission creation
+        event(new \App\Events\NewSubmissionCreated($submission));
+
         // Send notifications
         $this->sendSubmissionConfirmationEmail($submission);
         $this->sendAdminSubmissionNotification($submission);
@@ -345,6 +348,9 @@ class SubmissionController extends Controller
 
         $submission = Submission::create($data);
 
+        // Fire event for new submission creation
+        event(new \App\Events\NewSubmissionCreated($submission));
+
         // Save suggested reviewers if provided
         if ($request->has('suggested_reviewers') && is_array($request->suggested_reviewers)) {
             foreach ($request->suggested_reviewers as $reviewer) {
@@ -378,7 +384,15 @@ class SubmissionController extends Controller
             abort(403, 'Unauthorized access.');
         }
 
-        $submission->load(['category', 'user', 'suggestedReviewers']);
+        $submission->load([
+            'category', 
+            'user', 
+            'suggestedReviewers', 
+            'reviewerAssignments.reviewer', 
+            'reviewerAssignments.editor',
+            'corrections.reviewerComments.reviewer',
+            'corrections.reviewerComments.editor'
+        ]);
         
         // Get timeline events and available actions
         $timelineEvents = $submission->getTimelineEvents();
@@ -625,50 +639,8 @@ class SubmissionController extends Controller
      */
     private function sendSubmissionConfirmationEmail(Submission $submission): void
     {
-        $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
-        $appUrl = config('app.url');
-        $fromAddress = config('mail.from.address');
-        $fromName = config('mail.from.name');
-
-        $emailContent = "
-# Acknowledgment of Submission – Manuscript ID {$referenceNumber}
-<br>
-Dear {$submission->user->name},
-<br>
-We are pleased to inform you that your manuscript titled:
-<br>
-**\"{$submission->title}\"**
-<br>
-has been successfully received via our online submission system for consideration in the International Journal of Intelligent Management and Data Systems.
-<br>
-## Submission Details:
-<br>
-- **Manuscript ID:** {$referenceNumber}
-<br>
-- **Date of Submission:** " . $submission->submission_date->format('F d, Y') . "
-<br>
-- **Corresponding Author:** {$submission->user->name} ({$submission->user->email})
-<br>
-Your manuscript is currently under initial editorial screening. You will be notified once it is assigned to an editor or reviewers. Please ensure that any further communication regarding this manuscript includes the manuscript ID mentioned above.
-<br>
-We appreciate your interest in publishing with International Journal of Intelligent Management and Data Systems and look forward to reviewing your valuable contribution.
-<br>
-If you have any questions regarding the status of your submission, please do not hesitate to contact us at editor@ijimds.org.
-<br>
-Kind regards,
-<br>
-**Editorial Office**  <br>
-International Journal of Intelligent Management and Data Systems  <br>
-Email: editor@ijimds.org  <br>
-Website: https://www.ijimds.org<br>
-        ";
-
         try {
-            \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($submission, $fromAddress, $fromName, $referenceNumber) {
-                $message->to($submission->user->email)
-                        ->subject("Acknowledgment of Submission – Manuscript ID {$referenceNumber}")
-                        ->from($fromAddress, $fromName);
-            }, "Acknowledgment of Submission – Manuscript ID {$referenceNumber}");
+            \App\Helpers\EmailHelper::sendSubmissionConfirmationEmail($submission);
         } catch (\Exception $e) {
             \Log::error('Failed to send submission confirmation email', [
                 'submission_id' => $submission->id,
@@ -683,59 +655,13 @@ Website: https://www.ijimds.org<br>
      */
     private function sendAdminSubmissionNotification(Submission $submission): void
     {
-        $referenceNumber = 'EMD_' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
-        $adminUsers = User::where('role', 'admin')->get();
-
-        $emailContent = "
-# New Submission Received - EMD Journal
-<br>
-Hello Admin!
-<br>
-A new submission has been received through the online submission system.
-<br>
-## Submission Details:
-<br>
-- **Reference Number:** {$referenceNumber}
-<br>
-- **Title:** {$submission->title}
-<br>
-- **Author:** {$submission->user->name}
-<br>
-- **Email:** {$submission->user->email}
-<br>
-- **Category:** " . ($submission->category ? $submission->category->name : 'N/A') . "
-<br>
-- **Submission Date:** {$submission->submission_date->format('M d, Y H:i')}
-<br>
-**View Submission:** " . route('admin.submissions.show', $submission->id) . "
-<br>
-Please review this submission and take appropriate action.
-<br>
-Best regards,  
-<br>
-International Journal of Intelligent Management and Data Systems System
-<br>
-Email: editor@ijimds.org
-<br>
-Website: https://www.ijimds.org
-<br>
-        ";
-
-        foreach ($adminUsers as $admin) {
-            try {
-                \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($admin) {
-                    $message->to($admin->email)
-                            ->subject('New Submission Received - EMD Journal')
-                            ->from(config('mail.from.address'), config('mail.from.name'));
-                }, 'New Submission Received - EMD Journal');
-            } catch (\Exception $e) {
-                \Log::error('Failed to send admin submission notification', [
-                    'admin_id' => $admin->id,
-                    'admin_email' => $admin->email,
-                    'submission_id' => $submission->id,
-                    'error' => $e->getMessage()
-                ]);
-            }
+        try {
+            \App\Helpers\EmailHelper::sendAdminNewSubmissionEmail($submission);
+        } catch (\Exception $e) {
+            \Log::error('Failed to send admin submission notification', [
+                'submission_id' => $submission->id,
+                'error' => $e->getMessage()
+            ]);
         }
     }
 } 
