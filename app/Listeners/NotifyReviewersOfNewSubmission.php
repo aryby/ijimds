@@ -25,7 +25,7 @@ class NotifyReviewersOfNewSubmission implements ShouldQueue
      */
     public function handle(NewSubmissionCreated $event): void
     {
-        $submission = $event->submission;
+        /* $submission = $event->submission;
         
         // Get all reviewers
         $reviewers = User::where('role', 'reviewer')->get();
@@ -38,7 +38,7 @@ class NotifyReviewersOfNewSubmission implements ShouldQueue
             if ($shouldNotify) {
                 $reviewer->notify(new NewSubmissionReviewerNotification($submission));
             }
-        }
+        } */
     }
     
     /**

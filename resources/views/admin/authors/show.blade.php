@@ -13,7 +13,7 @@
                 <div class="d-flex justify-content-between align-items-start mb-4">
                     <div class="d-flex align-items-center">
                         @if($author->profile_image)
-                            <img src="{{ asset($author->profile_image) }}" 
+                            <img src="/pro/public/{{ $author->profile_image }}" 
                                  alt="{{ $author->name }}" 
                                  class="rounded-circle me-4" 
                                  width="80" 

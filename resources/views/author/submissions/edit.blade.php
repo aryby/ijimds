@@ -468,7 +468,7 @@
                                 <i class="fas fa-file-pdf"></i>
                                 <span>Current manuscript:</span>
                             </div>
-                            <a href="{{ asset('uploads/submissions/' . $submission->manuscript_file) }}" 
+                            <a href="/pro/public/{{ $submission->manuscript_file }}" 
                                target="_blank" 
                                class="btn btn-outline btn-sm">
                                 <i class="fas fa-download"></i>
@@ -483,7 +483,7 @@
                                 <i class="fas fa-file-pdf text-success"></i>
                                 <span>Previous revision:</span>
                             </div>
-                            <a href="{{ asset('uploads/submissions/' . $submission->revised_manuscript) }}" 
+                            <a href="{{ asset('pro/public/' . $submission->revised_manuscript) }}" 
                                target="_blank" 
                                class="btn btn-outline btn-sm">
                                 <i class="fas fa-download"></i>
@@ -524,7 +524,7 @@
                                     <i class="fas fa-file-archive"></i>
                                     <span>Current supplementary files:</span>
                                 </div>
-                                <a href="{{ asset('uploads/submissions/' . $submission->supplementary_files) }}" 
+                                <a href="{{ asset('pro/public/' . $submission->supplementary_files) }}" 
                                    target="_blank" 
                                    class="btn btn-outline btn-sm">
                                     <i class="fas fa-download"></i>

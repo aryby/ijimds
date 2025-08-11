@@ -178,23 +178,24 @@
                                 <div class="material-list-item material-elevation-1">
                                     <div class="material-list-item-content">
                                         <div class="material-list-item-primary">
-                                            <div class="material-list-item-title">{{ Str::limit($article->title, 60) }}</div>
-                                            <div class="material-list-item-subtitle">{{ Str::limit($article->abstract ?? '', 100) }}</div>
+                                            <div class="material-list-item-title">{{ Str::limit($article->title, 30) }}</div>
+                                            <div class="material-list-item-subtitle">{{ Str::limit($article->abstract ?? '', 60) }}</div>
                                             <div class="material-list-item-meta">
                                                 @if($article->category)
-                                                    <span class="material-chip material-chip-outlined">
+                                                    <span class="material-chip material-chip-outlined" 
+                                                    style="font-size: 10px;">
                                                         {{ $article->category->name }}
                                                     </span>
                                                 @endif
                                                 @if($article->issue)
-                                                    <span class="material-chip material-chip-secondary">
+                                                    <span class="material-chip material-chip-secondary " style="font-size: 10px;">
                                                         {{ $article->issue->full_title }}
                                                     </span>
                                                 @endif
-                                                <span class="material-chip material-chip-{{ $article->status === 'published' ? 'success' : 'warning' }}">
+                                                <span class="material-chip material-chip-{{ $article->status === 'published' ? 'success' : 'warning' }}" style="font-size: 10px;">
                                                     {{ ucfirst($article->status) }}
                                                 </span>
-                                                <span class="material-text-caption">
+                                                <span class="material-text-caption" style="font-size: 10px;">
                                                     {{ $article->published_date ? $article->published_date->format('M d, Y') : 'N/A' }}
                                                 </span>
                                             </div>
@@ -247,16 +248,16 @@
                                 <div class="material-list-item material-elevation-1">
                                     <div class="material-list-item-content">
                                         <div class="material-list-item-primary">
-                                            <div class="material-list-item-title">{{ Str::limit($submission->title, 60) }}</div>
-                                            <div class="material-list-item-subtitle">{{ Str::limit($submission->abstract ?? '', 100) }}</div>
+                                            <div class="material-list-item-title">{{ Str::limit($submission->title, 30) }}</div>
+                                            <div class="material-list-item-subtitle">{{ Str::limit($submission->abstract ?? '', 60) }}</div>
                                             <div class="material-list-item-meta">
                                                 @if($submission->category)
-                                                    <span class="material-chip material-chip-outlined">
+                                                    <span class="material-chip material-chip-outlined" style="font-size: 10px;">
                                                         {{ $submission->category->name }}
                                                     </span>
                                                 @endif
                                                 @if($submission->user)
-                                                    <span class="material-chip material-chip-info">
+                                                    <span class="material-chip material-chip-info" style="font-size: 10px;">
                                                         <i class="material-icon">person</i>
                                                         {{ $submission->user->name }}
                                                     </span>
@@ -269,10 +270,10 @@
                                                         'rejected' => 'error'
                                                     ];
                                                 @endphp
-                                                <span class="material-chip material-chip-{{ $statusColors[$submission->status] ?? 'secondary' }}">
+                                                <span class="material-chip material-chip-{{ $statusColors[$submission->status] ?? 'secondary' }}" style="font-size: 10px;">
                                                     {{ ucwords(str_replace('_', ' ', $submission->status)) }}
                                                 </span>
-                                                <span class="material-text-caption">
+                                                <span class="material-text-caption" style="font-size: 10px;">
                                                     {{ $submission->submission_date ? $submission->submission_date->format('M d, Y') : 'N/A' }}
                                                 </span>
                                             </div>
@@ -484,12 +485,12 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 label: 'Articles Published',
                 data: {!! json_encode(array_values($articlesPerMonth)) !!},
-                borderColor: '#424242',
+                borderColor: '#1976d2',
                 backgroundColor: 'rgba(66, 66, 66, 0.1)',
                 tension: 0.4,
                 fill: true,
                 borderWidth: 2,
-                pointBackgroundColor: '#424242',
+                pointBackgroundColor: '#1976d2',
                 pointBorderColor: '#ffffff',
                 pointBorderWidth: 2,
                 pointRadius: 4
@@ -535,10 +536,10 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 data: {!! json_encode(array_values($submissionsByStatus)) !!},
                 backgroundColor: [
-                    '#424242',
-                    '#666666',
-                    '#888888',
-                    '#aaaaaa'
+                    '#1976d2',
+                    '#d97706',
+                    '#22c55e',
+                    '#dc2626'
                 ],
                 borderWidth: 0
             }]

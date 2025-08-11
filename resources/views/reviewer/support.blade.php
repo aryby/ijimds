@@ -75,20 +75,57 @@
                             Download PDF
                         </a>
                     </div>
-
                     <div class="action-item">
-                        <div class="action-info">
-                            <h4>
-                                <i class="fas fa-video"></i>
-                                Video Tutorials
-                            </h4>
-                            <p>Watch step-by-step video guides for the review process</p>
+                        <!-- Contact Information -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <i class="fas fa-address-book"></i>
+                    Contact Information
+                </h2>
+            </div>
+            <div class="card-body">
+                <div class="profile-grid">
+                    <div>
+                        <h4>Editorial Office</h4>
+                        <div class="submission-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-envelope"></i>
+                                <span><strong>Email:</strong> editor@ijimds.com</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-phone"></i>
+                                <span><strong>Phone:</strong> +212 667-571434</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span><strong>Hours:</strong> Monday - Friday, 9 AM - 5 PM EST</span>
+                            </div>
                         </div>
-                        <button class="btn btn-outline" onclick="showVideoTutorials()">
-                            <i class="fas fa-play"></i>
-                            Watch Videos
-                        </button>
                     </div>
+                    
+                    <div>
+                        <h4>Technical Support</h4>
+                        <div class="submission-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-envelope"></i>
+                                <span><strong>Email:</strong> support@ijimds.com</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-globe"></i>
+                                <span><strong>Website:</strong> www.ijimds.com</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-headset"></i>
+                                <span><strong>Response Time:</strong> Within 24 hours</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -149,7 +186,7 @@
                             </h4>
                         </div>
                         <div class="faq-answer">
-                            <p>The standard review period is <strong>3-4 weeks</strong> from the date you accept the assignment. This helps us maintain our target of <strong>26 days from submission to first decision</strong>. You can see your specific deadline in:</p>
+                            <p>The standard review period is <strong>3-4 weeks</strong> from the date you accept the assignment. This helps us maintain our target of <strong>15 days from submission to first decision</strong>. You can see your specific deadline in:</p>
                             <ul>
                                 <li>The assignment details page</li>
                                 <li>Your dashboard overview</li>
@@ -157,9 +194,9 @@
                             </ul>
                             <p><strong>Journal Timeline:</strong></p>
                             <ul>
-                                <li><strong>Submission to First Decision:</strong> 26 days</li>
-                                <li><strong>Submission to Acceptance:</strong> 86 days</li>
-                                <li><strong>Accept to Publish:</strong> 21 days</li>
+                                <li><strong>Submission to First Decision:</strong> 15 days</li>
+                                <li><strong>Submission to Acceptance:</strong> 45 days</li>
+                                <li><strong>Accept to Publish:</strong> 11 days</li>
                             </ul>
                             <p>If you need an extension, please contact the editor as soon as possible.</p>
                         </div>
@@ -231,24 +268,23 @@
                             </h4>
                         </div>
                         <div class="faq-answer">
-                            <p><strong>International Journal of Intelligent Management and Data Systems (IJIMDS):</strong></p>
+                            <p><strong>International Journal of Intelligent Management and Data Systems (IJEMD):</strong></p>
                             <div class="row">
                                 <div class="col-md-6">
                                     <p><strong>Journal Information:</strong></p>
                                     <ul>
                                         <li><strong>Editor-in-Chief:</strong> Nassera Habbat, Hassan I University of Settat, Morocco</li>
                                         <li><strong>Frequency:</strong> Quarterly</li>
-                                        <li><strong>ISSN:</strong> 3009-576X</li>
-                                        <li><strong>Acceptance Rate:</strong> 25%</li>
+                                        <li><strong>Acceptance Rate:</strong> 50%</li>
                                     </ul>
                                 </div>
                                 <div class="col-md-6">
                                     <p><strong>Review Timeline:</strong></p>
                                     <ul>
                                         <li><strong>Standard Review Period:</strong> 3-4 weeks</li>
-                                        <li><strong>Submission to First Decision:</strong> 26 days</li>
-                                        <li><strong>Submission to Acceptance:</strong> 86 days</li>
-                                        <li><strong>Accept to Publish:</strong> 21 days</li>
+                                        <li><strong>Submission to First Decision:</strong> 15 days</li>
+                                        <li><strong>Submission to Acceptance:</strong> 45 days</li>
+                                        <li><strong>Accept to Publish:</strong> 11 days</li>
                                     </ul>
                                 </div>
                             </div>
@@ -259,54 +295,7 @@
             </div>
         </div>
 
-        <!-- Contact Information -->
-        <div class="card">
-            <div class="card-header">
-                <h2 class="card-title">
-                    <i class="fas fa-address-book"></i>
-                    Contact Information
-                </h2>
-            </div>
-            <div class="card-body">
-                <div class="profile-grid">
-                    <div>
-                        <h4>Editorial Office</h4>
-                        <div class="submission-meta">
-                            <div class="meta-item">
-                                <i class="fas fa-envelope"></i>
-                                <span><strong>Email:</strong> editor@ijimds.com</span>
-                            </div>
-                            <div class="meta-item">
-                                <i class="fas fa-phone"></i>
-                                <span><strong>Phone:</strong> +1 (555) 123-4567</span>
-                            </div>
-                            <div class="meta-item">
-                                <i class="fas fa-clock"></i>
-                                <span><strong>Hours:</strong> Monday - Friday, 9 AM - 5 PM EST</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div>
-                        <h4>Technical Support</h4>
-                        <div class="submission-meta">
-                            <div class="meta-item">
-                                <i class="fas fa-envelope"></i>
-                                <span><strong>Email:</strong> support@ijimds.com</span>
-                            </div>
-                            <div class="meta-item">
-                                <i class="fas fa-globe"></i>
-                                <span><strong>Website:</strong> www.ijimds.com</span>
-                            </div>
-                            <div class="meta-item">
-                                <i class="fas fa-headset"></i>
-                                <span><strong>Response Time:</strong> Within 24 hours</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        
 
         <!-- Resources -->
         <div class="card">

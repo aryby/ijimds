@@ -110,7 +110,7 @@
                             </h2>
                             <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    <p>To submit your manuscript to IJIMDS:</p>
+                                    <p>To submit your manuscript to IJEMD:</p>
                                     <ol>
                                         <li><strong>Prepare your manuscript:</strong> Use our official template and follow the formatting guidelines</li>
                                         <li><strong>Create an account:</strong> Register as an author if you haven't already</li>
@@ -173,12 +173,12 @@
                                     </ol>
                                     <p><strong>Journal Timeline:</strong></p>
                                     <ul>
-                                        <li><strong>Submission to First Decision:</strong> 26 days</li>
-                                        <li><strong>Submission to Acceptance:</strong> 86 days</li>
-                                        <li><strong>Accept to Publish:</strong> 21 days</li>
-                                        <li><strong>Acceptance Rate:</strong> 25%</li>
+                                        <li><strong>Submission to First Decision:</strong> 15 days</li>
+                                        <li><strong>Submission to Acceptance:</strong> 45 days</li>
+                                        <li><strong>Accept to Publish:</strong> 11 days</li>
+                                        <li><strong>Acceptance Rate:</strong> 50%</li>
                                     </ul>
-                                    <p><strong>Total time:</strong> Typically 26 days from submission to first decision.</p>
+                                    <p><strong>Total time:</strong> Typically 15 days from submission to first decision.</p>
                                 </div>
                             </div>
                         </div>
@@ -233,10 +233,10 @@
                                         <div class="col-md-6">
                                             <p><strong>Decision Types:</strong></p>
                                             <ul>
-                                                <li><strong>Accept:</strong> No changes needed</li>
-                                                <li><strong>Minor Revision:</strong> Small changes required</li>
-                                                <li><strong>Major Revision:</strong> Significant changes needed</li>
-                                                <li><strong>Reject:</strong> Not suitable for publication</li>
+                                                <li><strong>Accept:</strong></li>
+                                                <li><strong>Minor Revision</strong></li>
+                                                <li><strong>Major Revision</strong></li>
+                                                <li><strong>Reject</strong></li>
                                             </ul>
                                         </div>
                                     </div>
@@ -254,23 +254,22 @@
                             </h2>
                             <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                 <div class="accordion-body">
-                                    <p><strong>International Journal of Intelligent Management and Data Systems (IJIMDS):</strong></p>
+                                    <p><strong>International Journal of Intelligent Management and Data Systems (IJEMD):</strong></p>
                                     <div class="row">
                                         <div class="col-md-6">
                                             <p><strong>Journal Information:</strong></p>
                                             <ul>
                                                 <li><strong>Editor-in-Chief:</strong> Nassera Habbat, Hassan I University of Settat, Morocco</li>
                                                 <li><strong>Frequency:</strong> Quarterly</li>
-                                                <li><strong>ISSN:</strong> 3009-576X</li>
-                                                <li><strong>Acceptance Rate:</strong> 25%</li>
+                                                <li><strong>Acceptance Rate:</strong> 50%</li>
                                             </ul>
                                         </div>
                                         <div class="col-md-6">
                                             <p><strong>Processing Timeline:</strong></p>
                                             <ul>
-                                                <li><strong>Submission to First Decision:</strong> 26 days</li>
-                                                <li><strong>Submission to Acceptance:</strong> 86 days</li>
-                                                <li><strong>Accept to Publish:</strong> 21 days</li>
+                                                <li><strong>Submission to First Decision:</strong> 15 days</li>
+                                                <li><strong>Submission to Acceptance:</strong> 45 days</li>
+                                                <li><strong>Accept to Publish:</strong> 11 days</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -329,7 +328,7 @@
                             <div class="d-flex align-items-center mb-2">
                                 <i class="fas fa-phone text-primary me-3"></i>
                                 <div>
-                                    <strong>Phone:</strong> +1 (555) 123-4567
+                                    <strong>Phone:</strong> +212 667-571434
                                 </div>
                             </div>
                             <div class="d-flex align-items-center mb-2">

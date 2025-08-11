@@ -201,7 +201,7 @@
                                                 Uploaded: {{ $correction->created_at->format('M d, Y H:i') }}
                                             </div>
                                         </div>
-                                        <a href="{{ Storage::url($correction->manuscript_file) }}" target="_blank" class="btn btn-outline-danger">
+                                        <a href="/pro/public/{{ $correction->manuscript_file }}" target="_blank" class="btn btn-outline-danger">
                                             <i class="fas fa-download"></i> Download
                                         </a>
                                     </div>
@@ -224,7 +224,7 @@
                                                 Uploaded: {{ $correction->created_at->format('M d, Y H:i') }}
                                             </div>
                                         </div>
-                                        <a href="{{ Storage::url($correction->supplementary_files) }}" target="_blank" class="btn btn-outline-warning">
+                                        <a href="/pro/public/{{ $correction->supplementary_files }}" target="_blank" class="btn btn-outline-warning">
                                             <i class="fas fa-download"></i> Download
                                         </a>
                                     </div>

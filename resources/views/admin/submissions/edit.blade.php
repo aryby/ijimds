@@ -84,7 +84,7 @@
                                     @if($submission->manuscript_file)
                                         <div class="alert alert-info">
                                             <i class="fas fa-file-pdf"></i> Current file available
-                                            <a href="{{ Storage::url($submission->manuscript_file) }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                            <a href="/pro/public/{{ $submission->manuscript_file }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
                                                 <i class="fas fa-download"></i> Download
                                             </a>
                                         </div>
@@ -103,7 +103,7 @@
                                     @if($submission->supplementary_files)
                                         <div class="alert alert-info">
                                             <i class="fas fa-file-archive"></i> Current files available
-                                            <a href="{{ Storage::url($submission->supplementary_files) }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
+                                            <a href="/pro/public/{{ $submission->supplementary_files }}" target="_blank" class="btn btn-sm btn-outline-primary ms-2">
                                                 <i class="fas fa-download"></i> Download
                                             </a>
                                         </div>
@@ -155,55 +155,55 @@
                 </div>
             </div>
 
-            <!-- Corrections Historic Section -->
-            @if($submission->corrections && $submission->corrections->count() > 0)
+            <!-- Revisions Historic Section -->
+            @if($submission->revisions && $submission->revisions->count() > 0)
             <div class="card shadow-sm mb-4">
                 <div class="card-header bg-light">
                     <h5 class="mb-0">
                         <i class="fas fa-history text-primary"></i> 
-                        Corrections Historic ({{ $submission->corrections->count() }} {{ Str::plural('version', $submission->corrections->count()) }})
+                        Revisions Historic ({{ $submission->revisions->count() }} {{ Str::plural('version', $submission->revisions->count()) }})
                     </h5>
                 </div>
                 <div class="card-body">
-                    <p class="text-muted mb-4">View and manage all correction versions submitted by the author.</p>
+                    <p class="text-muted mb-4">View and manage all revision versions submitted by the author.</p>
                     
-                    @foreach($submission->corrections->sortByDesc('version_number') as $correction)
+                    @foreach($submission->revisions->sortByDesc('version_number') as $revision)
                         <div class="border rounded p-4 mb-4 bg-light">
-                            <!-- Correction Header -->
+                            <!-- Revision Header -->
                             <div class="d-flex justify-content-between align-items-start mb-3">
                                 <div>
                                     <h6 class="text-primary mb-1">
-                                        <i class="fas fa-edit"></i> Version {{ $correction->version_number }}
+                                        <i class="fas fa-edit"></i> Version {{ $revision->version_number }}
                                     </h6>
                                     <div class="text-muted small">
-                                        <i class="fas fa-user"></i> {{ $correction->user->name }} • 
-                                        <i class="fas fa-clock"></i> {{ $correction->created_at->format('M d, Y H:i') }}
+                                        <i class="fas fa-user"></i> {{ $revision->user->name }} • 
+                                        <i class="fas fa-clock"></i> {{ $revision->created_at->format('M d, Y H:i') }}
                                     </div>
                                 </div>
                                 <div class="d-flex gap-2">
-                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="viewCorrectionDetails({{ $correction->id }})">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="viewRevisionDetails({{ $revision->id }})">
                                         <i class="fas fa-eye"></i> View Details
                                     </button>
-                                    @if($correction->reviewerComments->where('status', 'invited')->count() > 0)
-                                    <button type="button" class="btn btn-sm btn-warning" onclick="sendAllCorrectionReminders({{ $correction->id }})">
+                                    @if($revision->reviewerComments->where('status', 'invited')->count() > 0)
+                                    <button type="button" class="btn btn-sm btn-warning" onclick="sendAllRevisionReminders({{ $revision->id }})">
                                         <i class="fas fa-bell"></i> Send Reminders
                                     </button>
                                     @endif
-                                    @if($correction->reviewerComments->where('status', 'completed')->count() === $correction->reviewerComments->count() && $correction->reviewerComments->count() > 0)
-                                    <button type="button" class="btn btn-sm btn-success" onclick="markCorrectionComplete({{ $correction->id }})">
+                                    @if($revision->reviewerComments->where('status', 'completed')->count() === $revision->reviewerComments->count() && $revision->reviewerComments->count() > 0)
+                                    <button type="button" class="btn btn-sm btn-success" onclick="markRevisionComplete({{ $revision->id }})">
                                         <i class="fas fa-check-circle"></i> Mark Complete
                                     </button>
                                     @endif
                                 </div>
                             </div>
 
-                            <!-- Correction Content -->
+                            <!-- Revision Content -->
                             <div class="row">
                                 <!-- Change Summary -->
                                 <div class="col-md-6 mb-3">
                                     <h6><i class="fas fa-list"></i> Summary of Changes</h6>
                                     <div class="bg-white p-3 rounded border">
-                                        {!! nl2br(e($correction->change_summary)) !!}
+                                        {!! nl2br(e($revision->change_summary)) !!}
                                     </div>
                                 </div>
 
@@ -211,22 +211,22 @@
                                 <div class="col-md-6 mb-3">
                                     <h6><i class="fas fa-reply"></i> Response to Reviewers</h6>
                                     <div class="bg-white p-3 rounded border">
-                                        {!! nl2br(e($correction->response_to_reviewers)) !!}
+                                        {!! nl2br(e($revision->response_to_reviewers)) !!}
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Manuscript File -->
-                            @if($correction->manuscript_file)
+                            @if($revision->manuscript_file)
                             <div class="mb-3">
                                 <h6><i class="fas fa-file-pdf"></i> Corrected Manuscript</h6>
                                 <div class="d-flex align-items-center bg-white p-3 rounded border">
                                     <i class="fas fa-file-pdf text-danger fs-3 me-3"></i>
                                     <div class="flex-grow-1">
-                                        <div class="fw-semibold">Corrected_Manuscript_V{{ $correction->version_number }}.pdf</div>
-                                        <div class="text-muted small">{{ $correction->created_at->format('M d, Y') }}</div>
+                                        <div class="fw-semibold">Corrected_Manuscript_V{{ $revision->version_number }}.pdf</div>
+                                        <div class="text-muted small">{{ $revision->created_at->format('M d, Y') }}</div>
                                     </div>
-                                    <a href="{{ Storage::url($correction->manuscript_file) }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                    <a href="/pro/public/{{ $revision->manuscript_file }}" target="_blank" class="btn btn-outline-primary btn-sm">
                                         <i class="fas fa-download"></i> Download
                                     </a>
                                 </div>
@@ -234,10 +234,10 @@
                             @endif
 
                             <!-- Reviewer Comments -->
-                            @if($correction->reviewerComments && $correction->reviewerComments->count() > 0)
+                            @if($revision->reviewerComments && $revision->reviewerComments->count() > 0)
                             <div class="mb-3">
                                 <h6><i class="fas fa-comments"></i> Reviewer Comments</h6>
-                                @foreach($correction->reviewerComments as $reviewerComment)
+                                @foreach($revision->reviewerComments as $reviewerComment)
                                     <div class="bg-white border rounded p-3 mb-2">
                                         <div class="d-flex justify-content-between align-items-start mb-2">
                                             <div>
@@ -254,7 +254,7 @@
                                                     <small class="text-muted">{{ $reviewerComment->reviewed_at->format('M d, Y') }}</small>
                                                 @endif
                                                 @if($reviewerComment->status !== 'completed')
-                                                    <button type="button" class="btn btn-sm btn-outline-warning" onclick="sendCorrectionReminder({{ $reviewerComment->id }})">
+                                                    <button type="button" class="btn btn-sm btn-outline-warning" onclick="sendRevisionReminder({{ $reviewerComment->id }})">
                                                         <i class="fas fa-bell"></i> Remind
                                                     </button>
                                                 @endif
@@ -297,15 +297,15 @@
                 </div>
             </div>
             @else
-            <!-- No Corrections Message -->
+            <!-- No Revisions Message -->
             <div class="card shadow-sm mb-4">
                 <div class="card-header bg-light">
-                    <h5 class="mb-0"><i class="fas fa-history text-muted"></i> Corrections Historic</h5>
+                    <h5 class="mb-0"><i class="fas fa-history text-muted"></i> Revisions Historic</h5>
                 </div>
                 <div class="card-body text-center py-5">
                     <i class="fas fa-history text-muted" style="font-size: 3rem;"></i>
-                    <h5 class="text-muted mt-3">No Corrections Yet</h5>
-                    <p class="text-muted">No correction versions have been submitted for this manuscript.</p>
+                    <h5 class="text-muted mt-3">No Revisions Yet</h5>
+                    <p class="text-muted">No revision versions have been submitted for this manuscript.</p>
                 </div>
             </div>
             @endif
@@ -412,7 +412,7 @@
                                 <small class="text-muted d-block mb-2">Reviewed: {{ $assignment->reviewed_at->format('M d, Y') }}</small>
                             @endif
                             @if($assignment->reviewer_comments)
-                                <div class="small bg-light p-2 rounded">
+                                <div class="small bg-primary p-2 rounded">
                                     {!! nl2br(e(Str::limit($assignment->reviewer_comments, 150))) !!}
                                 </div>
                             @endif
@@ -513,7 +513,7 @@
                                 </div>
                             </div>
                             @if($reviewer->notes)
-                                <div class="small bg-light p-2 rounded">
+                                <div class="small bg-primary p-2 rounded">
                                     <strong>Notes:</strong> {{ $reviewer->notes }}
                                 </div>
                             @endif
@@ -556,8 +556,8 @@
                             <small class="text-muted">Days Since Submission</small>
                         </div>
                         <div class="col-6">
-                            <div class="fw-bold text-success fs-4">{{ $submission->corrections ? $submission->corrections->count() : 0 }}</div>
-                            <small class="text-muted">Correction Versions</small>
+                            <div class="fw-bold text-success fs-4">{{ $submission->revisions ? $submission->revisions->count() : 0 }}</div>
+                            <small class="text-muted">Revision Versions</small>
                         </div>
                     </div>
                     @if($submission->getEstimatedReviewDate())
@@ -599,12 +599,12 @@
 </div>
 
 <script>
-// Correction Management Functions
-function sendCorrectionReminder(commentId) {
+// Revision Management Functions
+function sendRevisionReminder(commentId) {
     if (!confirm('Send reminder email to this reviewer?')) return;
     
     showLoading();
-    fetch(`/admin/corrections/comment/${commentId}/reminder`, {
+    fetch(`/admin/revisions/comment/${commentId}/reminder`, {
         method: 'POST',
         headers: {
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
@@ -626,11 +626,11 @@ function sendCorrectionReminder(commentId) {
     });
 }
 
-function sendAllCorrectionReminders(correctionId) {
-    if (!confirm('Send reminder emails to all pending reviewers for this correction?')) return;
+function sendAllRevisionReminders(revisionId) {
+    if (!confirm('Send reminder emails to all pending reviewers for this revision?')) return;
     
     showLoading();
-    fetch(`/admin/corrections/${correctionId}/reminders`, {
+    fetch(`/admin/revisions/${revisionId}/reminders`, {
         method: 'POST',
         headers: {
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
@@ -652,15 +652,15 @@ function sendAllCorrectionReminders(correctionId) {
     });
 }
 
-function viewCorrectionDetails(correctionId) {
-    window.open(`/admin/corrections/${correctionId}`, '_blank');
+function viewRevisionDetails(revisionId) {
+    window.open(`/admin/revisions/${revisionId}`, '_blank');
 }
 
-function markCorrectionComplete(correctionId) {
-    if (!confirm('Mark this correction as complete? This will notify the author.')) return;
+function markRevisionComplete(revisionId) {
+    if (!confirm('Mark this revision as complete? This will notify the author.')) return;
     
     showLoading();
-    fetch(`/admin/corrections/${correctionId}/complete`, {
+    fetch(`/admin/revisions/${revisionId}/complete`, {
         method: 'POST',
         headers: {
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
@@ -671,15 +671,15 @@ function markCorrectionComplete(correctionId) {
     .then(data => {
         hideLoading();
         if (data.success) {
-            showNotification('Correction marked as complete', 'success');
+            showNotification('Revision marked as complete', 'success');
             setTimeout(() => location.reload(), 1500);
         } else {
-            showNotification('Failed to mark correction complete', 'error');
+            showNotification('Failed to mark revision complete', 'error');
         }
     })
     .catch(error => {
         hideLoading();
-        showNotification('Error marking correction complete', 'error');
+        showNotification('Error marking revision complete', 'error');
     });
 }
 

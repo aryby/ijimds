@@ -88,7 +88,7 @@ class TestReviewerInvitationEmail extends Command
 
 Hello {$reviewer->name},
 
-You have been invited to review a submission for the International Journal of Engineering and Management Development (IJIMDS).
+You have been invited to review a submission for the International Journal of Engineering and Management Development (IJEMD).
 
 ## Submission Details:
 - **Title:** {$submission->title}

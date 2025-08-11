@@ -105,11 +105,14 @@ class SubmissionController extends Controller
             
             // Delete old file if exists
             if ($submission->manuscript_file) {
-                Storage::disk('public')->delete($submission->manuscript_file);
+                if (file_exists(public_path($submission->manuscript_file))) {
+                    unlink(public_path($submission->manuscript_file));
+                }
             }
             
-            $manuscriptPath = $request->file('manuscript_file')->store('manuscripts', 'public');
-            $updateData['manuscript_file'] = $manuscriptPath;
+            $filename = uniqid() . '.' . $request->file('manuscript_file')->getClientOriginalExtension();
+            $request->file('manuscript_file')->move(public_path('uploads/submissions/manuscripts'), $filename);
+            $updateData['manuscript_file'] = 'uploads/submissions/manuscripts/' . $filename;
         }
 
         if ($request->hasFile('supplementary_files')) {
@@ -117,11 +120,14 @@ class SubmissionController extends Controller
             
             // Delete old file if exists
             if ($submission->supplementary_files) {
-                Storage::disk('public')->delete($submission->supplementary_files);
+                if (file_exists(public_path($submission->supplementary_files))) {
+                    unlink(public_path($submission->supplementary_files));
+                }
             }
             
-            $supplementaryPath = $request->file('supplementary_files')->store('supplementary', 'public');
-            $updateData['supplementary_files'] = $supplementaryPath;
+            $filename = uniqid() . '.' . $request->file('supplementary_files')->getClientOriginalExtension();
+            $request->file('supplementary_files')->move(public_path('uploads/submissions/supplementary'), $filename);
+            $updateData['supplementary_files'] = 'uploads/submissions/supplementary/' . $filename;
         }
 
         // Change status to submitted and set submission date
@@ -150,10 +156,14 @@ class SubmissionController extends Controller
 
         // Delete associated files
         if ($submission->manuscript_file) {
-            Storage::disk('public')->delete($submission->manuscript_file);
+            if (file_exists(public_path($submission->manuscript_file))) {
+                unlink(public_path($submission->manuscript_file));
+            }
         }
         if ($submission->supplementary_files) {
-            Storage::disk('public')->delete($submission->supplementary_files);
+            if (file_exists(public_path($submission->supplementary_files))) {
+                unlink(public_path($submission->supplementary_files));
+            }
         }
 
         $submission->delete();
@@ -269,13 +279,15 @@ class SubmissionController extends Controller
 
             // Handle file uploads
             if ($request->hasFile('manuscript_file')) {
-                $manuscriptPath = $request->file('manuscript_file')->store('manuscripts', 'public');
-                $data['manuscript_file'] = $manuscriptPath;
+                $filename = uniqid() . '.' . $request->file('manuscript_file')->getClientOriginalExtension();
+                $request->file('manuscript_file')->move(public_path('uploads/submissions/manuscripts'), $filename);
+                $data['manuscript_file'] = 'uploads/submissions/manuscripts/' . $filename;
             }
 
             if ($request->hasFile('supplementary_files')) {
-                $supplementaryPath = $request->file('supplementary_files')->store('supplementary', 'public');
-                $data['supplementary_files'] = $supplementaryPath;
+                $filename = uniqid() . '.' . $request->file('supplementary_files')->getClientOriginalExtension();
+                $request->file('supplementary_files')->move(public_path('uploads/submissions/supplementary'), $filename);
+                $data['supplementary_files'] = 'uploads/submissions/supplementary/' . $filename;
             }
 
             $submission = Submission::create($data);
@@ -336,14 +348,16 @@ class SubmissionController extends Controller
 
         // Handle manuscript file upload
         if ($request->hasFile('manuscript_file')) {
-            $manuscriptPath = $request->file('manuscript_file')->store('submissions/manuscripts', 'public');
-            $data['manuscript_file'] = $manuscriptPath;
+            $filename = uniqid() . '.' . $request->file('manuscript_file')->getClientOriginalExtension();
+            $request->file('manuscript_file')->move(public_path('uploads/submissions/manuscripts'), $filename);
+            $data['manuscript_file'] = 'uploads/submissions/manuscripts/' . $filename;
         }
 
         // Handle supplementary files upload
         if ($request->hasFile('supplementary_files')) {
-            $supplementaryPath = $request->file('supplementary_files')->store('submissions/supplementary', 'public');
-            $data['supplementary_files'] = $supplementaryPath;
+            $filename = uniqid() . '.' . $request->file('supplementary_files')->getClientOriginalExtension();
+            $request->file('supplementary_files')->move(public_path('uploads/submissions/supplementary'), $filename);
+            $data['supplementary_files'] = 'uploads/submissions/supplementary/' . $filename;
         }
 
         $submission = Submission::create($data);
@@ -390,8 +404,8 @@ class SubmissionController extends Controller
             'suggestedReviewers', 
             'reviewerAssignments.reviewer', 
             'reviewerAssignments.editor',
-            'corrections.reviewerComments.reviewer',
-            'corrections.reviewerComments.editor'
+            'revisions.reviewerComments.reviewer',
+            'revisions.reviewerComments.editor'
         ]);
         
         // Get timeline events and available actions
@@ -450,22 +464,28 @@ class SubmissionController extends Controller
         if ($request->hasFile('manuscript_file')) {
             // Delete old file if exists
             if ($submission->manuscript_file) {
-                Storage::disk('public')->delete($submission->manuscript_file);
+                if (file_exists(public_path($submission->manuscript_file))) {
+                    unlink(public_path($submission->manuscript_file));
+                }
             }
             
-            $manuscriptPath = $request->file('manuscript_file')->store('submissions/manuscripts', 'public');
-            $data['manuscript_file'] = $manuscriptPath;
+            $filename = uniqid() . '.' . $request->file('manuscript_file')->getClientOriginalExtension();
+            $request->file('manuscript_file')->move(public_path('uploads/submissions/manuscripts'), $filename);
+            $data['manuscript_file'] = 'uploads/submissions/manuscripts/' . $filename;
         }
 
         // Handle supplementary files upload
         if ($request->hasFile('supplementary_files')) {
             // Delete old file if exists
             if ($submission->supplementary_files) {
-                Storage::disk('public')->delete($submission->supplementary_files);
+                if (file_exists(public_path($submission->supplementary_files))) {
+                    unlink(public_path($submission->supplementary_files));
+                }
             }
             
-            $supplementaryPath = $request->file('supplementary_files')->store('submissions/supplementary', 'public');
-            $data['supplementary_files'] = $supplementaryPath;
+            $filename = uniqid() . '.' . $request->file('supplementary_files')->getClientOriginalExtension();
+            $request->file('supplementary_files')->move(public_path('uploads/submissions/supplementary'), $filename);
+            $data['supplementary_files'] = 'uploads/submissions/supplementary/' . $filename;
         }
 
         $submission->update($data);
@@ -558,8 +578,9 @@ class SubmissionController extends Controller
 
         // Handle revised manuscript upload
         if ($request->hasFile('revised_manuscript')) {
-            $revisedPath = $request->file('revised_manuscript')->store('submissions/revised', 'public');
-            $data['revised_manuscript'] = $revisedPath;
+            $filename = uniqid() . '.' . $request->file('revised_manuscript')->getClientOriginalExtension();
+            $request->file('revised_manuscript')->move(public_path('uploads/submissions/revised'), $filename);
+            $data['revised_manuscript'] = 'uploads/submissions/revised/' . $filename;
         }
 
         // Update cover letter if provided

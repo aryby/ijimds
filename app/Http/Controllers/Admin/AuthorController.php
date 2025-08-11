@@ -188,7 +188,7 @@ class AuthorController extends Controller
 
 Hello {$author->name},
 
-An author account has been created for you in the International Journal of Intelligent Management and Data Systems (IJIMDS) system.
+An author account has been created for you in the International Journal of Intelligent Management and Data Systems (IJEMD) system.
 
 ## Your Account Details:
 - **Name:** {$author->name}
@@ -219,7 +219,7 @@ International Journal of Intelligent Management and Data Systems Team
 
             // Send email with admin copy
             $htmlContent = \App\Helpers\EmailHelper::textToHtml($emailContent);
-            \App\Helpers\EmailHelper::sendHtmlWithAdminCopy($htmlContent, $author->email, 'Welcome to IJIMDS - Author Account Created');
+            \App\Helpers\EmailHelper::sendHtmlWithAdminCopy($htmlContent, $author->email, 'Welcome to IJEMD - Author Account Created');
 
             return true;
 

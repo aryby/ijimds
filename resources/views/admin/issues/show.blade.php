@@ -105,7 +105,7 @@
                                     <h6 class="form-section-title">Cover Image</h6>
                                 </div>
                                 <div class="text-center">
-                                    <img src="{{ asset($issue->cover_image) }}" 
+                                    <img src="/pro/public/{{ $issue->cover_image }}" 
                                          alt="Issue Cover" 
                                          class="img-fluid rounded" 
                                          style="max-height: 200px;">
@@ -119,7 +119,7 @@
                                     <h6 class="form-section-title">PDF File</h6>
                                 </div>
                                 <div class="text-center">
-                                    <a href="{{ asset($issue->pdf_file) }}" 
+                                    <a href="/pro/public/{{ $issue->pdf_file }}" 
                                        class="btn btn-outline-primary" 
                                        target="_blank">
                                         <i class="fas fa-file-pdf me-2"></i>View PDF

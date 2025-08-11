@@ -131,7 +131,7 @@
                                     <label for="cover_image" class="form-label fw-semibold">Cover Image</label>
                                     @if($issue->cover_image)
                                         <div class="mb-2">
-                                            <img src="{{ asset($issue->cover_image) }}" alt="Cover Image" style="max-width: 200px;">
+                                            <img src="/pro/public/{{ $issue->cover_image }}" alt="Cover Image" style="max-width: 200px;">
                                             <div class="small text-muted">Current cover image</div>
                                         </div>
                                     @endif
@@ -147,7 +147,7 @@
                                     <label for="pdf_file" class="form-label fw-semibold">PDF File</label>
                                     @if($issue->pdf_file)
                                         <div class="mb-2">
-                                            <a href="{{ asset($issue->pdf_file) }}" target="_blank" class="btn btn-sm btn-outline-info">
+                                            <a href="/pro/public/{{ $issue->pdf_file }}" target="_blank" class="btn btn-sm btn-outline-info">
                                                 <i class="fas fa-file-pdf me-1"></i>View Current PDF
                                             </a>
                                             <div class="small text-muted">Current PDF file</div>

@@ -42,9 +42,9 @@ class NewUserAdminNotification extends Notification implements ShouldQueue
         $roleText = ucfirst($this->role);
         
         return (new MailMessage)
-            ->subject("New {$roleText} Registration - IJIMDS")
+            ->subject("New {$roleText} Registration - IJEMD")
             ->greeting("Hello Admin!")
-            ->line("A new {$roleText} has registered with IJIMDS.")
+            ->line("A new {$roleText} has registered with IJEMD.")
             ->line("User Details:")
             ->line("• Name: {$this->newUser->name}")
             ->line("• Email: {$this->newUser->email}")

@@ -65,7 +65,7 @@ class NewUserRegistrationNotification extends Notification implements ShouldQueu
                 ->line("")
                 ->line("If you have any questions or require assistance, feel free to contact us at editor@ijimds.org.")
                 ->line("")
-                ->line("We look forward to receiving your valuable contributions and thank you for choosing IJIMDS as a platform for your research.")
+                ->line("We look forward to receiving your valuable contributions and thank you for choosing IJEMD as a platform for your research.")
                 ->line("")
                 ->salutation("Best regards,\n\nEditorial Office\nInternational Journal of Intelligent Management and Data Systems\nEmail: editor@ijimds.org\nWebsite: https://www.ijimds.org");
         } else {

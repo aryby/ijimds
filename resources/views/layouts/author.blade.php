@@ -64,7 +64,7 @@
                     </a>
                 </li>
                 
-                <li class="nav-item">
+                {{-- <li class="nav-item">
                     <a href="{{ route('author.notifications') }}" 
                        class="nav-link {{ request()->routeIs('author.notifications') ? 'active' : '' }}">
                         <i class="fas fa-bell nav-icon"></i>
@@ -73,7 +73,7 @@
                             <span class="nav-badge">{{ auth()->user()->unreadNotifications()->count() }}</span>
                         @endif
                     </a>
-                </li>
+                </li> --}}
                 
                 <li class="nav-item">
                     <a href="{{ route('author.support') }}" 
@@ -146,7 +146,7 @@
                 </div>
                 
                 <div class="header-actions">
-                    <div class="search-box">
+                    {{-- <div class="search-box">
                         <i class="fas fa-search search-icon"></i>
                         <input type="text" class="search-input" placeholder="Search submissions, articles..." id="globalSearch">
                     </div>
@@ -156,7 +156,7 @@
                         @if(auth()->user()->unreadNotifications()->count() > 0)
                             <span class="notification-badge">{{ auth()->user()->unreadNotifications()->count() }}</span>
                         @endif
-                    </a>
+                    </a> --}}
                     
                     <div class="user-dropdown" id="userDropdown">
                         <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=2c3e50&color=fff&size=40" 
@@ -171,10 +171,10 @@
                                 <i class="fas fa-user-edit dropdown-icon"></i>
                                 Edit Profile
                             </a>
-                            <a href="#" class="dropdown-item" onclick="showSettings()">
+                            {{-- <a href="#" class="dropdown-item" onclick="showSettings()">
                                 <i class="fas fa-cog dropdown-icon"></i>
                                 Settings
-                            </a>
+                            </a> --}}
                             <a href="{{ route('author.support') }}" class="dropdown-item">
                                 <i class="fas fa-question-circle dropdown-icon"></i>
                                 Help
@@ -193,16 +193,7 @@
 
             <!-- Content -->
             <main class="dashboard-content">
-                <!-- Data Verification Alerts -->
-                @if(!auth()->user()->author || !auth()->user()->author->affiliation || !auth()->user()->author->country)
-                    <div class="alert alert-warning">
-                        <i class="fas fa-exclamation-triangle alert-icon"></i>
-                        <div>
-                            <strong>Profile Incomplete:</strong> Please complete your profile information to ensure smooth submission process.
-                            <a href="{{ route('author.profile') }}" class="btn btn-sm btn-outline" style="margin-left: 1rem;">Complete Profile</a>
-                        </div>
-                    </div>
-                @endif
+                
 
                 <!-- Session Messages -->
                 @if(session('success'))

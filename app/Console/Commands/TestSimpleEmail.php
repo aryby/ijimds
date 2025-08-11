@@ -89,7 +89,7 @@ class TestSimpleEmail extends Command
 
 Hello {$user->name}!
 
-Thank you for registering as a {$roleText} with the International Journal of Intelligent Management and Data Systems  (IJIMDS).
+Thank you for registering as a {$roleText} with the International Journal of Intelligent Management and Data Systems  (IJEMD).
 
 Your account has been successfully created and you are now logged in.
 

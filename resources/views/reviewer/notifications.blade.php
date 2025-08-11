@@ -6,45 +6,7 @@
 
 @section('content')
 <div class="notifications-page">
-    <!-- Page Header -->
-    <div class="notifications-header">
-        <div class="header-content">
-            <div class="header-info">
-                <h1>Notifications Center</h1>
-                <p>Stay updated with your review assignments and system notifications</p>
-            </div>
-            <div class="header-stats">
-                <div class="stat-card">
-                    <div class="stat-number">{{ $unreadCount }}</div>
-                    <div class="stat-label">Unread</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">{{ $pendingInvitations->count() }}</div>
-                    <div class="stat-label">Pending</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">{{ $newSubmissions->count() }}</div>
-                    <div class="stat-label">New</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">{{ $recentAssignments->count() }}</div>
-                    <div class="stat-label">Recent</div>
-                </div>
-            </div>
-        </div>
-        
-        @if($unreadCount > 0)
-        <div class="header-actions">
-            <form method="POST" action="{{ route('reviewer.notifications.mark-all-read') }}">
-                @csrf
-                <button type="submit" class="btn btn-outline-primary">
-                    <i class="fas fa-check-double"></i>
-                    Mark All as Read
-                </button>
-            </form>
-        </div>
-        @endif
-    </div>
+   
 
     <!-- Quick Action Alerts -->
     @if($pendingInvitations->count() > 0)
@@ -128,44 +90,44 @@
             </div>
             @endif
 
-            <!-- Pending Correction Reviews -->
-            @if($pendingCorrections->count() > 0)
+            <!-- Pending Revision Reviews -->
+            @if($pendingRevisions->count() > 0)
             <div class="card notification-section mb-4">
                 <div class="card-header">
                     <h3 class="card-title">
                         <i class="fas fa-edit text-info"></i>
-                        Pending Correction Reviews
+                        Pending Revision Reviews
                     </h3>
-                    <span class="badge bg-info">{{ $pendingCorrections->count() }}</span>
+                    <span class="badge bg-info">{{ $pendingRevisions->count() }}</span>
                 </div>
                 <div class="card-body">
-                    @foreach($pendingCorrections as $correctionComment)
-                    @php $correction = $correctionComment->correction; @endphp
+                    @foreach($pendingRevisions as $revisionComment)
+                    @php $revision = $revisionComment->revision; @endphp
                     <div class="notification-item">
                         <div class="notification-icon">
                             <i class="fas fa-edit text-info"></i>
                         </div>
                         <div class="notification-content">
-                            <h5>{{ Str::limit($correction->submission->title, 80) }} - Version {{ $correction->version_number }}</h5>
+                            <h5>{{ Str::limit($revision->submission->title, 80) }} - Version {{ $revision->version_number }}</h5>
                             <div class="notification-meta">
                                 <span class="meta-item">
                                     <i class="fas fa-user"></i>
-                                    Correction by {{ $correction->user->name }}
+                                    Revision by {{ $revision->user->name }}
                                 </span>
                                 <span class="meta-item">
                                     <i class="fas fa-clock"></i>
-                                    {{ $correctionComment->invited_at ? $correctionComment->invited_at->diffForHumans() : 'Recently invited' }}
+                                    {{ $revisionComment->invited_at ? $revisionComment->invited_at->diffForHumans() : 'Recently invited' }}
                                 </span>
                                 <span class="meta-item">
                                     <i class="fas fa-flag"></i>
-                                    Status: {{ ucfirst($correctionComment->status) }}
+                                    Status: {{ ucfirst($revisionComment->status) }}
                                 </span>
                             </div>
                         </div>
                         <div class="notification-actions">
-                            <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="btn btn-outline-info btn-sm">
+                            <a href="{{ route('reviewer.revisions.show', $revision->id) }}" class="btn btn-outline-info btn-sm">
                                 <i class="fas fa-eye"></i>
-                                Review Correction
+                                Review Revision
                             </a>
                         </div>
                     </div>
@@ -328,8 +290,8 @@
                                 <i class="fas fa-edit"></i>
                             </div>
                             <div class="summary-content">
-                                <h4>{{ $pendingCorrections->count() }}</h4>
-                                <span>Pending Corrections</span>
+                                <h4>{{ $pendingRevisions->count() }}</h4>
+                                <span>Pending Revisions</span>
                             </div>
                         </div>
                         

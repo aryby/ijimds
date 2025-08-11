@@ -24,7 +24,7 @@
                 </div>
                 <div class="card-body text-center">
                     @if($member->profile_image)
-                        <img src="{{ asset($member->profile_image) }}" 
+                        <img src="/pro/public{{ $member->profile_image }}" 
                              alt="{{ $member->name }}" 
                              class="img-fluid rounded-circle mb-3" 
                              style="width: 150px; height: 150px; object-fit: cover;">

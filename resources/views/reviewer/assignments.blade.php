@@ -13,35 +13,7 @@
 @endphp
 
 <div class="profile-page">
-    <!-- Page Header -->
-    <div class="profile-header">
-        <div class="profile-avatar">
-            <div class="stat-icon primary" style="width: 120px; height: 120px; font-size: 3rem;">
-                <i class="fas fa-tasks"></i>
-            </div>
-        </div>
-        <div class="profile-info">
-            <h1 class="profile-name">My Review Assignments</h1>
-            <p class="profile-role">
-                <i class="fas fa-clipboard-list"></i>
-                Manage your current review assignments and track their progress
-            </p>
-            <div class="profile-stats">
-                <div class="stat-item">
-                    <span class="stat-number">{{ $pendingAssignments->count() }}</span>
-                    <span class="stat-label">Pending</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">{{ $activeAssignments->count() }}</span>
-                    <span class="stat-label">In Progress</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">{{ $overdueAssignments->count() }}</span>
-                    <span class="stat-label">Overdue</span>
-                </div>
-            </div>
-        </div>
-    </div>
+   
 
     <!-- Profile Content -->
     <div class="profile-content">
@@ -110,13 +82,13 @@
             </div>
         @endif
 
-        @if($activeAssignments->count() > 0 || (isset($correctionAssignments) && $correctionAssignments->count() > 0))
+        @if($activeAssignments->count() > 0 || (isset($revisionAssignments) && $revisionAssignments->count() > 0))
             <!-- Active Assignments -->
             <div class="card">
                 <div class="card-header">
                     <h2 class="card-title">
                         <i class="fas fa-play"></i>
-                        Active Reviews ({{ $activeAssignments->count() + (isset($correctionAssignments) ? $correctionAssignments->count() : 0) }})
+                        Active Reviews ({{ $activeAssignments->count() + (isset($revisionAssignments) ? $revisionAssignments->count() : 0) }})
                     </h2>
                     <span class="status-badge status-agreed">
                         In Progress
@@ -175,24 +147,24 @@
                             </div>
                         @endforeach
 
-                        <!-- Correction Assignments -->
-                        @if(isset($correctionAssignments))
-                            @foreach($correctionAssignments as $correctionAssignment)
+                        <!-- Revision Assignments -->
+                        @if(isset($revisionAssignments))
+                            @foreach($revisionAssignments as $revisionAssignment)
                                 @php
-                                    $correction = $correctionAssignment->correction;
-                                    $submission = $correction->submission;
+                                    $revision = $revisionAssignment->revision;
+                                    $submission = $revision->submission;
                                     $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
                                 @endphp
                                 <div class="activity-item">
                                     <div class="activity-icon">
-                                        @if($correctionAssignment->status === 'agreed')
+                                        @if($revisionAssignment->status === 'agreed')
                                             <i class="fas fa-edit text-info"></i>
                                         @else
                                             <i class="fas fa-clock text-warning"></i>
                                         @endif
                                     </div>
                                     <div class="activity-content">
-                                        <h4>{{ Str::limit($submission->title, 60) }} - Version {{ $correction->version_number }}</h4>
+                                        <h4>{{ Str::limit($submission->title, 60) }} - Version {{ $revision->version_number }}</h4>
                                         <div class="submission-meta">
                                             <div class="meta-item">
                                                 <i class="fas fa-hashtag"></i>
@@ -204,27 +176,27 @@
                                             </div>
                                             <div class="meta-item">
                                                 <i class="fas fa-calendar"></i>
-                                                <span>Correction: {{ $correction->created_at->format('M d, Y') }}</span>
+                                                <span>Revision: {{ $revision->created_at->format('M d, Y') }}</span>
                                             </div>
                                             <div class="meta-item">
                                                 <i class="fas fa-clock"></i>
-                                                <span>Invited: {{ $correctionAssignment->invited_at->format('M d, Y') }}</span>
+                                                <span>Invited: {{ $revisionAssignment->invited_at->format('M d, Y') }}</span>
                                             </div>
                                             <div class="meta-item">
-                                                <span class="correction-badge">
-                                                    Correction Review
+                                                <span class="revision-badge">
+                                                    Revision Review
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="activity-actions">
-                                        @if($correctionAssignment->status === 'invited')
-                                            <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="btn btn-info">
+                                        @if($revisionAssignment->status === 'invited')
+                                            <a href="{{ route('reviewer.revisions.show', $revision->id) }}" class="btn btn-info">
                                                 <i class="fas fa-eye"></i>
-                                                View Correction
+                                                View Revision
                                             </a>
-                                        @elseif($correctionAssignment->status === 'agreed')
-                                            <a href="{{ route('reviewer.corrections.comment', $correction->id) }}" class="btn btn-primary">
+                                        @elseif($revisionAssignment->status === 'agreed')
+                                            <a href="{{ route('reviewer.revisions.comment', $revision->id) }}" class="btn btn-primary">
                                                 <i class="fas fa-comment"></i>
                                                 Review & Comment
                                             </a>
@@ -391,7 +363,7 @@
     }
 }
 
-.correction-badge {
+.revision-badge {
     background-color: #e3f2fd;
     color: #1565c0;
     padding: 4px 8px;

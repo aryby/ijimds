@@ -69,7 +69,7 @@ class ReviewerInterestNotification extends Notification implements ShouldQueue
             ->line("You can assign this reviewer to the submission through the admin dashboard.")
             ->action('View Submission', $appUrl . '/admin/submissions/' . $submission->id . '/edit')
             ->line("Thank you for managing the review process.")
-            ->salutation("Best regards,\nThe IJIMDS System");
+            ->salutation("Best regards,\nThe IJEMD System");
     }
 
     /**

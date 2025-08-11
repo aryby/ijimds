@@ -47,7 +47,7 @@
                     <i class="fas fa-tasks nav-icon"></i>
                     <span class="nav-text">My Assignments</span>
                     @if(auth()->user()->reviewerAssignments->where('status', 'invited')->count() > 0)
-                        <span class="nav-badge">{{ auth()->user()->reviewerAssignments->where('status', 'invited')->count() }}</span>
+                        <span class="nav-badge bg-dark">{{ auth()->user()->reviewerAssignments->where('status', 'invited')->count() }}</span>
                     @endif
                 </a>
             </li>
@@ -59,7 +59,7 @@
                     <i class="fas fa-check-circle nav-icon"></i>
                     <span class="nav-text">Completed Reviews</span>
                     @if(auth()->user()->reviewerAssignments->where('status', 'submitted')->count() > 0)
-                        <span class="nav-badge">{{ auth()->user()->reviewerAssignments->where('status', 'submitted')->count() }}</span>
+                        <span class="nav-badge bg-dark">{{ auth()->user()->reviewerAssignments->where('status', 'submitted')->count() }}</span>
                     @endif
                 </a>
             </li>
@@ -73,17 +73,17 @@
                 </a>
             </li>
             
-            <li class="nav-item">
+            {{-- <li class="nav-item">
                 <a href="{{ route('reviewer.notifications') }}" 
                    class="nav-link {{ request()->routeIs('reviewer.notifications') ? 'active' : '' }}"
                    data-tooltip="Notifications">
                     <i class="fas fa-bell nav-icon"></i>
                     <span class="nav-text">Notifications</span>
                     @if(auth()->user()->unreadNotifications()->count() > 0)
-                        <span class="nav-badge">{{ auth()->user()->unreadNotifications()->count() }}</span>
+                        <span class="nav-badge bg-dark">{{ auth()->user()->unreadNotifications()->count() }}</span>
                     @endif
                 </a>
-            </li>
+            </li> --}}
             
             <li class="nav-item">
                 <a href="{{ route('reviewer.support') }}" 
@@ -164,16 +164,16 @@
             
             <div class="header-actions">
                 <div class="search-box">
-                    <i class="fas fa-search search-icon"></i>
+                   {{--  <i class="fas fa-search search-icon"></i>
                     <input type="text" class="search-input" placeholder="Search assignments, manuscripts..." id="globalSearch">
-                </div>
+                 --}}</div>
                 
-                <a href="{{ route('reviewer.notifications') }}" class="notification-btn">
+                {{-- <a href="{{ route('reviewer.notifications') }}" class="notification-btn">
                     <i class="fas fa-bell"></i>
                     @if(auth()->user()->unreadNotifications()->count() > 0)
                         <span class="notification-badge">{{ auth()->user()->unreadNotifications()->count() }}</span>
                     @endif
-                </a>
+                </a> --}}
                 
                 <div class="user-dropdown" id="userDropdown">
                     <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=2c3e50&color=fff&size=40" 
@@ -188,10 +188,10 @@
                             <i class="fas fa-user-edit dropdown-icon"></i>
                             Edit Profile
                         </a>
-                        <a href="#" class="dropdown-item" onclick="showSettings()">
+                        {{-- <a href="#" class="dropdown-item" onclick="showSettings()">
                             <i class="fas fa-cog dropdown-icon"></i>
                             Settings
-                        </a>
+                        </a> --}}
                         <a href="{{ route('reviewer.support') }}" class="dropdown-item">
                             <i class="fas fa-question-circle dropdown-icon"></i>
                             Help
@@ -204,7 +204,7 @@
         <!-- Content -->
         <main class="dashboard-content">
             <!-- Data Verification Alerts -->
-            @if(!auth()->user()->email_verified_at)
+            {{-- @if(!auth()->user()->email_verified_at)
                 <div class="alert alert-warning">
                     <i class="fas fa-exclamation-triangle alert-icon"></i>
                     <div>
@@ -215,7 +215,7 @@
                         </form>
                     </div>
                 </div>
-            @endif
+            @endif --}}
 
             @if(auth()->user()->reviewerAssignments->where('status', 'invited')->count() > 0)
                 <div class="alert alert-info">

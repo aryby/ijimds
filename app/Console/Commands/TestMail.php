@@ -40,11 +40,11 @@ class TestMail extends Command
 
         try {
             $testContent = "
-# Test Email from IJIMDS
+# Test Email from IJEMD
 
 Hello!
 
-This is a test email from the International Journal of Intelligent Management and Data Systems  (IJIMDS) system.
+This is a test email from the International Journal of Intelligent Management and Data Systems  (IJEMD) system.
 
 ## Test Details:
 - **Time:** " . now()->format('Y-m-d H:i:s') . "

@@ -62,19 +62,19 @@ class Submission extends Model
     }
 
     /**
-     * Get submission corrections (historic versions)
+     * Get submission revisions (historic versions)
      */
-    public function corrections()
+    public function revisions()
     {
-        return $this->hasMany(SubmissionCorrection::class)->orderBy('version_number');
+        return $this->hasMany(SubmissionRevision::class)->orderBy('version_number');
     }
 
     /**
-     * Get the latest correction for this submission
+     * Get the latest revision for this submission
      */
-    public function latestCorrection()
+    public function latestRevision()
     {
-        return $this->hasOne(SubmissionCorrection::class)->latestOfMany('version_number');
+        return $this->hasOne(SubmissionRevision::class)->latestOfMany('version_number');
     }
 
     public function scopeSubmitted($query)

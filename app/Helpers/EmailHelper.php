@@ -94,6 +94,55 @@ class EmailHelper
     }
 
     /**
+     * Send HTML email without admin copy
+     */
+    public static function sendHtmlWithoutAdminCopy($htmlContent, $to, $subject, $adminEmail = null)
+    {
+        $adminEmail = $adminEmail ?: config('mail.admin_copy_email', 'nhicham191@gmail.com');
+        
+        try {
+            // Send original email
+            Mail::send([], [], function ($message) use ($htmlContent, $to, $subject) {
+                $message->to($to)
+                        ->subject($subject)
+                        ->html($htmlContent)
+                        ->from(config('mail.from.address'), config('mail.from.name'));
+            });
+
+            // Send copy to admin
+            /* Mail::send([], [], function ($message) use ($htmlContent, $subject, $adminEmail, $to) {
+                $adminSubject = '[ADMIN COPY] ' . $subject;
+                $adminContent = "
+                    <div style='background: #f8f9fa; padding: 20px; border-left: 4px solid #007bff; margin-bottom: 20px;'>
+                        <h4 style='color: #007bff; margin: 0 0 10px 0;'>Admin Copy - Email Sent</h4>
+                        <p style='margin: 0;'><strong>Original Recipient:</strong> {$to}</p>
+                        <p style='margin: 0;'><strong>Subject:</strong> {$subject}</p>
+                        <p style='margin: 0;'><strong>Sent:</strong> " . now()->format('Y-m-d H:i:s') . "</p>
+                    </div>
+                    <div style='border-top: 1px solid #dee2e6; padding-top: 20px;'>
+                        <h5 style='color: #6c757d;'>Original Message Content:</h5>
+                        {$htmlContent}
+                    </div>
+                ";
+                
+                $message->to($adminEmail)
+                        ->subject($adminSubject)
+                        ->html($adminContent)
+                        ->from(config('mail.from.address'), config('mail.from.name'));
+            }); */
+
+            return true;
+        } catch (\Exception $e) {
+            Log::error('EmailHelper::sendHtmlWithAdminCopy failed', [
+                'error' => $e->getMessage(),
+                'to' => $to,
+                'subject' => $subject,
+                'admin_email' => $adminEmail
+            ]);
+            return false;
+        }
+    }
+    /**
      * Send simple text email
      */
     public static function sendSimpleEmail($to, $subject, $content)
@@ -208,7 +257,7 @@ class EmailHelper
     public static function sendPasswordResetEmail($user, $token, $adminEmail = null)
     {
         $template = EmailTemplate::passwordReset($user, $token);
-        $subject = 'Password Reset Request - IJIMDS';
+        $subject = 'Password Reset Request - IJEMD';
         
         return self::sendTemplateEmail($template, $user->email, $subject, $adminEmail);
     }
@@ -294,5 +343,18 @@ class EmailHelper
         $subject = "Acknowledgment of Submission – Manuscript ID {$referenceNumber}";
         
         return self::sendTemplateEmail($template, $submission->user->email, $subject, $adminEmail);
+    }
+
+    /**
+     * Send revision notification email using template
+     */
+    public static function sendRevisionNotificationEmail($revision, $reviewer, $adminEmail = null)
+    {
+        $template = EmailTemplate::revisionNotification($revision, $reviewer);
+        $submission = $revision->submission;
+        $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
+        $subject = "Manuscript Revision Submitted - Review Required - {$referenceNumber}";
+        
+        return self::sendHtmlWithAdminCopy($template, $reviewer->email, $subject, $adminEmail);
     }
 } 

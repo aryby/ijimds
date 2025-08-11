@@ -122,7 +122,7 @@
                                         <p class="text-muted">Main submission file</p>
                                     </div>
                                     <div class="file-actions">
-                                        <a href="{{ Storage::url($submission->manuscript_file) }}" 
+                                        <a href="/pro/public/{{ $submission->manuscript_file }}" 
                                            target="_blank" class="btn btn-outline">
                                             <i class="fas fa-download"></i>
                                             Download
@@ -141,7 +141,7 @@
                                         <p class="text-muted">Additional materials</p>
                                     </div>
                                     <div class="file-actions">
-                                        <a href="{{ Storage::url($submission->supplementary_files) }}" 
+                                        <a href="/pro/public/{{ $submission->supplementary_files }}" 
                                            target="_blank" class="btn btn-outline">
                                             <i class="fas fa-download"></i>
                                             Download
@@ -160,7 +160,7 @@
                                         <p class="text-muted">Author's revision</p>
                                     </div>
                                     <div class="file-actions">
-                                        <a href="{{ Storage::url($submission->revised_manuscript) }}" 
+                                        <a href="/pro/public/{{ $submission->revised_manuscript }}" 
                                            target="_blank" class="btn btn-outline">
                                             <i class="fas fa-download"></i>
                                             Download

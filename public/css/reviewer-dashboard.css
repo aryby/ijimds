@@ -3,11 +3,11 @@
 /* ===== CSS CUSTOM PROPERTIES ===== */
 :root {
   /* Blue Theme Color Palette */
-  --reviewer-primary: #0084ff;
-  --reviewer-primary-light: #0071cd;
-  --reviewer-primary-dark: #0084db;
-  --reviewer-secondary: #016afd;
-  --reviewer-secondary-light: #0043c9;
+  --reviewer-primary: #2c3e50;
+  --reviewer-primary-light: #6c757d;
+  --reviewer-primary-dark: #495057;
+  --reviewer-secondary: #728ea0;
+  --reviewer-secondary-light: #73c0d2;
   --reviewer-secondary-dark: #1d427a;
   
   /* Surface Colors */
@@ -30,13 +30,13 @@
   --reviewer-error: #dc2626;
   --reviewer-error-light: #ef4444;
   --reviewer-error-surface: rgba(220, 38, 38, 0.1);
-  --reviewer-success: #16a34a;
+  --reviewer-success: #27ae60;
   --reviewer-success-light: #22c55e;
   --reviewer-success-surface: rgba(22, 163, 74, 0.1);
-  --reviewer-warning: #d97706;
+  --reviewer-warning: #f39c12;
   --reviewer-warning-light: #f59e0b;
   --reviewer-warning-surface: rgba(217, 119, 6, 0.1);
-  --reviewer-info: #0ea5e9;
+  --reviewer-info: #17a2b8;
   --reviewer-info-light: #38bdf8;
   --reviewer-info-surface: rgba(14, 165, 233, 0.1);
   

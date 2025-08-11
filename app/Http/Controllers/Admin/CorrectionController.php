@@ -121,31 +121,34 @@ class CorrectionController extends Controller
 
         $emailContent = "
 # Reminder: Correction Review Required - Manuscript {$referenceNumber}
-
-Dear Dr. {$reviewer->name},
-
+<b>
+<br>
+Dear <b> Dr. {$reviewer->name}</b>,
+<br>
 This is a friendly reminder that a corrected manuscript is awaiting your review.
+<br>
+<br>
 
-## Manuscript Details:
-- **Manuscript ID:** {$referenceNumber}
-- **Title:** {$submission->title}
-- **Correction Version:** {$correction->version_number}
-- **Submitted:** {$correction->created_at->format('F d, Y')}
-
-## Author's Summary of Changes:
+<b>Manuscript Details:</b><br>
+- <b>Manuscript ID:</b> {$referenceNumber}<br>
+- <b>Title:</b> {$submission->title}<br>
+- <b>Correction Version:</b> {$correction->version_number}<br>
+- <b>Submitted:</b> {$correction->created_at->format('F d, Y')}<br>
+<br>
+<br><b>Author's Summary of Changes:</b><br>
 {$correction->change_summary}
-
-## Author's Response to Reviewers:
+<br><br>
+<b> Author's Response to Reviewers:</b><br>
 {$correction->response_to_reviewers}
-
+<br><br>
 Please review the corrected manuscript and provide your feedback at your earliest convenience.
-
-**Access the correction:** " . route('reviewer.corrections.show', $correction->id) . "
-
+<br>
+<b>Access the correction:</b> " . route('reviewer.corrections.show', $correction->id) . "
+<br>
 Thank you for your continued contribution to the peer review process.
-
+<br><br>
 Best regards,
-**Editorial Team**
+<b>Editorial Team</b>
 International Journal of Intelligent Management and Data Systems
 Email: editor@ijimds.org
 Website: https://www.ijimds.org

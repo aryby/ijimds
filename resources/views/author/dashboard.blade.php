@@ -14,26 +14,7 @@
     $hasActiveSubmissions = $submissions->whereIn('status', ['submitted', 'under_review', 'revision_requested'])->count() > 0;
 @endphp
 
-<!-- Profile Completion Banner -->
-@if(!$profileComplete)
-    <div class="alert alert-warning">
-        <i class="fas fa-user-edit alert-icon"></i>
-        <div>
-            <strong>Complete Your Profile</strong>
-            <p>Your profile is incomplete. Please add missing information to ensure smooth submission process.</p>
-            <div class="mt-2">
-                Missing: 
-                @if(!$author) Author Profile @endif
-                @if(!$author?->affiliation) Affiliation @endif
-                @if(!$author?->country) Country @endif
-                @if(!$author?->bio) Biography @endif
-            </div>
-            <a href="{{ route('author.profile') }}" class="btn btn-warning btn-sm mt-2">
-                <i class="fas fa-edit"></i> Complete Profile
-            </a>
-        </div>
-    </div>
-@endif
+
 
 <!-- Statistics Cards -->
 <div class="stats-grid">
@@ -90,7 +71,13 @@
         <div class="stat-value">{{ $submissions->where('status', 'under_review')->count() }}</div>
         <div class="stat-change">
             <i class="fas fa-clock stat-change-icon"></i>
-            {{ $submissions->where('status', 'under_review')->avg('created_at') ? $submissions->where('status', 'under_review')->first()?->getDaysSinceSubmission() ?? 0 : 0 }} avg days
+            @php
+                $underReviewSubmissions = $submissions->where('status', 'under_review');
+                $avgDays = $underReviewSubmissions->count() > 0 ? round($underReviewSubmissions->avg(function($submission) {
+                    return $submission->getDaysSinceSubmission();
+                })) : 0;
+            @endphp
+            {{ $avgDays }} avg days
         </div>
         <div class="progress">
             <div class="progress-bar warning" style="width: {{ $submissions->count() > 0 ? ($submissions->where('status', 'under_review')->count() / $submissions->count()) * 100 : 0 }}%"></div>
@@ -228,66 +215,7 @@
 
     <!-- Right Column -->
     <div class="content-right">
-        <!-- Profile Summary -->
-        <div class="card">
-            <div class="card-header">
-                <h2 class="card-title">Profile Summary</h2>
-                <div class="card-actions">
-                    <a href="{{ route('author.profile') }}" class="btn btn-outline btn-sm">
-                        <i class="fas fa-edit"></i> Edit
-                    </a>
-                </div>
-            </div>
-            <div class="card-body">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=2c3e50&color=fff&size=60" 
-                         class="rounded-circle" alt="Profile" style="width: 60px; height: 60px;">
-                    <div>
-                        <h4 class="m-0">{{ $user->name }}</h4>
-                        <p class="text-muted m-0">{{ $user->email }}</p>
-                        @if($author)
-                            <p class="text-muted m-0" style="font-size: 0.8rem;">{{ $author->affiliation }}</p>
-                        @endif
-                    </div>
-                </div>
-                
-                <div class="profile-stats">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span>Profile Completion</span>
-                        <span class="text-primary">{{ $profileComplete ? '100' : '60' }}%</span>
-                    </div>
-                    <div class="progress">
-                        <div class="progress-bar {{ $profileComplete ? 'success' : 'warning' }}" 
-                             style="width: {{ $profileComplete ? '100' : '60' }}%"></div>
-                    </div>
-                </div>
-
-                @if($author)
-                    <div class="profile-details mt-3">
-                        <div class="detail-item">
-                            <i class="fas fa-building text-muted"></i>
-                            <span>{{ $author->affiliation ?? 'Not specified' }}</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-globe text-muted"></i>
-                            <span>{{ $author->country ?? 'Not specified' }}</span>
-                        </div>
-                        @if($author->orcid)
-                            <div class="detail-item">
-                                <i class="fas fa-id-badge text-muted"></i>
-                                <span>ORCID: {{ $author->orcid }}</span>
-                            </div>
-                        @endif
-                        @if($author->specialization)
-                            <div class="detail-item">
-                                <i class="fas fa-microscope text-muted"></i>
-                                <span>{{ $author->specialization }}</span>
-                            </div>
-                        @endif
-                    </div>
-                @endif
-            </div>
-        </div>
+      
 
 
         <!-- Recent Activity -->
@@ -566,33 +494,7 @@
             console.log('Refreshing stats...');
         }, 30000);
         
-        // Handle profile completion check
-        checkProfileCompletion();
         
-        function checkProfileCompletion() {
-            const profileComplete = {{ $profileComplete ? 'true' : 'false' }};
-            if (!profileComplete) {
-                // Show profile completion reminder after 5 seconds
-                setTimeout(() => {
-                    showProfileCompletionReminder();
-                }, 5000);
-            }
-        }
-        
-        function showProfileCompletionReminder() {
-            const alert = document.createElement('div');
-            alert.className = 'alert alert-info';
-            alert.innerHTML = `
-                <i class="fas fa-info-circle alert-icon"></i>
-                <span>Complete your profile to enhance your submission experience.</span>
-                <button type="button" class="alert-close" onclick="this.parentElement.remove()">
-                    <i class="fas fa-times"></i>
-                </button>
-            `;
-            
-            const content = document.querySelector('.dashboard-content');
-            content.insertBefore(alert, content.firstChild);
-        }
     });
 
     // Modal control functions

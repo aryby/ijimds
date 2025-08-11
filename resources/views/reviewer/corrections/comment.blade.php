@@ -36,7 +36,7 @@
 
     <div class="row">
         <!-- Correction Details (Left Column) -->
-        <div class="col-md-8">
+        <div class="col-md-7">
             <!-- Author's Changes Summary -->
             <div class="card">
                 <div class="card-header">
@@ -76,13 +76,13 @@
                     </h3>
                 </div>
                 <div class="card-body">
-                    @if($correction->corrected_manuscript_path)
+                                                @if($correction->manuscript_file)
                         <div class="file-download">
                             <div class="file-info">
                                 <i class="fas fa-file-pdf"></i>
                                 <span class="file-name">Corrected Manuscript (Version {{ $correction->version_number }})</span>
                             </div>
-                            <a href="{{ Storage::url($correction->corrected_manuscript_path) }}" 
+                            <a href="/pro/public/{{ $correction->manuscript_file }}" 
                                class="btn btn-primary" 
                                target="_blank">
                                 <i class="fas fa-download"></i>
@@ -104,7 +104,6 @@
             <div class="card sticky-form">
                 <div class="card-header">
                     <h3 class="card-title">
-                        <i class="fas fa-comment"></i>
                         Your Review
                     </h3>
                 </div>
@@ -117,7 +116,7 @@
                         <!-- Recommendation -->
                         <div class="form-group">
                             <label for="recommendation" class="form-label required">
-                                <i class="fas fa-thumbs-up"></i>
+                                
                                 Recommendation
                             </label>
                             <select name="recommendation" 
@@ -126,16 +125,16 @@
                                     required>
                                 <option value="">Select recommendation...</option>
                                 <option value="accept" {{ old('recommendation') === 'accept' ? 'selected' : '' }}>
-                                    Accept - Changes adequately address concerns
+                                    Accept
                                 </option>
                                 <option value="minor_revision" {{ old('recommendation') === 'minor_revision' ? 'selected' : '' }}>
-                                    Minor Revision - Small additional changes needed
+                                    Minor Revision
                                 </option>
                                 <option value="major_revision" {{ old('recommendation') === 'major_revision' ? 'selected' : '' }}>
-                                    Major Revision - Significant changes still required
+                                    Major Revision
                                 </option>
                                 <option value="reject" {{ old('recommendation') === 'reject' ? 'selected' : '' }}>
-                                    Reject - Changes do not adequately address concerns
+                                    Reject
                                 </option>
                             </select>
                             @error('recommendation')
@@ -183,7 +182,7 @@
             </div>
 
             <!-- Guidelines Card -->
-            <div class="card">
+            {{-- <div class="card">
                 <div class="card-header">
                     <h4 class="card-title">
                         <i class="fas fa-lightbulb"></i>
@@ -203,21 +202,21 @@
                         <h5>Review Recommendations:</h5>
                         <div class="recommendation-guide">
                             <div class="guide-item">
-                                <strong>Accept:</strong> All concerns adequately addressed
+                                <strong>Accept</strong>
                             </div>
                             <div class="guide-item">
-                                <strong>Minor Revision:</strong> Small additional changes needed
+                                <strong>Minor Revision</strong>
                             </div>
                             <div class="guide-item">
-                                <strong>Major Revision:</strong> Significant changes still required
+                                <strong>Major Revision</strong>
                             </div>
                             <div class="guide-item">
-                                <strong>Reject:</strong> Changes inadequate or new concerns identified
+                                <strong>Reject</strong>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> --}}
         </div>
     </div>
 </div>

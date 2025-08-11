@@ -11,45 +11,13 @@
     $completedReviews = $assignments->where('status', 'completed');
     $acceptedRecommendations = $assignments->where('recommendation', 'accept');
     
-    // Corrections statistics
-    $acceptedCorrections = $completedCorrections->where('recommendation', 'accept');
-    $revisionCorrections = $completedCorrections->whereIn('recommendation', ['minor_revision', 'major_revision']);
+    // Revisions statistics
+    $acceptedRevisions = $completedRevisions->where('recommendation', 'accept');
+    $revisionRevisions = $completedRevisions->whereIn('recommendation', ['minor_revision', 'major_revision']);
 @endphp
 
 <div class="profile-page">
-    <!-- Page Header -->
-    <div class="profile-header">
-        <div class="profile-avatar">
-            <div class="stat-icon success" style="width: 120px; height: 120px; font-size: 3rem;">
-                <i class="fas fa-check-circle"></i>
-            </div>
-        </div>
-        <div class="profile-info">
-            <h1 class="profile-name">Completed Reviews</h1>
-            <p class="profile-role">
-                <i class="fas fa-clipboard-check"></i>
-                View your completed review assignments and their outcomes
-            </p>
-            <div class="profile-stats">
-                <div class="stat-item">
-                    <span class="stat-number">{{ $submittedReviews->count() }}</span>
-                    <span class="stat-label">Reviews Submitted</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">{{ $completedReviews->count() }}</span>
-                    <span class="stat-label">Finalized</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">{{ $acceptedRecommendations->count() }}</span>
-                    <span class="stat-label">Accepted</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">{{ $completedCorrections->count() }}</span>
-                    <span class="stat-label">Corrections Reviewed</span>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- Profile Content -->
     <div class="profile-content">
@@ -69,17 +37,9 @@
                     <div class="activity-timeline">
                         @foreach($assignments as $assignment)
                             <div class="activity-item">
-                                <div class="activity-icon">
-                                    @if($assignment->status === 'submitted')
-                                        <i class="fas fa-paper-plane text-success"></i>
-                                    @elseif($assignment->status === 'completed')
-                                        <i class="fas fa-check-circle text-success"></i>
-                                    @else
-                                        <i class="fas fa-file-alt text-secondary"></i>
-                                    @endif
-                                </div>
+                                
                                 <div class="activity-content">
-                                    <h4>{{ $assignment->submission->title ?? 'Untitled Submission' }}</h4>
+                                    <h6>{{ $assignment->submission->title ?? 'Untitled Submission' }}</h6>
                                     <div class="submission-meta">
                                         <div class="meta-item">
                                             <i class="fas fa-user"></i>
@@ -231,26 +191,26 @@
             </div>
         @endif
 
-        <!-- Completed Corrections -->
-        @if($completedCorrections->count() > 0)
+        <!-- Completed Revisions -->
+        @if($completedRevisions->count() > 0)
         <div class="card">
             <div class="card-header">
                 <h2 class="card-title">
                     <i class="fas fa-history"></i>
-                    Completed Corrections Reviews
+                    Completed Revisions Reviews
                 </h2>
                 <div class="card-subtitle">
-                    {{ $completedCorrections->count() }} {{ Str::plural('correction', $completedCorrections->count()) }} reviewed
+                    {{ $completedRevisions->count() }} {{ Str::plural('revision', $completedRevisions->count()) }} reviewed
                 </div>
             </div>
             <div class="card-body">
                 <div class="assignments-list">
-                    @foreach($completedCorrections as $correctionComment)
+                    @foreach($completedRevisions as $revisionComment)
                         @php
-                            $correction = $correctionComment->correction;
-                            $submission = $correction->submission;
+                            $revision = $revisionComment->revision;
+                            $submission = $revision->submission;
                             $submissionRef = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
-                            $badgeClass = match($correctionComment->recommendation) {
+                            $badgeClass = match($revisionComment->recommendation) {
                                 'accept' => 'success',
                                 'minor_revision' => 'warning',
                                 'major_revision' => 'error',
@@ -258,56 +218,57 @@
                                 default => 'info'
                             };
                         @endphp
-                        <div class="assignment-item">
+                        <div class="assignment-item mb-2">
                             <div class="assignment-header">
                                 <div class="assignment-title">
-                                    <h3>{{ Str::limit($submission->title, 60) }}</h3>
+                                    <h6>{{ Str::limit($submission->title, 60) }}</h6>
                                     <div class="assignment-meta">
                                         <span class="meta-item">
                                             <i class="fas fa-file-alt"></i>
-                                            {{ $submissionRef }} - Version {{ $correction->version_number }}
+                                            {{ $submissionRef }} - Version {{ $revision->version_number }}
                                         </span>
                                         <span class="meta-item">
                                             <i class="fas fa-user"></i>
-                                            {{ $correction->user->name }}
+                                            {{ $revision->user->name }}
                                         </span>
                                         <span class="meta-item">
                                             <i class="fas fa-calendar"></i>
-                                            Reviewed {{ $correctionComment->reviewed_at->format('M d, Y') }}
+                                            Reviewed {{ $revisionComment->reviewed_at->format('M d, Y') }}
                                         </span>
                                     </div>
                                 </div>
                                 <div class="assignment-status">
                                     <span class="status-badge {{ $badgeClass }}">
                                         <i class="fas fa-check-circle"></i>
-                                        {{ ucwords(str_replace('_', ' ', $correctionComment->recommendation)) }}
+                                        {{ ucwords(str_replace('_', ' ', $revisionComment->recommendation)) }}
                                     </span>
                                 </div>
                             </div>
                             
                             <div class="assignment-body">
-                                @if($correctionComment->reviewer_comments)
+                                @if($revisionComment->reviewer_comments)
                                 <div class="assignment-comments">
-                                    <h4><i class="fas fa-comment"></i> Your Review Comments:</h4>
+                                    <h6><u>Your Review Comments:</u></h6>
                                     <div class="comments-content">
-                                        {{ Str::limit($correctionComment->reviewer_comments, 200) }}
-                                        @if(strlen($correctionComment->reviewer_comments) > 200)
-                                            <span class="text-muted">... <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="text-primary">Read more</a></span>
+                                        {{ Str::limit($revisionComment->reviewer_comments, 200) }}
+                                        @if(strlen($revisionComment->reviewer_comments) > 200)
+                                            <span class="text-muted">... <a href="{{ route('reviewer.revisions.show', $revision->id) }}" class="text-primary">Read more</a></span>
                                         @endif
                                     </div>
                                 </div>
                                 @endif
                                 
                                 <div class="assignment-actions">
-                                    <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="btn btn-outline">
+                                    <a href="{{ route('reviewer.revisions.show', $revision->id) }}" class="btn btn-outline btn-sm">
                                         <i class="fas fa-eye"></i>
-                                        View Correction Details
+                                        View Revision Details
                                     </a>
-                                    <a href="{{ route('reviewer.submissions.show', $submission->id) }}" class="btn btn-secondary">
+                                    <a href="{{ route('reviewer.submissions.show', $submission->id) }}" class="btn btn-secondary btn-sm">
                                         <i class="fas fa-file-alt"></i>
                                         View Original Submission
                                     </a>
                                 </div>
+                                <hr>
                             </div>
                         </div>
                     @endforeach

@@ -115,7 +115,7 @@
                                         <i class="material-icon">edit</i>
                                     </a>
                                     @if($issue->pdf_file)
-                                        <a href="{{ asset($issue->pdf_file) }}" target="_blank" class="material-btn material-btn-icon" title="Download PDF">
+                                        <a href="/pro/public/{{ $issue->pdf_file }}" target="_blank" class="material-btn material-btn-icon" title="Download PDF">
                                             <i class="material-icon">download</i>
                                         </a>
                                     @endif

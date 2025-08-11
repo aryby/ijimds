@@ -79,14 +79,16 @@ class SubmissionCorrectionController extends Controller
 
         // Handle manuscript file upload
         if ($request->hasFile('manuscript_file')) {
-            $manuscriptPath = $request->file('manuscript_file')->store('corrections/manuscripts', 'public');
-            $data['manuscript_file'] = $manuscriptPath;
+            $filename = uniqid() . '.' . $request->file('manuscript_file')->getClientOriginalExtension();
+            $request->file('manuscript_file')->move(public_path('uploads/corrections/manuscripts'), $filename);
+            $data['manuscript_file'] = 'uploads/corrections/manuscripts/' . $filename;
         }
 
         // Handle supplementary files upload
         if ($request->hasFile('supplementary_files')) {
-            $supplementaryPath = $request->file('supplementary_files')->store('corrections/supplementary', 'public');
-            $data['supplementary_files'] = $supplementaryPath;
+            $filename = uniqid() . '.' . $request->file('supplementary_files')->getClientOriginalExtension();
+            $request->file('supplementary_files')->move(public_path('uploads/corrections/supplementary'), $filename);
+            $data['supplementary_files'] = 'uploads/corrections/supplementary/' . $filename;
         }
 
         $correction = SubmissionCorrection::create($data);
@@ -141,47 +143,8 @@ class SubmissionCorrectionController extends Controller
      */
     private function sendCorrectionNotificationEmail($correction, $reviewer)
     {
-        $submission = $correction->submission;
-        $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
-
-        $emailContent = "
-# Manuscript Correction Submitted - Review Required
-
-Dear Dr. {$reviewer->name},
-
-A corrected version of the manuscript you are reviewing has been submitted by the author. Your review of this correction is requested.
-
-## Manuscript Details:
-- **Manuscript ID:** {$referenceNumber}
-- **Title:** {$submission->title}
-- **Correction Version:** {$correction->version_number}
-- **Submitted:** {$correction->created_at->format('F d, Y')}
-
-## Author's Summary of Changes:
-{$correction->change_summary}
-
-## Author's Response to Reviewers:
-{$correction->response_to_reviewers}
-
-Please review the corrected manuscript and provide your feedback on whether the author has adequately addressed your previous concerns.
-
-**Access the correction:** " . route('reviewer.corrections.show', $correction->id) . "
-
-Thank you for your continued contribution to the peer review process.
-
-Best regards,
-**Editorial Team**
-International Journal of Intelligent Management and Data Systems
-Email: editor@ijimds.org
-Website: https://www.ijimds.org
-        ";
-
         try {
-            \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($reviewer, $referenceNumber) {
-                $message->to($reviewer->email)
-                        ->subject("Manuscript Correction Submitted - Review Required - {$referenceNumber}")
-                        ->from(config('mail.from.address'), config('mail.from.name'));
-            }, "Manuscript Correction Submitted - Review Required - {$referenceNumber}");
+            \App\Helpers\EmailHelper::sendCorrectionNotificationEmail($correction, $reviewer);
         } catch (\Exception $e) {
             \Log::error('Failed to send correction notification email', [
                 'correction_id' => $correction->id,
@@ -261,20 +224,26 @@ Website: https://www.ijimds.org
         if ($request->hasFile('manuscript_file')) {
             // Delete old file if exists
             if ($correction->manuscript_file) {
-                Storage::disk('public')->delete($correction->manuscript_file);
+                if (file_exists(public_path($correction->manuscript_file))) {
+                    unlink(public_path($correction->manuscript_file));
+                }
             }
-            $manuscriptPath = $request->file('manuscript_file')->store('corrections/manuscripts', 'public');
-            $data['manuscript_file'] = $manuscriptPath;
+            $filename = uniqid() . '.' . $request->file('manuscript_file')->getClientOriginalExtension();
+            $request->file('manuscript_file')->move(public_path('uploads/corrections/manuscripts'), $filename);
+            $data['manuscript_file'] = 'uploads/corrections/manuscripts/' . $filename;
         }
 
         // Handle supplementary files upload
         if ($request->hasFile('supplementary_files')) {
             // Delete old file if exists
             if ($correction->supplementary_files) {
-                Storage::disk('public')->delete($correction->supplementary_files);
+                if (file_exists(public_path($correction->supplementary_files))) {
+                    unlink(public_path($correction->supplementary_files));
+                }
             }
-            $supplementaryPath = $request->file('supplementary_files')->store('corrections/supplementary', 'public');
-            $data['supplementary_files'] = $supplementaryPath;
+            $filename = uniqid() . '.' . $request->file('supplementary_files')->getClientOriginalExtension();
+            $request->file('supplementary_files')->move(public_path('uploads/corrections/supplementary'), $filename);
+            $data['supplementary_files'] = 'uploads/corrections/supplementary/' . $filename;
         }
 
         $correction->update($data);
@@ -301,10 +270,14 @@ Website: https://www.ijimds.org
 
         // Delete associated files
         if ($correction->manuscript_file) {
-            Storage::disk('public')->delete($correction->manuscript_file);
+            if (file_exists(public_path($correction->manuscript_file))) {
+                unlink(public_path($correction->manuscript_file));
+            }
         }
         if ($correction->supplementary_files) {
-            Storage::disk('public')->delete($correction->supplementary_files);
+            if (file_exists(public_path($correction->supplementary_files))) {
+                unlink(public_path($correction->supplementary_files));
+            }
         }
 
         $correction->delete();

@@ -64,7 +64,7 @@
                         <tr>
                             <td>
                                 @if($author->profile_image)
-                                    <img src="{{ asset($author->profile_image) }}" alt="Profile" class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover;">
+                                    <img src="/pro/public/{{ $author->profile_image }}" alt="Profile" class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover;">
                                 @else
                                     <img src="https://ui-avatars.com/api/?name={{ urlencode($author->name) }}&background=1976d2&color=fff" 
                                          alt="Avatar" class="rounded-circle" style="width: 50px; height: 50px;">

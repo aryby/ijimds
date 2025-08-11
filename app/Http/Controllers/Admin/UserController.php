@@ -289,6 +289,7 @@ class UserController extends Controller
             'send_test' => 'boolean',
         ]);
 
+
         $userIds = json_decode($validated['user_ids'], true);
         
         if (empty($userIds)) {
@@ -379,10 +380,10 @@ class UserController extends Controller
     <meta charset='utf-8'>
     <style>
         body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-        .header { background: #1976d2; color: white; padding: 20px; text-align: center; }
+        .header { background:rgb(26, 17, 90); color: white; padding: 20px; text-align: center; }
         .content { padding: 20px; }
-        .footer { background: #f5f5f5; padding: 15px; text-align: center; font-size: 12px; color: #666; }
-        .footer a { color: #1976d2; text-decoration: none; }
+        .footer { background: rgb(26, 17, 90); padding: 15px; text-align: center; font-size: 12px; color: #666; }
+        .footer a { color:rgb(236, 239, 241); text-decoration: none; }
     </style>
 </head>
 <body>
@@ -400,11 +401,7 @@ class UserController extends Controller
 </html>";
 
             try {
-                            \App\Helpers\EmailHelper::sendHtmlWithAdminCopy($emailContent, function ($message) use ($user, $personalizedSubject) {
-                $message->to($user->email)
-                        ->subject($personalizedSubject)
-                        ->from(config('mail.from.address'), config('mail.from.name'));
-            }, $personalizedSubject);
+                \App\Helpers\EmailHelper::sendHtmlWithoutAdminCopy($emailContent, $user->email, $personalizedSubject);
             } catch (\Exception $e) {
                 \Log::error('Failed to send bulk HTML email', [
                     'user_id' => $user->id,
@@ -428,11 +425,7 @@ class UserController extends Controller
         ";
 
             try {
-                            \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($user, $personalizedSubject) {
-                $message->to($user->email)
-                        ->subject($personalizedSubject)
-                        ->from(config('mail.from.address'), config('mail.from.name'));
-            }, $personalizedSubject);
+                \App\Helpers\EmailHelper::sendSimpleEmail($user->email, $personalizedSubject, $emailContent);
             } catch (\Exception $e) {
                 \Log::error('Failed to send bulk plain text email', [
                     'user_id' => $user->id,

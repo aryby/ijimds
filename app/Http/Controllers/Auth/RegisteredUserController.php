@@ -125,11 +125,11 @@ class RegisteredUserController extends Controller
         $adminUsers = User::where('role', 'admin')->get();
 
         $emailContent = "
-# New {$roleText} Registration - IJIMDS
+# New {$roleText} Registration - IJEMD
 <br>
 Hello Admin!
 <br>
-A new {$roleText} has registered with IJIMDS.
+A new {$roleText} has registered with IJEMD.
 <br>
 ## User Details:
 <br>
@@ -163,9 +163,9 @@ Website: https://www.ijimds.org
                 \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($admin, $roleText) {
                     $message
                         ->to($admin->email)
-                        ->subject("New {$roleText} Registration - IJIMDS")
+                        ->subject("New {$roleText} Registration - IJEMD")
                         ->from(config('mail.from.address'), config('mail.from.name'));
-                }, "New {$roleText} Registration - IJIMDS");
+                }, "New {$roleText} Registration - IJEMD");
             } catch (\Exception $e) {
                 \Log::error('Failed to send admin notification', [
                     'admin_id' => $admin->id,

@@ -712,6 +712,165 @@
 </style>
 @endpush
 
+@push('styles')
+<style>
+    /* Submission Modal Styles */
+    .submission-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000;
+        backdrop-filter: blur(5px);
+    }
+    
+    .submission-modal {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        width: 90%;
+        max-width: 400px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: modalSlideIn 0.3s ease-out;
+    }
+    
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px) scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+    
+    .submission-modal-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .submission-modal-header h3 {
+        margin: 0 0 1rem 0;
+        color: var(--primary-color);
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+    
+    .submission-spinner {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+    }
+    
+    .submission-spinner i {
+        color: white;
+        font-size: 1.5rem;
+        animation: bounce 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.05); opacity: 0.8; }
+    }
+    
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+    }
+    
+    .submission-modal-body {
+        text-align: center;
+    }
+    
+    .progress-container {
+        margin-top: 1rem;
+    }
+    
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #f0f0f0;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        border-radius: 4px;
+        transition: width 0.5s ease-in-out, background-color 0.3s ease;
+        width: 0%;
+    }
+    
+    .progress-text {
+        font-size: 0.9rem;
+        color: var(--medium-gray);
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+    
+    .file-info-container {
+        margin-bottom: 1rem;
+        padding: 0.75rem;
+        background: #f8f9fa;
+        border-radius: 6px;
+        border-left: 3px solid var(--primary-color);
+    }
+    
+    .file-info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--medium-gray);
+        margin-bottom: 0.25rem;
+    }
+    
+    .file-info-item:last-child {
+        margin-bottom: 0;
+    }
+    
+    .file-info-item i {
+        color: var(--primary-color);
+        width: 16px;
+    }
+    
+    /* Responsive modal */
+    @media (max-width: 768px) {
+        .submission-modal {
+            margin: 1rem;
+            padding: 1.5rem;
+        }
+        
+        .submission-modal-header h3 {
+            font-size: 1.1rem;
+        }
+        
+        .submission-spinner {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .submission-spinner i {
+            font-size: 1.2rem;
+        }
+    }
+</style>
+@endpush
+
 @push('scripts')
 <script>
     // Form validation and progress tracking
@@ -723,14 +882,18 @@
         const manuscriptFile = document.getElementById('manuscript_file');
         const supplementaryFile = document.getElementById('supplementary_files');
         
-        manuscriptFile.addEventListener('change', function() {
-            handleFileUpload(this, 'manuscriptInfo');
-            updateProgress();
-        });
+        if (manuscriptFile) {
+            manuscriptFile.addEventListener('change', function() {
+                handleFileUpload(this, 'manuscriptInfo');
+                updateProgress();
+            });
+        }
         
-        supplementaryFile.addEventListener('change', function() {
-            handleFileUpload(this, 'supplementaryInfo');
-        });
+        if (supplementaryFile) {
+            supplementaryFile.addEventListener('change', function() {
+                handleFileUpload(this, 'supplementaryInfo');
+            });
+        }
         
         // Form field tracking
         const requiredFields = ['title', 'abstract', 'category_id', 'manuscript_file'];
@@ -757,31 +920,51 @@
         });
         
         // Form submission
-        form.addEventListener('submit', function(e) {
-            if (!validateForm()) {
-                e.preventDefault();
-                return false;
-            }
-            
-            showLoading();
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-        });
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                if (!validateForm()) {
+                    e.preventDefault();
+                    return false;
+                }
+                
+                e.preventDefault(); // Prevent default form submission
+                showSubmissionModal();
+                submitSubmissionForm(this);
+            });
+        }
         
         // Initial progress update
-        updateProgress();
+        if (form) {
+            updateProgress();
+        }
     });
     
     function handleFileUpload(input, infoId) {
+        if (!input || !input.files || !input.files[0]) {
+            const info = document.getElementById(infoId);
+            if (info) {
+                info.style.display = 'none';
+            }
+            return;
+        }
+        
         const file = input.files[0];
         const info = document.getElementById(infoId);
+        
+        if (!info) {
+            console.warn('File info element not found:', infoId);
+            return;
+        }
         
         if (file) {
             const fileName = file.name;
             const fileSize = formatFileSize(file.size);
             
-            info.querySelector('.file-name').textContent = fileName;
-            info.querySelector('.file-size').textContent = fileSize;
+            const fileNameElement = info.querySelector('.file-name');
+            const fileSizeElement = info.querySelector('.file-size');
+            
+            if (fileNameElement) fileNameElement.textContent = fileName;
+            if (fileSizeElement) fileSizeElement.textContent = fileSize;
             info.style.display = 'flex';
             
             // Validate file
@@ -797,12 +980,19 @@
     }
     
     function updateProgress() {
-        const title = document.getElementById('title').value;
-        const abstract = document.getElementById('abstract').value;
-        const category = document.getElementById('category_id').value;
-        const manuscript = document.getElementById('manuscript_file').files[0];
-        const coverLetter = document.getElementById('cover_letter').value;
-        const authors = document.getElementById('authors_list').value;
+        const titleElement = document.getElementById('title');
+        const abstractElement = document.getElementById('abstract');
+        const categoryElement = document.getElementById('category_id');
+        const manuscriptElement = document.getElementById('manuscript_file');
+        const coverLetterElement = document.getElementById('cover_letter');
+        const authorsElement = document.getElementById('authors_list');
+        
+        const title = titleElement ? titleElement.value : '';
+        const abstract = abstractElement ? abstractElement.value : '';
+        const category = categoryElement ? categoryElement.value : '';
+        const manuscript = manuscriptElement ? manuscriptElement.files[0] : null;
+        const coverLetter = coverLetterElement ? coverLetterElement.value : '';
+        const authors = authorsElement ? authorsElement.value : '';
         
         // Update step indicators
         updateStep('step1', title && abstract && category);
@@ -861,10 +1051,15 @@
     }
     
     function validateForm() {
-        const title = document.getElementById('title').value.trim();
-        const abstract = document.getElementById('abstract').value.trim();
-        const category = document.getElementById('category_id').value;
-        const manuscript = document.getElementById('manuscript_file').files[0];
+        const titleElement = document.getElementById('title');
+        const abstractElement = document.getElementById('abstract');
+        const categoryElement = document.getElementById('category_id');
+        const manuscriptElement = document.getElementById('manuscript_file');
+        
+        const title = titleElement ? titleElement.value.trim() : '';
+        const abstract = abstractElement ? abstractElement.value.trim() : '';
+        const category = categoryElement ? categoryElement.value : '';
+        const manuscript = manuscriptElement ? manuscriptElement.files[0] : null;
         
         if (!title) {
             showAlert('error', 'Please enter an article title');
@@ -1184,6 +1379,166 @@
         
         // Show success message
         showAlert('info', 'Suggested reviewer removed');
+    }
+    
+    // Progress Modal Functions
+    function submitSubmissionForm(submitButton) {
+        const form = submitButton.closest('form');
+        const formData = new FormData(form);
+        
+        // Show loading state
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        updateModalProgress('Preparing submission...', 10);
+        
+        // Check for file uploads and show appropriate progress
+        const manuscriptInput = document.getElementById('manuscript_file');
+        const supplementaryInput = document.getElementById('supplementary_files');
+        
+        const manuscriptFile = manuscriptInput ? manuscriptInput.files[0] : null;
+        const supplementaryFile = supplementaryInput ? supplementaryInput.files[0] : null;
+        
+        if (manuscriptFile || supplementaryFile) {
+            updateModalProgress('Uploading files...', 20);
+        }
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        })
+        .then(response => {
+            updateModalProgress('Validating submission...', 40);
+            
+            if (!response.ok) {
+                return response.json().then(data => {
+                    throw new Error(data.message || 'Server error occurred');
+                });
+            }
+            return response.text();
+        })
+        .then(html => {
+            updateModalProgress('Processing submission...', 60);
+            
+            // Simulate processing time
+            setTimeout(() => {
+                updateModalProgress('Sending notifications...', 80);
+            }, 500);
+            
+            return html;
+        })
+        .then(html => {
+            
+            // Wait a bit to show final progress
+            setTimeout(() => {
+                updateModalProgress('Submission completed successfully!', 100);
+                
+                // Wait another moment then redirect or show success
+                setTimeout(() => {
+                    hideSubmissionModal();
+                    
+                    // Check if response contains redirect URL or just show success
+                    if (html.includes('window.location')) {
+                        // Handle redirect from response
+                        document.body.innerHTML = html;
+                    } else {
+                        // Manual redirect to submissions list with success message
+                        window.location.href = '{{ route("author.submissions.index") }}';
+                    }
+                }, 1000);
+            }, 500);
+        })
+        .catch(error => {
+            console.error('Submission error:', error);
+            updateModalProgress('Error: ' + error.message, 0, true);
+            
+            // Reset button state
+            submitButton.disabled = false;
+            submitButton.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Article';
+            
+            // Hide modal after showing error
+            setTimeout(() => {
+                hideSubmissionModal();
+                showAlert('error', 'Failed to send submission: ' + error.message);
+            }, 3000);
+        });
+    }
+    
+    function showSubmissionModal() {
+        // Get file information for display
+        const manuscriptInput = document.getElementById('manuscript_file');
+        const supplementaryInput = document.getElementById('supplementary_files');
+        
+        const manuscriptFile = manuscriptInput ? manuscriptInput.files[0] : null;
+        const supplementaryFile = supplementaryInput ? supplementaryInput.files[0] : null;
+        
+        let fileInfo = '';
+        if (manuscriptFile) {
+            fileInfo += `<div class="file-info-item">
+                <i class="fas fa-file-pdf"></i>
+                <span>${manuscriptFile.name} (${formatFileSize(manuscriptFile.size)})</span>
+            </div>`;
+        }
+        if (supplementaryFile) {
+            fileInfo += `<div class="file-info-item">
+                <i class="fas fa-file-archive"></i>
+                <span>${supplementaryFile.name} (${formatFileSize(supplementaryFile.size)})</span>
+            </div>`;
+        }
+        
+        // Create modal HTML
+        const modalHTML = `
+            <div id="submissionModal" class="submission-modal-overlay">
+                <div class="submission-modal">
+                    <div class="submission-modal-header">
+                        <h3>Sending Submission</h3>
+                        <div class="submission-spinner">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                    </div>
+                    <div class="submission-modal-body">
+                        ${fileInfo ? `<div class="file-info-container">${fileInfo}</div>` : ''}
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">Initializing...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function updateModalProgress(text, percentage, isError = false) {
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        
+        if (progressFill && progressText) {
+            progressFill.style.width = percentage + '%';
+            progressText.textContent = text;
+            
+            if (isError) {
+                progressFill.style.backgroundColor = '#e74c3c';
+                progressText.style.color = '#e74c3c';
+            } else if (percentage === 100) {
+                progressFill.style.backgroundColor = '#27ae60';
+                progressText.style.color = '#27ae60';
+            }
+        }
+    }
+    
+    function hideSubmissionModal() {
+        const modal = document.getElementById('submissionModal');
+        if (modal) {
+            modal.remove();
+            document.body.style.overflow = '';
+        }
     }
 </script>
 @endpush

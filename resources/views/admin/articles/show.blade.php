@@ -77,7 +77,7 @@
                         </div>
                         <div class="col-md-4">
                             @if($article->cover_image)
-                                <img src="{{ asset($article->cover_image) }}" alt="Cover" class="img-fluid rounded" style="max-width: 180px;">
+                                <img src="/pro/public/{{ $article->cover_image }}" alt="Cover" class="img-fluid rounded" style="max-width: 180px;">
                             @else
                                 <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width: 180px; height: 225px;">
                                     <i class="material-icon text-muted" style="font-size: 2.5rem;">article</i>
@@ -224,7 +224,7 @@
                 <div class="material-card-content">
                     @if($article->pdf_file)
                         <div class="mb-3">
-                            <a href="{{ asset($article->pdf_file) }}" target="_blank" class="material-btn material-btn-secondary w-100">
+                            <a href="/pro/public/{{ $article->pdf_file }}" target="_blank" class="material-btn material-btn-secondary w-100">
                                 <i class="material-icon">download</i>
                                 <span>Download PDF</span>
                             </a>
@@ -233,7 +233,7 @@
                     
                     @if($article->cover_image)
                         <div class="mb-3">
-                            <a href="{{ asset($article->cover_image) }}" target="_blank" class="material-btn material-btn-outline-primary w-100">
+                            <a href="/pro/public/{{ $article->cover_image }}" target="_blank" class="material-btn material-btn-outline-primary w-100">
                                 <i class="material-icon">image</i>
                                 <span>View Cover Image</span>
                             </a>

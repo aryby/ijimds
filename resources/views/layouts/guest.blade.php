@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'IJIMDS') }} - @yield('title', 'International Journal of Intelligent Management and Data Systems ')</title>
-    <link rel="icon" href="{{ asset('logo.jpg') }}" type="image/x-icon">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@
     <!-- Normalize-->
     <link rel="stylesheet" href="{{ asset('css/normalize.css') }}">
     <link rel="stylesheet" href="{{ asset('css/bon.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/landing.css?v=1.5') }}">
 
 
     <!-- Custom Auth Dropdown Styles -->
@@ -91,6 +91,121 @@
             visibility: visible !important;
             transform: translateY(0) !important;
         }
+        
+        /* Scroll to Top Button */
+        .scroll-to-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #006798;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .scroll-to-top-btn:hover {
+            background: #005a87;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .scroll-to-top-btn.show {
+            display: flex;
+        }
+        
+        /* Hide large chevron icons in pagination */
+        .cmp_pagination .prev:before,
+        .cmp_pagination .next:after {
+            display: none !important;
+        }
+        
+        /* Additional selectors to hide large chevron icons */
+        .pagination .prev:before,
+        .pagination .next:after,
+        .page-item .prev:before,
+        .page-item .next:after,
+        .page-link:before,
+        .page-link:after {
+            display: none !important;
+        }
+        
+        /* Hide any FontAwesome chevron icons in pagination */
+        .pagination .fa-chevron-left,
+        .pagination .fa-chevron-right,
+        .pagination .fas.fa-chevron-left,
+        .pagination .fas.fa-chevron-right {
+            display: none !important;
+        }
+        
+        /* Override FontAwesome chevron icons in pagination */
+        .pagination .page-item:before,
+        .pagination .page-item:after,
+        .pagination .page-link:before,
+        .pagination .page-link:after {
+            content: none !important;
+            display: none !important;
+        }
+        
+        /* Specifically target the problematic chevron icons */
+        .pagination .prev:before,
+        .pagination .next:after,
+        .pagination .page-item:first-child:before,
+        .pagination .page-item:last-child:after {
+            content: none !important;
+            display: none !important;
+        }
+        
+        /* Override any FontAwesome icons in pagination */
+        .pagination [class*="fa-"]:before,
+        .pagination [class*="fas"]:before,
+        .pagination [class*="fa-"]:after,
+        .pagination [class*="fas"]:after {
+            content: none !important;
+            display: none !important;
+        }
+        .navbar-toggler {
+            background-color: white !important;
+        }
+        .mytitle {
+  position: relative; /* Needed for top: 0 */
+  top: 0;
+  color: #00ffff;
+  margin-bottom: 40px;
+  font-family: fantasy;
+  font-size: 24px; /* Default size for smaller screens */
+  text-align: center;
+}
+@media only screen and (min-width: 1024px) {
+  .mytitle {
+    font-size: 40px !important;
+    margin-bottom: 60px;
+  }
+}
+
+@media only screen and (min-width: 601px) and (max-width: 1023px) {
+  .mytitle {
+    font-size: 30px;
+    margin-bottom: 50px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .mytitle {
+    font-size: 20px;
+    margin-bottom: 30px;
+  }
+}
+
     </style>
 </head>
 
@@ -103,8 +218,8 @@
             <div class="container-fluid">
                 <div class="row align-items-center">
                     <div class="col-md-6">
-                        <!-- <a href="mailto:contact.emd@scird.org" class="text-decoration-none text-white">
-                            <i class="fas fa-envelope me-1"></i>contact.emd@scird.org
+                        <!-- <a href="mailto:contact.emd@ijimds.org" class="text-decoration-none text-white">
+                            <i class="fas fa-envelope me-1"></i>contact.emd@ijimds.org
                         </a>
                         <a href="tel:+1234567890" class="text-decoration-none text-white ms-2">
                             <i class="fas fa-phone me-1"></i>+1 (234) 567-890
@@ -165,15 +280,15 @@
         </div>
 
         <!-- Site title at the bottom -->
-        {{-- <div class="container_imejd">
+        <div class="container_imejd">
             <div class="row">
                 <div class="col-lg-12 text-center">
-                    <h2 class="mx-auto" style="font-size: 40px">
+                    <h2 class="mx-auto mytitle">
                         International Journal of Intelligent Management and Data Systems 
                     </h2>
                 </div>
             </div>
-        </div> --}}
+        </div>
     </section>
 
     <!-- Navigation -->
@@ -188,6 +303,11 @@
 
     <!-- Footer -->
     @include('components.footer')
+    
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" class="scroll-to-top-btn" title="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
     
     <!-- Bootstrap 5 JS -->
     
@@ -258,6 +378,26 @@
                         }
                     });
                 }
+            });
+            
+            // Scroll to Top Button Functionality
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            // Show/hide button based on scroll position
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.add('show');
+                } else {
+                    scrollToTopBtn.classList.remove('show');
+                }
+            });
+            
+            // Scroll to top when button is clicked
+            scrollToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             });
         });
     </script>

@@ -356,7 +356,7 @@ document.addEventListener('DOMContentLoaded', function() {
             subject: 'International Journal of Intelligent Management and Data Systems - Latest News and Updates',
             content: `Dear {name},
 
-We hope this email finds you well. We wanted to share some exciting news and updates from IJIMDS.
+We hope this email finds you well. We wanted to share some exciting news and updates from IJEMD.
 
 {content}
 

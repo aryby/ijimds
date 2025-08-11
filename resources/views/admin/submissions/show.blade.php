@@ -151,7 +151,7 @@
                                         <div class="material-file-preview-title">Manuscript File</div>
                                         <small class="text-muted">Main submission document</small>
                                         <div class="mt-2">
-                                            <a href="{{ Storage::url($submission->manuscript_file) }}" 
+                                            <a href="/pro/public/{{ $submission->manuscript_file }}" 
                                                target="_blank" 
                                                class="material-btn material-btn-primary material-btn-elevated">
                                                 <i class="material-icon">download</i>
@@ -173,7 +173,7 @@
                                         <div class="material-file-preview-title">Supplementary Files</div>
                                         <small class="text-muted">Additional supporting documents</small>
                                         <div class="mt-2">
-                                            <a href="{{ Storage::url($submission->supplementary_files) }}" 
+                                            <a href="/pro/public/{{ $submission->supplementary_files }}" 
                                                target="_blank" 
                                                class="material-btn material-btn-secondary">
                                                 <i class="material-icon">download</i>
@@ -304,67 +304,67 @@
                 </div>
             </div>
 
-            <!-- Corrections History -->
-            @if($submission->corrections && $submission->corrections->count() > 0)
+            <!-- Revisions History -->
+            @if($submission->revisions && $submission->revisions->count() > 0)
             <div class="material-card material-elevation-1 mb-4">
                 <div class="material-card-header">
                     <div class="material-card-title">
                         <i class="material-icon">history</i>
-                        <span>Corrections History</span>
+                        <span>Revisions History</span>
                     </div>
                 </div>
                 <div class="material-card-content">
-                    <div class="corrections-timeline">
-                        @foreach($submission->corrections->sortByDesc('version_number') as $correction)
+                    <div class="revisions-timeline">
+                        @foreach($submission->revisions->sortByDesc('version_number') as $revision)
                             @php
                                 $referenceNumber = 'EMD-' . str_pad($submission->id, 4, '0', STR_PAD_LEFT);
                             @endphp
-                            <div class="correction-item">
-                                <div class="correction-header">
-                                    <div class="correction-info">
-                                        <h5 class="correction-title">
+                            <div class="revision-item">
+                                <div class="revision-header">
+                                    <div class="revision-info">
+                                        <h5 class="revision-title">
                                             <i class="material-icon">edit</i>
-                                            Version {{ $correction->version_number }}
+                                            Version {{ $revision->version_number }}
                                         </h5>
-                                        <div class="correction-meta">
+                                        <div class="revision-meta">
                                             <span class="meta-item">
                                                 <i class="material-icon">person</i>
-                                                {{ $correction->user->name }}
+                                                {{ $revision->user->name }}
                                             </span>
                                             <span class="meta-item">
                                                 <i class="material-icon">schedule</i>
-                                                {{ $correction->created_at->format('M d, Y H:i') }}
+                                                {{ $revision->created_at->format('M d, Y H:i') }}
                                             </span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="correction-content">
+                                <div class="revision-content">
                                     <!-- Change Summary -->
-                                    <div class="correction-section">
+                                    <div class="revision-section">
                                         <h6 class="section-title">
                                             <i class="material-icon">list_alt</i>
                                             Summary of Changes
                                         </h6>
                                         <div class="section-content">
-                                            {!! nl2br(e($correction->change_summary)) !!}
+                                            {!! nl2br(e($revision->change_summary)) !!}
                                         </div>
                                     </div>
 
                                     <!-- Response to Reviewers -->
-                                    <div class="correction-section">
+                                    <div class="revision-section">
                                         <h6 class="section-title">
                                             <i class="material-icon">reply</i>
                                             Response to Reviewers
                                         </h6>
                                         <div class="section-content">
-                                            {!! nl2br(e($correction->response_to_reviewers)) !!}
+                                            {!! nl2br(e($revision->response_to_reviewers)) !!}
                                         </div>
                                     </div>
 
                                     <!-- Manuscript File -->
-                                    @if($correction->corrected_manuscript_path)
-                                    <div class="correction-section">
+                                    @if($revision->manuscript_file)
+                                    <div class="revision-section">
                                         <h6 class="section-title">
                                             <i class="material-icon">attach_file</i>
                                             Corrected Manuscript
@@ -373,9 +373,9 @@
                                             <div class="file-download">
                                                 <div class="file-info">
                                                     <i class="material-icon">picture_as_pdf</i>
-                                                    <span class="file-name">Corrected_Manuscript_V{{ $correction->version_number }}.pdf</span>
+                                                    <span class="file-name">Corrected_Manuscript_V{{ $revision->version_number }}.pdf</span>
                                                 </div>
-                                                <a href="{{ Storage::url($correction->corrected_manuscript_path) }}" 
+                                                <a href="/pro/public/{{ $revision->manuscript_file }}" 
                                                    class="material-btn material-btn-outlined material-btn-sm" 
                                                    target="_blank">
                                                     <i class="material-icon">download</i>
@@ -386,15 +386,15 @@
                                     </div>
                                     @endif
 
-                                    <!-- Reviewer Comments on this Correction -->
-                                    @if($correction->reviewerComments && $correction->reviewerComments->count() > 0)
-                                    <div class="correction-section">
+                                    <!-- Reviewer Comments on this Revision -->
+                                    @if($revision->reviewerComments && $revision->reviewerComments->count() > 0)
+                                    <div class="revision-section">
                                         <h6 class="section-title">
                                             <i class="material-icon">rate_review</i>
                                             Reviewer Comments
                                         </h6>
-                                        <div class="correction-reviews">
-                                            @foreach($correction->reviewerComments as $reviewerComment)
+                                        <div class="revision-reviews">
+                                            @foreach($revision->reviewerComments as $reviewerComment)
                                                 <div class="review-item">
                                                     <div class="review-header">
                                                         <div class="reviewer-info">
@@ -627,27 +627,27 @@
     }
 }
 
-/* Corrections Timeline Styles */
-.corrections-timeline {
+/* Revisions Timeline Styles */
+.revisions-timeline {
     display: flex;
     flex-direction: column;
     gap: 2rem;
 }
 
-.correction-item {
+.revision-item {
     border: 1px solid var(--md-surface-container-high);
     border-radius: 12px;
     overflow: hidden;
     background: var(--md-surface);
 }
 
-.correction-header {
+.revision-header {
     background: var(--md-surface-container);
     padding: 1.5rem;
     border-bottom: 1px solid var(--md-surface-container-high);
 }
 
-.correction-title {
+.revision-title {
     font-size: 1.1rem;
     font-weight: 600;
     color: var(--md-text-primary);
@@ -657,7 +657,7 @@
     gap: 0.5rem;
 }
 
-.correction-meta {
+.revision-meta {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
@@ -671,15 +671,15 @@
     font-size: 0.875rem;
 }
 
-.correction-content {
+.revision-content {
     padding: 1.5rem;
 }
 
-.correction-section {
+.revision-section {
     margin-bottom: 2rem;
 }
 
-.correction-section:last-child {
+.revision-section:last-child {
     margin-bottom: 0;
 }
 
@@ -721,7 +721,7 @@
     font-size: 1.5rem;
 }
 
-.correction-reviews {
+.revision-reviews {
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -844,11 +844,11 @@
 }
 
 @media (max-width: 768px) {
-    .correction-header, .correction-content {
+    .revision-header, .revision-content {
         padding: 1rem;
     }
     
-    .correction-meta {
+    .revision-meta {
         flex-direction: column;
         gap: 0.5rem;
     }

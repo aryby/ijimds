@@ -156,8 +156,8 @@ body {
 }
 
 .navbar-principale {
-    background: #13274e;
-    color: #fff;
+    background: #0e0929e9;
+    color: #f0ebeb;
 }
 
 
@@ -569,126 +569,6 @@ body {
     margin-right: 0.25em;
 }
 
-/* Enhanced styles for journal pages */
-.homepage_about h2 {
-    color: #333;
-    font-family: Lato, sans-serif;
-    font-size: 1.285rem;
-    line-height: 2.143rem;
-    font-weight: 700;
-    margin-bottom: 1.43rem;
-    margin-top: 2.143rem;
-}
-
-.homepage_about h3 {
-    color: #333;
-    font-family: Lato, sans-serif;
-    font-size: 1.143rem;
-    line-height: 1.43rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    margin-top: 1.5rem;
-}
-
-.homepage_about p {
-    line-height: 1.785rem;
-    margin: 1.43rem 0;
-    text-align: justify;
-    text-justify: inter-word;
-}
-
-.homepage_about ul {
-    line-height: 1.785rem;
-    margin: 1.43rem 0;
-}
-
-.homepage_about ul li {
-    margin-bottom: 0.5rem;
-}
-
-.homepage_about ol li {
-    margin-bottom: 0.75rem;
-}
-
-/* Journal information styling */
-.journal-info {
-    background: #f8f9fa;
-    padding: 1.43rem;
-    border-radius: 3px;
-    border-left: 4px solid #006798;
-    margin: 1.43rem 0;
-}
-
-/* Citation styling improvements */
-.citation_display textarea {
-    font-family: 'Courier New', monospace;
-    font-size: 0.85rem;
-    line-height: 1.4;
-    background: #f8f9fa;
-    border: 1px solid #ddd;
-    border-radius: 3px;
-    padding: 0.75rem;
-}
-
-/* Editorial board member styling */
-.editorial-member {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #eee;
-}
-
-.editorial-member:last-child {
-    border-bottom: none;
-}
-
-.editorial-member .name {
-    font-weight: 700;
-    color: #333;
-    margin-bottom: 0.25rem;
-}
-
-.editorial-member .affiliation {
-    color: #666;
-    font-style: italic;
-    margin-bottom: 0.25rem;
-}
-
-.editorial-member .links a {
-    margin-right: 1rem;
-    color: #006798;
-    text-decoration: none;
-    font-size: 0.9rem;
-}
-
-.editorial-member .links a:hover {
-    color: #008acb;
-    text-decoration: underline;
-}
-
-/* Footer styling */
-.site-footer {
-    background: #333;
-    color: #fff;
-    padding: 2rem 0;
-    margin-top: 4rem;
-    text-align: center;
-}
-
-.site-footer p {
-    margin: 0;
-    font-size: 0.9rem;
-}
-
-.site-footer a {
-    color: #ccc;
-    text-decoration: none;
-}
-
-.site-footer a:hover {
-    color: #fff;
-    text-decoration: underline;
-}
-
 @media (max-width: 767px) {
     .about-title {
         font-size: 1.2rem;
@@ -696,14 +576,6 @@ body {
 
     .about-img {
         max-width: 140px;
-    }
-    
-    .homepage_about h2 {
-        font-size: 1.2rem;
-    }
-    
-    .homepage_about h3 {
-        font-size: 1.1rem;
     }
 }
 

@@ -144,12 +144,12 @@
                                         <i class="material-icon">edit</i>
                                     </a>
                                     @if($submission->manuscript_file)
-                                        <a href="{{ asset($submission->manuscript_file) }}" target="_blank" class="material-btn material-btn-icon" title="Download Manuscript">
+                                        <a href="/pro/public/{{ $submission->manuscript_file }}" target="_blank" class="material-btn material-btn-icon" title="Download Manuscript">
                                             <i class="material-icon">download</i>
                                         </a>
                                     @endif
                                     @if($submission->supplementary_files)
-                                        <a href="{{ asset($submission->supplementary_files) }}" target="_blank" class="material-btn material-btn-icon" title="Download Supplementary Files">
+                                        <a href="/pro/public/{{ $submission->supplementary_files }}" target="_blank" class="material-btn material-btn-icon" title="Download Supplementary Files">
                                             <i class="material-icon">attachment</i>
                                         </a>
                                     @endif

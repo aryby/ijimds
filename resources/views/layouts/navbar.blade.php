@@ -23,6 +23,7 @@
                          <li><a class="dropdown-item" href="{{ route('about') }}">About the Journal</a></li>
                         <li><a class="dropdown-item" href="{{ route('aims-scope') }}">Aims and Scope</a></li>
                         <li><a class="dropdown-item" href="{{ route('editorial-board') }}">Editorial Board</a></li>
+                        <li><a class="dropdown-item" href="{{ route('abstracting-indexing') }}">Abstracting & indexing</a></li>
                         <li><a class="dropdown-item" href="{{ route('ethical-policies') }}">Ethical Policies</a></li>
                     </ul>
                 </li>

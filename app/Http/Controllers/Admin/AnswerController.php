@@ -159,7 +159,7 @@ The Editorial Team
         $adminUsers = User::where('role', 'admin')->get();
 
         $emailContent = "
-# Contact Message Answered - IJIMDS
+# Contact Message Answered - IJEMD
 
 Hello Admin!
 
@@ -187,9 +187,9 @@ International Journal of Intelligent Management and Data Systems System
             try {
                             \App\Helpers\EmailHelper::sendWithAdminCopy($emailContent, function ($message) use ($admin) {
                 $message->to($admin->email)
-                        ->subject('Contact Message Answered - IJIMDS')
+                        ->subject('Contact Message Answered - IJEMD')
                         ->from(config('mail.from.address'), config('mail.from.name'));
-            }, 'Contact Message Answered - IJIMDS');
+            }, 'Contact Message Answered - IJEMD');
             } catch (\Exception $e) {
                 \Log::error('Failed to send admin contact notification', [
                     'admin_id' => $admin->id,

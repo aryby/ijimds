@@ -6,7 +6,7 @@
             <span class="d-none d-md-inline">|</span>
             <span class="d-none d-md-inline">ISSN: 3009-576X</span>
             <span class="d-none d-md-inline">|</span>
-            <a href="mailto:contact.emd@scird.org" class="">contact.emd@scird.org</a>
+            <a href="mailto:contact.emd@ijimds.org" class="">contact.emd@ijimds.org</a>
         </div>
         <div class="d-flex align-items-center gap-2">
             @auth

@@ -70,7 +70,7 @@ class SubmissionController extends Controller
             'title' => 'required|string|max:255',
             'abstract' => 'required|string',
             'keywords' => 'nullable|string',
-            'manuscript_file' => 'required|file|mimes:pdf,doc,docx|max:8192', // 8MB max as per IJIMDS
+            'manuscript_file' => 'required|file|mimes:pdf,doc,docx|max:8192', // 8MB max as per IJEMD
             'cover_letter' => 'nullable|string',
             'supplementary_files' => 'nullable|file|mimes:pdf,doc,docx,zip,rar|max:20480', // 20MB max
             'status' => 'nullable|in:submitted,under_review,accepted,rejected',
@@ -118,9 +118,9 @@ class SubmissionController extends Controller
             'category', 
             'reviewerAssignments.reviewer', 
             'reviewerAssignments.editor',
-            'corrections.reviewerComments.reviewer',
-            'corrections.reviewerComments.editor',
-            'corrections.user'
+            'revisions.reviewerComments.reviewer',
+            'revisions.reviewerComments.editor',
+            'revisions.user'
         ])->findOrFail($id);
         
         return view('admin.submissions.show', compact('submission'));
@@ -137,9 +137,9 @@ class SubmissionController extends Controller
             'suggestedReviewers',
             'reviewerAssignments.reviewer',
             'reviewerAssignments.editor',
-            'corrections.reviewerComments.reviewer',
-            'corrections.reviewerComments.editor',
-            'corrections.user'
+            'revisions.reviewerComments.reviewer',
+            'revisions.reviewerComments.editor',
+            'revisions.user'
         ])->findOrFail($id);
         $categories = Category::all();
         $users = User::all();
@@ -158,7 +158,7 @@ class SubmissionController extends Controller
             'title' => 'required|string|max:255',
             'abstract' => 'required|string',
             'keywords' => 'nullable|string',
-            'manuscript_file' => 'nullable|file|mimes:pdf,doc,docx|max:8192', // 8MB max as per IJIMDS
+            'manuscript_file' => 'nullable|file|mimes:pdf,doc,docx|max:8192', // 8MB max as per IJEMD
             'cover_letter' => 'nullable|string',
             'supplementary_files' => 'nullable|file|mimes:pdf,doc,docx,zip,rar|max:20480',
             'status' => 'nullable|in:submitted,under_review,accepted,rejected',

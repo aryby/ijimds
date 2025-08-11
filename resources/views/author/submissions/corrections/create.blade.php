@@ -243,7 +243,7 @@
                             </div>
                             <div class="file-details">
                                 <div class="file-name">Original Manuscript</div>
-                                <a href="{{ Storage::url($submission->manuscript_file) }}" 
+                                <a href="/pro/public/{{ $submission->manuscript_file }}" 
                                    target="_blank" 
                                    class="btn btn-outline btn-sm">
                                     <i class="fas fa-download"></i>
@@ -260,7 +260,7 @@
                             </div>
                             <div class="file-details">
                                 <div class="file-name">Original Supplementary Files</div>
-                                <a href="{{ Storage::url($submission->supplementary_files) }}" 
+                                <a href="/pro/public/{{ $submission->supplementary_files }}" 
                                    target="_blank" 
                                    class="btn btn-outline btn-sm">
                                     <i class="fas fa-download"></i>

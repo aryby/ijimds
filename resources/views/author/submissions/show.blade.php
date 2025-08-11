@@ -225,7 +225,7 @@
                             </div>
                             <div class="file-actions">
                                 @if($submission->manuscript_file)
-                                    <a href="{{ asset('uploads/submissions/' . $submission->manuscript_file) }}" 
+                                    <a href="/pro/public/{{ $submission->manuscript_file }}" 
                                        target="_blank" 
                                        class="btn btn-primary btn-sm">
                                         <i class="fas fa-download"></i>
@@ -259,7 +259,7 @@
                             </div>
                             <div class="file-actions">
                                 @if($submission->supplementary_files)
-                                    <a href="{{ asset('uploads/submissions/' . $submission->supplementary_files) }}" 
+                                    <a href="{{ asset('pro/public/' . $submission->supplementary_files) }}" 
                                        target="_blank" 
                                        class="btn btn-outline btn-sm">
                                         <i class="fas fa-download"></i>
@@ -286,7 +286,7 @@
                                     </div>
                                 </div>
                                 <div class="file-actions">
-                                    <a href="{{ asset('uploads/submissions/' . $submission->revised_manuscript) }}" 
+                                    <a href="{{ asset('pro/public/' . $submission->revised_manuscript) }}" 
                                        target="_blank" 
                                        class="btn btn-success btn-sm">
                                         <i class="fas fa-download"></i>
@@ -310,7 +310,7 @@
                     </h3>
                 </div>
                 <div class="card-body">
-                    @if($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0)
+                    {{-- @if($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0)
                         <div class="reviewer-comments-section">
                             <h4 class="section-title">
                                 <i class="fas fa-user-graduate"></i>
@@ -360,15 +360,15 @@
                                 @endforeach
                             </div>
                         </div>
-                    @endif
+                    @endif --}}
                     
                     <!-- Legacy Comments Section -->
                     @if($submission->reviewer_comments || $submission->editor_comments)
-                        @if($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0)
+                        {{-- @if($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0)
                             <hr class="my-4">
-                        @endif
+                        @endif --}}
                         <div class="legacy-comments-section">
-                            <h4 class="section-title">Additional Comments</h4>
+                            {{-- <h4 class="section-title">Additional Comments</h4> --}}
                             @if($submission->reviewer_comments)
                                 <div class="comment-section">
                                     <h5 class="comment-title">
@@ -398,87 +398,87 @@
             </div>
         @endif
 
-        <!-- Historic Corrections Section -->
-        @if($submission->corrections && $submission->corrections->count() > 0)
+        <!-- Historic Revisions Section -->
+        @if($submission->revisions && $submission->revisions->count() > 0)
             <div class="card">
                 <div class="card-header">
                     <h3 class="card-title">
                         <i class="fas fa-history"></i>
-                        Historic Corrections
+                        Historic Revisions
                     </h3>
                     <p class="card-subtitle text-muted">
-                        Version history and reviewer feedback on corrections
+                        Version history and reviewer feedback on revisions
                     </p>
                 </div>
                 <div class="card-body">
-                    <div class="corrections-timeline">
-                        @foreach($submission->corrections->reverse() as $correction)
-                            <div class="correction-item">
-                                <div class="correction-header">
-                                    <div class="correction-meta">
-                                        <h4 class="correction-title">
+                    <div class="revisions-timeline">
+                        @foreach($submission->revisions->reverse() as $revision)
+                            <div class="revision-item">
+                                <div class="revision-header">
+                                    <div class="revision-meta">
+                                        <h4 class="revision-title">
                                             <i class="fas fa-code-branch"></i>
-                                            Version {{ $correction->version_number }}
+                                            Version {{ $revision->version_number }}
                                         </h4>
-                                        <div class="correction-info">
-                                            <span class="correction-date">
+                                        <div class="revision-info">
+                                            <span class="revision-date">
                                                 <i class="fas fa-calendar"></i>
-                                                {{ $correction->created_at->format('M d, Y H:i') }}
+                                                {{ $revision->created_at->format('M d, Y H:i') }}
                                             </span>
-                                            <span class="correction-status-badge {{ str_replace('_', '-', $correction->status) }}">
+                                            <span class="revision-status-badge {{ str_replace('_', '-', $revision->status) }}">
                                                 <i class="fas fa-circle status-icon"></i>
-                                                {{ ucfirst(str_replace('_', ' ', $correction->status)) }}
+                                                {{ ucfirst(str_replace('_', ' ', $revision->status)) }}
                                             </span>
                                         </div>
                                     </div>
                                 </div>
                                 
-                                <div class="correction-content">
-                                    <div class="correction-details">
-                                        <h5 class="correction-subtitle">{{ $correction->title }}</h5>
+                                <div class="revision-content">
+                                    <div class="revision-details">
+                                        <h5 class="revision-subtitle">{{ $revision->title }}</h5>
                                         
-                                        @if($correction->change_summary)
+                                        @if($revision->change_summary)
                                             <div class="change-summary-section">
                                                 <h6 class="detail-label">
                                                     <i class="fas fa-edit"></i>
                                                     Summary of Changes:
                                                 </h6>
                                                 <div class="change-summary-content">
-                                                    {{ $correction->change_summary }}
+                                                    {{ $revision->change_summary }}
                                                 </div>
                                             </div>
                                         @endif
                                         
-                                        @if($correction->response_to_reviewers)
+                                        @if($revision->response_to_reviewers)
                                             <div class="response-section">
                                                 <h6 class="detail-label">
                                                     <i class="fas fa-reply"></i>
                                                     Response to Reviewers:
                                                 </h6>
                                                 <div class="response-content">
-                                                    {{ $correction->response_to_reviewers }}
+                                                    {{ $revision->response_to_reviewers }}
                                                 </div>
                                             </div>
                                         @endif
                                         
-                                        <!-- Correction Files -->
-                                        @if($correction->manuscript_file || $correction->supplementary_files)
-                                            <div class="correction-files">
+                                        <!-- Revision Files -->
+                                        @if($revision->manuscript_file || $revision->supplementary_files)
+                                            <div class="revision-files">
                                                 <h6 class="detail-label">
                                                     <i class="fas fa-paperclip"></i>
                                                     Files:
                                                 </h6>
                                                 <div class="files-list">
-                                                    @if($correction->manuscript_file)
-                                                        <a href="{{ Storage::url($correction->manuscript_file) }}" target="_blank" class="file-link">
+                                                    @if($revision->manuscript_file)
+                                                        <a href="/pro/public/{{ $revision->manuscript_file }}" target="_blank" class="file-link">
                                                             <i class="fas fa-file-pdf"></i>
-                                                            Manuscript (v{{ $correction->version_number }})
+                                                            Manuscript (v{{ $revision->version_number }})
                                                         </a>
                                                     @endif
-                                                    @if($correction->supplementary_files)
-                                                        <a href="{{ Storage::url($correction->supplementary_files) }}" target="_blank" class="file-link">
+                                                    @if($revision->supplementary_files)
+                                                        <a href="/pro/public/{{ $revision->supplementary_files }}" target="_blank" class="file-link">
                                                             <i class="fas fa-file-archive"></i>
-                                                            Supplementary Files (v{{ $correction->version_number }})
+                                                            Supplementary Files (v{{ $revision->version_number }})
                                                         </a>
                                                     @endif
                                                 </div>
@@ -486,16 +486,16 @@
                                         @endif
                                     </div>
                                     
-                                    <!-- Reviewer Comments on This Correction -->
-                                    @if($correction->reviewerComments && $correction->reviewerComments->count() > 0)
-                                        <div class="correction-reviewer-comments">
+                                    <!-- Reviewer Comments on This Revision -->
+                                    {{-- @if($revision->reviewerComments && $revision->reviewerComments->count() > 0)
+                                        <div class="revision-reviewer-comments">
                                             <h6 class="detail-label">
                                                 <i class="fas fa-comments"></i>
-                                                Reviewer Feedback on Version {{ $correction->version_number }}:
+                                                Reviewer Feedback on Version {{ $revision->version_number }}:
                                             </h6>
-                                            <div class="correction-comments-list">
-                                                @foreach($correction->reviewerComments as $comment)
-                                                    <div class="correction-comment-item">
+                                            <div class="revision-comments-list">
+                                                @foreach($revision->reviewerComments as $comment)
+                                                    <div class="revision-comment-item">
                                                         <div class="comment-header">
                                                             <span class="reviewer-name">
                                                                 <i class="fas fa-user"></i>
@@ -522,28 +522,28 @@
                                                 @endforeach
                                             </div>
                                         </div>
-                                    @endif
+                                    @endif --}}
                                 </div>
                             </div>
                         @endforeach
                     </div>
                     
-                    <!-- Create New Correction Button -->
+                    <!-- Create New Revision Button -->
                     @if(in_array($submission->status, ['under_review', 'revision_requested']) && 
                         (($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0) || 
                          $submission->reviewer_comments || 
                          $submission->editor_comments))
-                        <div class="correction-actions">
-                            <a href="{{ route('author.submissions.corrections.create', $submission) }}" class="btn btn-primary">
+                        <div class="revision-actions">
+                            <a href="{{ route('author.submissions.revisions.create', $submission) }}" class="btn btn-primary">
                                 <i class="fas fa-plus"></i>
-                                Create New Correction
+                                Create New Revision
                             </a>
                         </div>
                     @endif
                 </div>
             </div>
         @else
-            <!-- No Corrections Yet -->
+            <!-- No Revisions Yet -->
             @if(in_array($submission->status, ['under_review', 'revision_requested']) && 
                 (($submission->reviewerAssignments && $submission->reviewerAssignments->count() > 0) || 
                  $submission->reviewer_comments || 
@@ -552,17 +552,17 @@
                     <div class="card-header">
                         <h3 class="card-title">
                             <i class="fas fa-history"></i>
-                            Corrections
+                            Revisions
                         </h3>
                     </div>
                     <div class="card-body text-center">
                         <div class="empty-state">
                             <i class="fas fa-code-branch empty-icon"></i>
-                            <h4>No Corrections Yet</h4>
-                            <p class="text-muted">Based on reviewer feedback, you can create correction versions here.</p>
-                            <a href="{{ route('author.submissions.corrections.create', $submission) }}" class="btn btn-primary">
+                            <h4>No Revisions Yet</h4>
+                            <p class="text-muted">Based on reviewer feedback, you can create revision versions here.</p>
+                            <a href="{{ route('author.submissions.revisions.create', $submission) }}" class="btn btn-primary">
                                 <i class="fas fa-plus"></i>
-                                Create First Correction
+                                Create First Revision
                             </a>
                         </div>
                     </div>
@@ -1174,34 +1174,34 @@
         color: var(--secondary-color);
     }
 
-    /* New styles for corrections timeline */
-    .corrections-timeline {
+    /* New styles for revisions timeline */
+    .revisions-timeline {
         display: flex;
         flex-direction: column;
         gap: 1rem;
     }
 
-    .correction-item {
+    .revision-item {
         background: var(--light-gray);
         border-radius: var(--border-radius);
         border: 1px solid var(--border-color);
         padding: 1rem;
     }
 
-    .correction-header {
+    .revision-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin-bottom: 0.75rem;
     }
 
-    .correction-meta {
+    .revision-meta {
         display: flex;
         align-items: center;
         gap: 0.75rem;
     }
 
-    .correction-title {
+    .revision-title {
         font-size: 1rem;
         font-weight: 600;
         color: var(--primary-color);
@@ -1210,7 +1210,7 @@
         gap: 0.5rem;
     }
 
-    .correction-info {
+    .revision-info {
         display: flex;
         align-items: center;
         gap: 0.5rem;
@@ -1218,13 +1218,13 @@
         color: var(--medium-gray);
     }
 
-    .correction-date {
+    .revision-date {
         display: flex;
         align-items: center;
         gap: 0.25rem;
     }
 
-    .correction-status-badge {
+    .revision-status-badge {
         background: var(--info-color);
         color: white;
         padding: 0.25rem 0.75rem;
@@ -1233,17 +1233,17 @@
         font-weight: 500;
     }
 
-    .correction-content {
+    .revision-content {
         margin-top: 0.75rem;
     }
 
-    .correction-details {
+    .revision-details {
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
     }
 
-    .correction-subtitle {
+    .revision-subtitle {
         font-size: 0.9rem;
         font-weight: 600;
         color: var(--primary-color);
@@ -1275,7 +1275,7 @@
         color: var(--dark-gray);
     }
 
-    .correction-files {
+    .revision-files {
         margin-top: 0.75rem;
     }
 
@@ -1298,17 +1298,17 @@
         text-decoration: none;
     }
 
-    .correction-reviewer-comments {
+    .revision-reviewer-comments {
         margin-top: 1.5rem;
     }
 
-    .correction-comments-list {
+    .revision-comments-list {
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
     }
 
-    .correction-comment-item {
+    .revision-comment-item {
         background: var(--light-gray);
         border-radius: var(--border-radius);
         border: 1px solid var(--border-color);
@@ -1322,7 +1322,7 @@
         margin-bottom: 0.5rem;
     }
 
-    .correction-comment-item .reviewer-name {
+    .revision-comment-item .reviewer-name {
         font-size: 0.9rem;
         font-weight: 600;
         color: var(--primary-color);
@@ -1331,12 +1331,12 @@
         gap: 0.5rem;
     }
 
-    .correction-comment-item .comment-date {
+    .revision-comment-item .comment-date {
         font-size: 0.75rem;
         color: var(--medium-gray);
     }
 
-    .correction-comment-item .recommendation-badge {
+    .revision-comment-item .recommendation-badge {
         background: var(--info-color);
         color: white;
         padding: 0.25rem 0.75rem;
@@ -1345,7 +1345,7 @@
         font-weight: 500;
     }
 
-    .correction-comment-item .comment-content {
+    .revision-comment-item .comment-content {
         font-size: 0.875rem;
         line-height: 1.6;
         color: var(--dark-gray);
@@ -1355,12 +1355,12 @@
         border: 1px solid var(--border-color);
     }
 
-    .correction-actions {
+    .revision-actions {
         margin-top: 1.5rem;
         text-align: center;
     }
 
-    .correction-actions .btn {
+    .revision-actions .btn {
         padding: 0.75rem 1.5rem;
     }
 

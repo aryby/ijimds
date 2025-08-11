@@ -17,9 +17,31 @@ return new class extends Migration
             // For SQLite, we need to check if there are existing records
             $maxId = DB::table('submissions')->max('id');
             if ($maxId < 2367) {
+                // Check if users exist, if not create a temporary one
+                $userExists = DB::table('users')->exists();
+                $userId = 1;
+                
+                if (!$userExists) {
+                    // Create a temporary user for this operation
+                    $userId = DB::table('users')->insertGetId([
+                        'name' => 'Temp User',
+                        'email' => 'temp@temp.com',
+                        'password' => bcrypt('temp'),
+                        'role' => 'author',
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+                
                 // Insert a dummy record with ID 2366 and delete it to set the next ID
-                DB::statement('INSERT INTO submissions (id, title, user_id, status, created_at, updated_at) VALUES (2366, "dummy", 1, "draft", datetime("now"), datetime("now"))');
+                // Use minimal required fields, making nullable fields NULL
+                DB::statement('INSERT INTO submissions (id, title, abstract, keywords, manuscript_file, cover_letter, supplementary_files, authors_list, status, user_id, category_id, reviewer_comments, editor_comments, submission_date, review_deadline, created_at, updated_at) VALUES (2366, "dummy", NULL, NULL, NULL, NULL, NULL, NULL, "draft", ?, NULL, NULL, NULL, NULL, NULL, datetime("now"), datetime("now"))', [$userId]);
                 DB::statement('DELETE FROM submissions WHERE id = 2366');
+                
+                // If we created a temporary user, delete it
+                if (!$userExists) {
+                    DB::table('users')->where('id', $userId)->delete();
+                }
             }
         } else {
             // For MySQL/PostgreSQL

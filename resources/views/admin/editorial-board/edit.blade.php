@@ -122,7 +122,7 @@
                             <label for="profile_image" class="form-label">Profile Image</label>
                             @if($member->profile_image)
                                 <div class="mb-2">
-                                    <img src="{{ asset($member->profile_image) }}" 
+                                    <img src="/pro/public{{ $member->profile_image }}" 
                                          alt="{{ $member->name }}" 
                                          class="img-thumbnail" 
                                          style="width: 100px; height: 100px; object-fit: cover;">

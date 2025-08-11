@@ -199,7 +199,15 @@
                                         <i class="fas fa-circle status-icon"></i>
                                         {{ $statusInfo['text'] }}
                                     </span>
+                                    @if($submission->canBeEdited())
+                                            <a href="{{ route('author.submissions.edit', $submission->id) }}" 
+                                               class="btn btn-outline-success btn-sm rounded-pill" >
+                                                <i class="fas fa-edit"></i>
+                                                Edit
+                                            </a>
+                                        @endif
                                 </div>
+                                
                             </div>
                             
                             <div class="submission-body">
@@ -276,7 +284,7 @@
                                         
                                         @if($submission->canBeEdited())
                                             <a href="{{ route('author.submissions.edit', $submission->id) }}" 
-                                               class="btn btn-outline btn-sm">
+                                               class="btn btn-outline btn-sm" style="background-color: #007bff; color: white;">
                                                 <i class="fas fa-edit"></i>
                                                 Edit
                                             </a>
@@ -290,7 +298,7 @@
                                     @endif
                                     
                                     @if($submission->manuscript_file)
-                                        <a href="{{ asset('uploads/submissions/' . $submission->manuscript_file) }}" 
+                                        <a href="/pro/public/{{ $submission->manuscript_file }}" 
                                            class="btn btn-outline btn-sm" 
                                            target="_blank">
                                             <i class="fas fa-download"></i>

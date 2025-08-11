@@ -133,7 +133,7 @@
                                             <div class="member-info">
                                                 <div class="member-avatar">
                                                     @if($member->profile_image)
-                                                        <img src="{{ asset($member->profile_image) }}" alt="{{ $member->name }}" class="member-avatar-img">
+                                                        <img src="/pro/public{{ $member->profile_image }}" alt="{{ $member->name }}" class="member-avatar-img">
                                                     @else
                                                         <div class="member-avatar-placeholder">
                                                             <i class="material-icon">person</i>

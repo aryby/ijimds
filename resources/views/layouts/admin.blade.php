@@ -101,6 +101,18 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.doctors.*') ? 'active' : '' }}" href="{{ route('admin.doctors.index') }}" title="Doctors">
+                            <i class="material-icon">transcribe</i>
+                            <span class="nav-text">Clients (Doctors)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('admin.mail-campaigns.*') ? 'active' : '' }}" href="{{ route('admin.mail-campaigns.index') }}" title="Mail Campaigns">
+                            <i class="material-icon">email</i>
+                            <span class="nav-text">Mail Campaigns</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="{{ route('home') }}" title="View Site">
                             <i class="material-icon">public</i>
                             <span class="nav-text">View Site</span>
@@ -354,5 +366,8 @@
     
     <!-- Livewire Scripts -->
     @livewireScripts
+    
+    <!-- Page Scripts -->
+    @stack('scripts')
 </body>
 </html> 

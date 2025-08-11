@@ -134,7 +134,7 @@
                                 <span class="file-size">PDF Document</span>
                             </div>
                             <div class="file-actions">
-                                <a href="{{ Storage::url($submission->manuscript_file) }}" target="_blank" class="btn btn-outline">
+                                <a href="/pro/public/{{ $submission->manuscript_file }}" target="_blank" class="btn btn-outline">
                                     <i class="fas fa-download"></i>
                                     Download
                                 </a>
@@ -152,7 +152,7 @@
                                 <span class="file-size">Additional Materials</span>
                             </div>
                             <div class="file-actions">
-                                <a href="{{ Storage::url($submission->supplementary_files) }}" target="_blank" class="btn btn-outline">
+                                <a href="/pro/public/{{ $submission->supplementary_files }}" target="_blank" class="btn btn-outline">
                                     <i class="fas fa-download"></i>
                                     Download
                                 </a>
@@ -310,7 +310,7 @@
                     @endif
 
                     <!-- Manage Submission Button -->
-                    @if($assignment->status === 'agreed' || $assignment->status === 'submitted')
+                    {{-- @if($assignment->status === 'agreed' || $assignment->status === 'submitted')
                         <div class="action-item">
                             <div class="action-info">
                                 <h4>
@@ -324,7 +324,7 @@
                                 Manage Submission
                             </button>
                         </div>
-                    @endif
+                    @endif --}}
                     
                     <!-- Submit Review Action -->
                     @if($assignment->status === 'agreed' && !$assignment->recommendation)
@@ -393,20 +393,20 @@
             </div>
         </div>
 
-        <!-- Corrections Historic (if any) -->
-        @if($correctionAssignments && $correctionAssignments->count() > 0)
+        <!-- Revisions Historic (if any) -->
+        @if($revisionAssignments && $revisionAssignments->count() > 0)
         <div class="card">
             <div class="card-header">
                 <h2 class="card-title">
                     <i class="fas fa-history"></i>
-                    Corrections History
+                    Revisions History
                 </h2>
             </div>
             <div class="card-body">
                 <div class="timeline">
-                    @foreach($correctionAssignments as $correctionComment)
+                    @foreach($revisionAssignments as $revisionComment)
                         @php
-                            $correction = $correctionComment->correction;
+                            $revision = $revisionComment->revision;
                         @endphp
                         <div class="timeline-item">
                             <div class="timeline-marker">
@@ -414,24 +414,24 @@
                             </div>
                             <div class="timeline-content">
                                 <div class="timeline-header">
-                                    <h4>Correction Version {{ $correction->version_number }}</h4>
-                                    <span class="timeline-date">{{ $correction->created_at->format('M d, Y') }}</span>
+                                    <h4>Revision Version {{ $revision->version_number }}</h4>
+                                    <span class="timeline-date">{{ $revision->created_at->format('M d, Y') }}</span>
                                 </div>
                                 <div class="timeline-body">
-                                    <p><strong>Author:</strong> {{ $correction->user->name }}</p>
-                                    @if($correctionComment->status === 'completed')
+                                    <p><strong>Author:</strong> {{ $revision->user->name }}</p>
+                                    @if($revisionComment->status === 'completed')
                                         <p><strong>Your Status:</strong> 
                                             <span class="badge bg-success">Review Completed</span>
                                         </p>
-                                        @if($correctionComment->recommendation)
+                                        @if($revisionComment->recommendation)
                                             <p><strong>Your Recommendation:</strong> 
-                                                <span class="badge bg-secondary">{{ ucwords(str_replace('_', ' ', $correctionComment->recommendation)) }}</span>
+                                                <span class="badge bg-secondary">{{ ucwords(str_replace('_', ' ', $revisionComment->recommendation)) }}</span>
                                             </p>
                                         @endif
-                                    @elseif($correctionComment->status === 'agreed')
+                                    @elseif($revisionComment->status === 'agreed')
                                         <p class="text-info">
                                             <i class="fas fa-info-circle"></i>
-                                            You have agreed to review this correction. Please complete your review.
+                                            You have agreed to review this revision. Please complete your review.
                                         </p>
                                     @else
                                         <p class="text-warning">
@@ -441,12 +441,12 @@
                                     @endif
                                     
                                     <div class="timeline-actions">
-                                        <a href="{{ route('reviewer.corrections.show', $correction->id) }}" class="btn btn-outline btn-sm">
+                                        <a href="{{ route('reviewer.revisions.show', $revision->id) }}" class="btn btn-outline btn-sm">
                                             <i class="fas fa-eye"></i>
-                                            View Correction Details
+                                            View Revision Details
                                         </a>
-                                        @if($correctionComment->status === 'agreed')
-                                            <a href="{{ route('reviewer.corrections.comment', $correction->id) }}" class="btn btn-primary btn-sm">
+                                        @if($revisionComment->status === 'agreed')
+                                            <a href="{{ route('reviewer.revisions.comment', $revision->id) }}" class="btn btn-primary btn-sm">
                                                 <i class="fas fa-edit"></i>
                                                 Submit Review
                                             </a>
@@ -646,7 +646,7 @@
     flex-grow: 1;
 }
 
-/* Timeline styles for corrections */
+/* Timeline styles for revisions */
 .timeline {
     position: relative;
 }

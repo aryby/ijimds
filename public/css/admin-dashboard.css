@@ -210,7 +210,7 @@ body {
 
 .sidebar-nav .nav-item {
   margin: var(--admin-spacing-xs) var(--admin-spacing-md);
-  margin-bottom: var(--admin-spacing-md);
+  margin-bottom: 3px;
 }
 
 .sidebar-nav .nav-link {

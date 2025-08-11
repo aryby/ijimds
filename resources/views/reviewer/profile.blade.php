@@ -25,93 +25,11 @@ $profileComplete = $completionPercentage === 100;
 @endphp
 
 <div class="profile-page">
-    <!-- Profile Header -->
-    <div class="profile-header">
-        <div class="profile-avatar">
-            <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=4f46e5&color=fff&size=120"
-                alt="Profile Avatar" class="avatar-image">
-            <div class="avatar-overlay">
-                <i class="fas fa-camera"></i>
-            </div>
-        </div>
-        <div class="profile-info">
-            <h1 class="profile-name">{{ $user->name }}</h1>
-            <p class="profile-role">
-                <i class="fas fa-user-tie"></i>
-                Peer Reviewer
-            </p>
-            <p class="profile-email">
-                <i class="fas fa-envelope"></i>
-                {{ $user->email }}
-                @if($user->email_verified_at)
-                <span class="verification-badge verified">
-                    <i class="fas fa-check-circle"></i>
-                    Verified
-                </span>
-                @else
-                <span class="verification-badge unverified">
-                    <i class="fas fa-exclamation-circle"></i>
-                    Unverified
-                </span>
-                @endif
-            </p>
-            <div class="profile-stats">
-                <div class="stat-item">
-                    <span class="stat-number">{{ $totalAssignments }}</span>
-                    <span class="stat-label">Total Reviews</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">{{ $completedReviews }}</span>
-                    <span class="stat-label">Completed</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">{{ $activeReviews }}</span>
-                    <span class="stat-label">Active</span>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
     <!-- Profile Content -->
     <div class="profile-content">
-        <!-- Profile Completion Status -->
-        <div class="card">
-            <div class="card-header">
-                <h2 class="card-title">
-                    <i class="fas fa-chart-pie"></i>
-                    Profile Completion Status
-                </h2>
-            </div>
-            <div class="card-body">
-                <div class="completion-status">
-                    <div class="completion-header">
-                        <span class="completion-text">Profile Completion</span>
-                        <span class="completion-percentage {{ $profileComplete ? 'complete' : 'incomplete' }}">
-                            {{ $completionPercentage }}%
-                        </span>
-                    </div>
-                    <div class="progress-container">
-                        <div class="progress-bar {{ $profileComplete ? 'complete' : 'incomplete' }}"
-                            style="width: {{ $completionPercentage }}%"></div>
-                    </div>
-
-                    <div class="completion-checklist">
-                        <div class="checklist-item {{ $user->name ? 'completed' : 'pending' }}">
-                            <i class="fas fa-{{ $user->name ? 'check-circle' : 'times-circle' }}"></i>
-                            <span>Full Name</span>
-                        </div>
-                        <div class="checklist-item {{ $user->email ? 'completed' : 'pending' }}">
-                            <i class="fas fa-{{ $user->email ? 'check-circle' : 'times-circle' }}"></i>
-                            <span>Email Address</span>
-                        </div>
-                        <div class="checklist-item {{ $user->email_verified_at ? 'completed' : 'pending' }}">
-                            <i class="fas fa-{{ $user->email_verified_at ? 'check-circle' : 'times-circle' }}"></i>
-                            <span>Email Verification</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+       
 
         <!-- Profile Forms Grid -->
         <div class="profile-grid">
@@ -143,7 +61,7 @@ $profileComplete = $completionPercentage === 100;
                                     {{ $message }}
                                 </div>
                                 @enderror
-                                <div class="form-help">Your full name as it appears on official documents.</div>
+                                <div class="form-help" style="font-size: 12px; color: #6c757d;">Your full name as it appears on official documents.</div>
                             </div>
 
                             <div class="form-group">
@@ -160,7 +78,7 @@ $profileComplete = $completionPercentage === 100;
                                     {{ $message }}
                                 </div>
                                 @enderror
-                                <div class="form-help">
+                                <div class="form-help" style="font-size: 12px; color: #6c757d;">
                                     Your primary email address for review notifications.
                                     @if(!$user->email_verified_at)
                                     <br><strong class="text-warning">Email verification required.</strong>
@@ -184,7 +102,7 @@ $profileComplete = $completionPercentage === 100;
                                 <input type="text" id="username" name="username"
                                     class="form-control @error('username') error @enderror"
                                     value="{{ old('username', $user->username) }}" readonly>
-                                <div class="form-help">Your unique username identifier (cannot be changed).</div>
+                                <div class="form-help" style="font-size: 12px; color: #6c757d;">Your unique username identifier (cannot be changed).</div>
                             </div>
 
                             <div class="form-actions">
@@ -240,7 +158,7 @@ $profileComplete = $completionPercentage === 100;
                                     {{ $message }}
                                 </div>
                                 @enderror
-                                <div class="form-help">Password must be at least 8 characters long.</div>
+                                <div class="form-help" style="font-size: 12px; color: #6c757d;">Password must be at least 8 characters long.</div>
                             </div>
 
                             <div class="form-group">
@@ -271,153 +189,7 @@ $profileComplete = $completionPercentage === 100;
         </div>
 
 
-        <!-- Profile Forms Grid -->
-        <div class="profile-grid">
-            <!-- Personal Information -->
-            <div class="profile-section">
-
-                <!-- Review Statistics -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">
-                            <i class="fas fa-chart-bar"></i>
-                            Review Statistics
-                        </h2>
-                    </div>
-                    <div class="card-body">
-                        <div class="stats-grid">
-                            <div class="stat-card">
-                                <div class="stat-icon primary">
-                                    <i class="fas fa-clipboard-list"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <div class="stat-number">{{ $totalAssignments }}</div>
-                                    <div class="stat-label">Total Assignments</div>
-                                </div>
-                            </div>
-
-                            <div class="stat-card">
-                                <div class="stat-icon success">
-                                    <i class="fas fa-check-circle"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <div class="stat-number">{{ $completedReviews }}</div>
-                                    <div class="stat-label">Reviews Completed</div>
-                                </div>
-                            </div>
-
-                            <div class="stat-card">
-                                <div class="stat-icon warning">
-                                    <i class="fas fa-clock"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <div class="stat-number">{{ $pendingReviews }}</div>
-                                    <div class="stat-label">Pending Response</div>
-                                </div>
-                            </div>
-
-                            <div class="stat-card">
-                                <div class="stat-icon info">
-                                    <i class="fas fa-play"></i>
-                                </div>
-                                <div class="stat-content">
-                                    <div class="stat-number">{{ $activeReviews }}</div>
-                                    <div class="stat-label">Active Reviews</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        @if($totalAssignments > 0)
-                        <div class="review-performance">
-                            <h4>Performance Metrics</h4>
-                            <div class="performance-grid">
-                                <div class="performance-item">
-                                    <span class="performance-label">Completion Rate</span>
-                                    <span class="performance-value">{{ $totalAssignments > 0 ? round(($completedReviews
-                                        / $totalAssignments) * 100) : 0 }}%</span>
-                                </div>
-                                <div class="performance-item">
-                                    <span class="performance-label">Response Rate</span>
-                                    <span class="performance-value">{{ $totalAssignments > 0 ? round((($completedReviews
-                                        + $activeReviews) / $totalAssignments) * 100) : 0 }}%</span>
-                                </div>
-                                <div class="performance-item">
-                                    <span class="performance-label">Average Review Time</span>
-                                    <span class="performance-value">14 days</span>
-                                </div>
-                            </div>
-                        </div>
-                        @endif
-                    </div>
-                </div>
-            </div>
-            <div class="profile-section">
-                <!-- Recent Activity -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">
-                            <i class="fas fa-history"></i>
-                            Recent Review Activity
-                        </h2>
-                    </div>
-                    <div class="card-body">
-                        @if($user->reviewerAssignments->count() > 0)
-                        <div class="activity-timeline">
-                            @foreach($user->reviewerAssignments->sortByDesc('invited_at')->take(5) as $assignment)
-                            <div class="activity-item">
-                                <div class="activity-icon">
-                                    @if($assignment->status === 'submitted')
-                                    <i class="fas fa-check-circle text-success"></i>
-                                    @elseif($assignment->status === 'agreed')
-                                    <i class="fas fa-play text-info"></i>
-                                    @elseif($assignment->status === 'invited')
-                                    <i class="fas fa-clock text-warning"></i>
-                                    @else
-                                    <i class="fas fa-file-alt text-secondary"></i>
-                                    @endif
-                                </div>
-                                <div class="activity-content">
-                                    <h4>{{ $assignment->submission->title ?? 'Untitled Submission' }}</h4>
-                                    <p class="activity-meta">
-                                        <span class="activity-status">
-                                            @if($assignment->status === 'submitted')
-                                            Review Submitted
-                                            @elseif($assignment->status === 'agreed')
-                                            Review In Progress
-                                            @elseif($assignment->status === 'invited')
-                                            Invitation Pending
-                                            @else
-                                            {{ ucfirst($assignment->status) }}
-                                            @endif
-                                        </span>
-                                        <span class="activity-date">{{ $assignment->invited_at ?
-                                            $assignment->invited_at->diffForHumans() : 'Recently' }}</span>
-                                    </p>
-                                </div>
-                                <div class="activity-actions">
-                                    <a href="{{ route('reviewer.assignment.show', $assignment->id) }}"
-                                        class="btn btn-sm btn-outline">
-                                        <i class="fas fa-eye"></i>
-                                        View
-                                    </a>
-                                </div>
-                            </div>
-                            @endforeach
-                        </div>
-                        @else
-                        <div class="empty-state">
-                            <div class="empty-icon">
-                                <i class="fas fa-inbox"></i>
-                            </div>
-                            <h3>No Review Activity</h3>
-                            <p>You haven't been assigned any reviews yet. Your review activity will appear here once you
-                                receive assignments.</p>
-                        </div>
-                        @endif
-                    </div>
-                </div>
-            </div>
-        </div>
+        
 
         <!-- Account Actions -->
         <div class="card">
@@ -429,48 +201,6 @@ $profileComplete = $completionPercentage === 100;
             </div>
             <div class="card-body">
                 <div class="account-actions">
-                    <div class="action-item">
-                        <div class="action-info">
-                            <h4>
-                                <i class="fas fa-download"></i>
-                                Export Data
-                            </h4>
-                            <p>Download all your review data and account information.</p>
-                        </div>
-                        <button class="btn btn-outline" onclick="exportData()">
-                            <i class="fas fa-download"></i>
-                            Export
-                        </button>
-                    </div>
-
-                    <div class="action-item">
-                        <div class="action-info">
-                            <h4>
-                                <i class="fas fa-bell"></i>
-                                Notification Preferences
-                            </h4>
-                            <p>Manage your email notification settings.</p>
-                        </div>
-                        <button class="btn btn-outline" onclick="showNotificationSettings()">
-                            <i class="fas fa-cog"></i>
-                            Settings
-                        </button>
-                    </div>
-
-                    <div class="action-item">
-                        <div class="action-info">
-                            <h4>
-                                <i class="fas fa-shield-alt"></i>
-                                Two-Factor Authentication
-                            </h4>
-                            <p>Enhance your account security with 2FA.</p>
-                        </div>
-                        <button class="btn btn-outline" onclick="setup2FA()">
-                            <i class="fas fa-shield-alt"></i>
-                            Setup
-                        </button>
-                    </div>
-
                     <div class="action-item danger">
                         <div class="action-info">
                             <h4>

@@ -305,7 +305,7 @@
                     <div class="content">
                         <div class="stats-item">
                             <span class="stats-label">ISSN</span>
-                            <span class="stats-value">3009-576X</span>
+                            <!-- <span class="stats-value">3009-576X</span> -->
                         </div>
                         <div class="stats-item">
                             <span class="stats-label">Frequency</span>

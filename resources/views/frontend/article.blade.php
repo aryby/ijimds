@@ -249,12 +249,12 @@
                         </span>
                     </div>
                     <div class="journalcard__metrics">
-                        <strong>Acceptance Rate: </strong>25%
+                        <strong>Acceptance Rate: </strong>50%
                     </div>
                     <div class="journalcard__metrics">
                         <span class="sc-kPVwWT hZDpyF">
                             <span class="sc-hwwEjo cdchLr">
-                                <strong>ISSN:</strong> 3009-576X
+                                {{-- <strong>ISSN:</strong> 3009-576X --}}
                             </span>
                         </span>
                     </div>

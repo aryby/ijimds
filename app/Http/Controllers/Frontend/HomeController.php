@@ -129,6 +129,21 @@ class HomeController extends Controller
         return view('frontend.ethical-policies', compact('categories', 'mostViewedArticles'));
     }
 
+    public function abstractingindexing()
+    {
+        // Get categories for sidebar
+        $categories = Category::active()->get();
+
+        // Get most viewed articles for sidebar
+        $mostViewedArticles = Article::published()
+            ->with(['authors', 'category'])
+            ->orderBy('views', 'desc')
+            ->take(5)
+            ->get();
+
+        return view('frontend.abstracting-indexing', compact('categories', 'mostViewedArticles'));
+    }
+
     public function guideForAuthors()
     {
         // Get categories for sidebar

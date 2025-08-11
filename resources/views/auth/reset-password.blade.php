@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Reset Password - IJIMDS')
+@section('title', 'Reset Password - IJEMD')
 
 @section('heroheader')
 <!-- Page Header -->

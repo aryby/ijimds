@@ -262,7 +262,7 @@
                                 </div>
                                 <div class="material-file-preview-content">
                                     <div class="material-file-preview-title">Current PDF</div>
-                                    <a href="{{ asset($article->pdf_file) }}" target="_blank" class="material-btn material-btn-text">
+                                    <a href="/pro/public/{{ $article->pdf_file }}" target="_blank" class="material-btn material-btn-text">
                                         <i class="material-icon">open_in_new</i>
                                         <span>View PDF</span>
                                     </a>
@@ -295,7 +295,7 @@
                             <div class="material-image-preview">
                                 <div class="material-image-preview-label">Current cover image:</div>
                                 <div class="material-image-preview-container">
-                                    <img src="{{ asset($article->cover_image) }}" alt="Current Cover" class="material-image-preview-img">
+                                    <img src="/pro/public/{{ $article->cover_image }}" alt="Current Cover" class="material-image-preview-img">
                                 </div>
                             </div>
                         @endif

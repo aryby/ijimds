@@ -102,7 +102,7 @@
                                     <div class="mb-3">
                                         <label class="form-label">Current Image</label>
                                         <div>
-                                            <img src="{{ asset($author->profile_image) }}" 
+                                            <img src="/pro/public/{{ $author->profile_image }}" 
                                                  alt="{{ $author->name }}" 
                                                  class="img-fluid rounded" 
                                                  style="max-height: 150px;">

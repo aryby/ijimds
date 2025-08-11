@@ -65,7 +65,7 @@
                         <tr>
                             <td class="cover-column">
                                 @if($article->cover_image)
-                                    <img src="{{ asset($article->cover_image) }}" alt="Cover" class="article-cover-image">
+                                    <img src="/pro/public/{{ $article->cover_image }}" alt="Cover" class="article-cover-image">
                                 @else
                                     <div class="article-cover-placeholder">
                                         <i class="material-icon">article</i>
@@ -134,7 +134,7 @@
                                         <i class="material-icon" style="font-size: 1rem;">edit</i>
                                     </a>
                                     @if($article->pdf_file)
-                                        <a href="{{ asset($article->pdf_file) }}" target="_blank" class="material-btn material-btn-icon" title="Download PDF" style="padding: 0.3rem;">
+                                        <a href="/pro/public/{{ $article->pdf_file }}" target="_blank" class="material-btn material-btn-icon" title="Download PDF" style="padding: 0.3rem;">
                                             <i class="material-icon" style="font-size: 1rem;">download</i>
                                         </a>
                                     @endif

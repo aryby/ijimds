@@ -19,53 +19,7 @@
     $profileComplete = $completionPercentage === 100;
 @endphp
 
-<!-- Profile Completion Status -->
-<div class="card">
-    <div class="card-header">
-        <h2 class="card-title">Profile Completion Status</h2>
-    </div>
-    <div class="card-body">
-        <div class="profile-completion-status">
-            <div class="completion-header">
-                <span class="completion-text">Profile Completion</span>
-                <span class="completion-percentage text-{{ $profileComplete ? 'success' : 'warning' }}">
-                    {{ $completionPercentage }}%
-                </span>
-            </div>
-            <div class="progress mb-3">
-                <div class="progress-bar {{ $profileComplete ? 'success' : 'warning' }}" 
-                     style="width: {{ $completionPercentage }}%"></div>
-            </div>
-            
-            <div class="completion-checklist">
-                <div class="checklist-item completed">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Basic Information</span>
-                </div>
-                <div class="checklist-item completed">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Email Address</span>
-                </div>
-                <div class="checklist-item {{ $author?->affiliation ? 'completed' : 'pending' }}">
-                    <i class="fas fa-{{ $author?->affiliation ? 'check-circle' : 'times-circle' }}"></i>
-                    <span>Affiliation <span class="text-danger">*</span></span>
-                </div>
-                <div class="checklist-item {{ $author?->country ? 'completed' : 'pending' }}">
-                    <i class="fas fa-{{ $author?->country ? 'check-circle' : 'times-circle' }}"></i>
-                    <span>Country <span class="text-danger">*</span></span>
-                </div>
-                <div class="checklist-item {{ $author?->bio ? 'completed' : 'optional' }}">
-                    <i class="fas fa-{{ $author?->bio ? 'check-circle' : 'info-circle' }}"></i>
-                    <span>Biography (Optional)</span>
-                </div>
-                <div class="checklist-item {{ $author?->orcid ? 'completed' : 'optional' }}">
-                    <i class="fas fa-{{ $author?->orcid ? 'check-circle' : 'info-circle' }}"></i>
-                    <span>ORCID ID (Optional)</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+
 
 <!-- Profile Forms -->
 <div class="content-grid">
@@ -373,27 +327,7 @@
             </div>
             <div class="card-body">
                 <div class="account-actions">
-                    <div class="action-item">
-                        <div class="action-info">
-                            <h4>Export Data</h4>
-                            <p>Download all your account data and submissions.</p>
-                        </div>
-                        <button class="btn btn-outline btn-sm" onclick="exportData()">
-                            <i class="fas fa-download"></i>
-                            Export
-                        </button>
-                    </div>
                     
-                    <div class="action-item">
-                        <div class="action-info">
-                            <h4>Account Verification</h4>
-                            <p>Verify your account for enhanced security.</p>
-                        </div>
-                        <button class="btn btn-outline btn-sm" onclick="verifyAccount()">
-                            <i class="fas fa-shield-alt"></i>
-                            Verify
-                        </button>
-                    </div>
                     
                     <div class="action-item border-danger">
                         <div class="action-info">
