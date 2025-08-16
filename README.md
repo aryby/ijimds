@@ -4,10 +4,6 @@
 <img src="public/assets/images/IJIMDS.png" alt="International Journal of Intelligent Management and Data Systems Logo" width="200">
 </p>
 
-<p align="center">
-<strong>International Journal of Intelligent Management and Data Systems </strong><br>
-ISSN: 3009-576X | Official Scientific Research Discovery (SRD) Publication
-</p>
 
 ## About IJIMDS
 
@@ -192,7 +188,6 @@ International Journal of Intelligent Management and Data Systems adheres to the 
 
 - **Email**: contact.emd@scird.org
 - **Website**: [International Journal of Intelligent Management and Data Systems Journal](https://scird.org/ijimds)
-- **ISSN**: 3009-576X
 
 ## License
 
