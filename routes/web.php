@@ -210,7 +210,7 @@ Route::middleware(['auth', 'role:reviewer'])->prefix('reviewer')->name('reviewer
     
     // Revision review routes
     Route::get('/revisions/{revision}', [App\Http\Controllers\Reviewer\RevisionController::class, 'show'])->name('revisions.show');
-    Route::post('/revisions/{revision}', [App\Http\Controllers\Reviewer\RevisionController::class, 'show'])->name('revisions.show');
+    Route::post('/revisions/{revision}', [App\Http\Controllers\Reviewer\RevisionController::class, 'show'])->name('revisions.show.post');
     Route::get('/revisions/{revision}/comment', [App\Http\Controllers\Reviewer\RevisionController::class, 'comment'])->name('revisions.comment');
     Route::post('/revisions/{revision}/comment', [App\Http\Controllers\Reviewer\RevisionController::class, 'storeComment'])->name('revisions.comment.store');
     
