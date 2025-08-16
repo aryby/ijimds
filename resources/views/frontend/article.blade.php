@@ -251,13 +251,7 @@
                     <div class="journalcard__metrics">
                         <strong>Acceptance Rate: </strong>50%
                     </div>
-                    <div class="journalcard__metrics">
-                        <span class="sc-kPVwWT hZDpyF">
-                            <span class="sc-hwwEjo cdchLr">
-                                {{-- <strong>ISSN:</strong> 3009-576X --}}
-                            </span>
-                        </span>
-                    </div>
+                    
                     
                 </div>
             </div>
@@ -411,7 +405,7 @@ https://doi.org/{{ $article->doi }}
             
             <div class="footer">
                 <p>Printed from: ${currentUrl}</p>
-                <p>International Journal of Intelligent Management and Data Systems  (IJIMDS) - ISSN: 3009-576X</p>
+                <p>International Journal of Intelligent Management and Data Systems  (IJIMDS)</p>
                 <p>© ${new Date().getFullYear()} Scientific Research Discovery (SRD)</p>
             </div>
             

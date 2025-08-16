@@ -4,8 +4,6 @@
         <div class="d-flex align-items-center gap-3 flex-wrap">
             <span class="fw-bold">International Journal of Intelligent Management and Data Systems  (IJIMDS)</span>
             <span class="d-none d-md-inline">|</span>
-            <span class="d-none d-md-inline">ISSN: 3009-576X</span>
-            <span class="d-none d-md-inline">|</span>
             <a href="mailto:contact.emd@ijimds.org" class="">contact.emd@ijimds.org</a>
         </div>
         <div class="d-flex align-items-center gap-2">

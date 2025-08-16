@@ -303,10 +303,7 @@
                 <div class="sidebar-section mb-4">
                     <h3>Journal Information</h3>
                     <div class="content">
-                        <div class="stats-item">
-                            <span class="stats-label">ISSN</span>
-                            <!-- <span class="stats-value">3009-576X</span> -->
-                        </div>
+                       
                         <div class="stats-item">
                             <span class="stats-label">Frequency</span>
                             <span class="stats-value">Quarterly</span>
