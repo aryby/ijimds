@@ -28,29 +28,30 @@
     <!-- Custom Auth Dropdown Styles -->
     <style>
         /* Override conflicting CSS from bon.css */
-        .dropdown-toggle{
+        .dropdown-toggle {
             border: none !important;
         }
+
         .dropdown-menu {
             display: none !important;
             position: absolute !important;
             z-index: 1050 !important;
         }
-        
+
         .dropdown-menu.show {
             display: block !important;
         }
-        
+
         /* Allow hover-based dropdown display */
         .dropdown:hover .dropdown-menu {
             display: block !important;
         }
-        
+
         /* Keep dropdown open when hovering over it */
         .dropdown-menu:hover {
             display: block !important;
         }
-        
+
         /* Auth dropdown specific styles */
         .auth-dropdown {
             background: #006798 !important;
@@ -62,7 +63,7 @@
             margin-top: 0.5rem !important;
             z-index: 1050 !important;
         }
-        
+
         .auth-dropdown .dropdown-item {
             color: #ffffff !important;
             font-weight: 500;
@@ -71,18 +72,18 @@
             background: transparent;
             padding: 0.75rem 1.25rem;
         }
-        
+
         .auth-dropdown .dropdown-item:hover {
             background: rgba(255, 255, 255, 0.1) !important;
             color: #ffffff !important;
             transform: translateX(5px);
         }
-        
+
         .auth-dropdown .dropdown-divider {
             border-color: rgba(255, 255, 255, 0.2) !important;
             margin: 0.5rem 0 !important;
         }
-        
+
         /* Ensure dropdown stays visible */
         .dropdown-menu.show,
         .dropdown:hover .dropdown-menu,
@@ -91,7 +92,7 @@
             visibility: visible !important;
             transform: translateY(0) !important;
         }
-        
+
         /* Scroll to Top Button */
         .scroll-to-top-btn {
             position: fixed;
@@ -112,23 +113,23 @@
             transition: all 0.3s ease;
             z-index: 1000;
         }
-        
+
         .scroll-to-top-btn:hover {
             background: #005a87;
             transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
         }
-        
+
         .scroll-to-top-btn.show {
             display: flex;
         }
-        
+
         /* Hide large chevron icons in pagination */
         .cmp_pagination .prev:before,
         .cmp_pagination .next:after {
             display: none !important;
         }
-        
+
         /* Additional selectors to hide large chevron icons */
         .pagination .prev:before,
         .pagination .next:after,
@@ -138,7 +139,7 @@
         .page-link:after {
             display: none !important;
         }
-        
+
         /* Hide any FontAwesome chevron icons in pagination */
         .pagination .fa-chevron-left,
         .pagination .fa-chevron-right,
@@ -146,7 +147,7 @@
         .pagination .fas.fa-chevron-right {
             display: none !important;
         }
-        
+
         /* Override FontAwesome chevron icons in pagination */
         .pagination .page-item:before,
         .pagination .page-item:after,
@@ -155,7 +156,7 @@
             content: none !important;
             display: none !important;
         }
-        
+
         /* Specifically target the problematic chevron icons */
         .pagination .prev:before,
         .pagination .next:after,
@@ -164,7 +165,7 @@
             content: none !important;
             display: none !important;
         }
-        
+
         /* Override any FontAwesome icons in pagination */
         .pagination [class*="fa-"]:before,
         .pagination [class*="fas"]:before,
@@ -173,46 +174,50 @@
             content: none !important;
             display: none !important;
         }
+
         .navbar-toggler {
             background-color: white !important;
         }
+
         .mytitle {
-  position: relative; /* Needed for top: 0 */
-  top: 0;
-  color: #00ffff;
-  margin-bottom: 40px;
-  font-family: fantasy;
-  font-size: 24px; /* Default size for smaller screens */
-  text-align: center;
-}
-@media only screen and (min-width: 1024px) {
-  .mytitle {
-    font-size: 40px !important;
-    margin-bottom: 60px;
-  }
-}
+            position: relative;
+            /* Needed for top: 0 */
+            top: 0;
+            color: #00ffff;
+            margin-bottom: 40px;
+            font-family: fantasy;
+            font-size: 24px;
+            /* Default size for smaller screens */
+            text-align: center;
+        }
 
-@media only screen and (min-width: 601px) and (max-width: 1023px) {
-  .mytitle {
-    font-size: 30px;
-    margin-bottom: 50px;
-  }
-}
+        @media only screen and (min-width: 1024px) {
+            .mytitle {
+                font-size: 40px !important;
+                margin-bottom: 60px;
+            }
+        }
 
-@media only screen and (max-width: 600px) {
-  .mytitle {
-    font-size: 20px;
-    margin-bottom: 30px;
-  }
-}
+        @media only screen and (min-width: 601px) and (max-width: 1023px) {
+            .mytitle {
+                font-size: 30px;
+                margin-bottom: 50px;
+            }
+        }
 
+        @media only screen and (max-width: 600px) {
+            .mytitle {
+                font-size: 20px;
+                margin-bottom: 30px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
     <!-- Unified Header -->
-    <section class="hero-section" >
+    <section class="hero-section">
         <!-- Topbar at the top -->
         <div class="topbar">
             <div class="container-fluid">
@@ -236,7 +241,8 @@
                             <a id="loginTopBar" class="me-5 "></a>
                         @else
                             <div class="dropdown">
-                                <button class="auth-toggle dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <button class="auth-toggle dropdown-toggle" type="button" id="userDropdown"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="fas fa-user-circle me-2"></i>{{ Auth::user()->name }}
                                 </button>
                                 <ul class="dropdown-menu auth-dropdown" aria-labelledby="userDropdown">
@@ -247,13 +253,12 @@
                                         </div>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="{{ 
-                                            Auth::user()->role === 'admin' || Auth::user()->role === 'editor' 
-                                                ? route('admin.dashboard') 
-                                                : (Auth::user()->role === 'reviewer' 
-                                                    ? route('reviewer.dashboard') 
-                                                    : route('author.dashboard'))
-                                        }}">
+                                        <a class="dropdown-item"
+                                            href="{{ Auth::user()->role === 'admin' || Auth::user()->role === 'editor'
+                                                ? route('admin.dashboard')
+                                                : (Auth::user()->role === 'reviewer'
+                                                    ? route('reviewer.dashboard')
+                                                    : route('author.dashboard')) }}">
                                             <i class="fas fa-tachometer-alt"></i>Dashboard
                                         </a>
                                     </li>
@@ -262,11 +267,14 @@
                                             <i class="fas fa-user-cog"></i>Profile
                                         </a>
                                     </li>
-                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
                                     <li>
                                         <form method="POST" action="{{ route('logout') }}" class="d-inline">
                                             @csrf
-                                            <button type="submit" class="dropdown-item logout-btn w-100 text-start border-0 bg-transparent">
+                                            <button type="submit"
+                                                class="dropdown-item logout-btn w-100 text-start border-0 bg-transparent">
                                                 <i class="fas fa-sign-out-alt"></i>Logout
                                             </button>
                                         </form>
@@ -284,7 +292,7 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <h2 class="mx-auto mytitle">
-                        International Journal of Intelligent Management and Data Systems 
+                        International Journal of Intelligent Management and Data Systems
                     </h2>
                 </div>
             </div>
@@ -303,14 +311,14 @@
 
     <!-- Footer -->
     @include('components.footer')
-    
+
     <!-- Scroll to Top Button -->
     <button id="scrollToTop" class="scroll-to-top-btn" title="Scroll to top">
         <i class="fas fa-chevron-up"></i>
     </button>
-    
+
     <!-- Bootstrap 5 JS -->
-    
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Axios -->
@@ -318,32 +326,33 @@
     <script>
         window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
     </script>
-    
+
     <!-- JS -->
     <script src="{{ asset('js/app.js') }}" type="module"></script>
-    
+
     <!-- Dropdown Initialization -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             console.log('DOM loaded, initializing dropdowns...');
-            
+
             // Initialize all dropdowns
             const dropdownElementList = document.querySelectorAll('.dropdown-toggle');
-            const dropdownList = [...dropdownElementList].map(dropdownToggleEl => new bootstrap.Dropdown(dropdownToggleEl));
-            
+            const dropdownList = [...dropdownElementList].map(dropdownToggleEl => new bootstrap.Dropdown(
+                dropdownToggleEl));
+
             console.log('Dropdowns initialized:', dropdownList.length);
-            
+
             // Debug user dropdown specifically
             const userDropdown = document.getElementById('userDropdown');
             if (userDropdown) {
                 console.log('User dropdown button found:', userDropdown);
-                
+
                 // Add click event listener for debugging
                 userDropdown.addEventListener('click', function(e) {
                     console.log('User dropdown clicked');
                     console.log('Dropdown state:', this.getAttribute('aria-expanded'));
                 });
-                
+
                 // Check if Bootstrap is loaded
                 if (typeof bootstrap !== 'undefined') {
                     console.log('Bootstrap is loaded');
@@ -354,13 +363,13 @@
             } else {
                 console.error('User dropdown button not found!');
             }
-            
+
             // Add hover behavior for dropdown
             const dropdowns = document.querySelectorAll('.dropdown');
             dropdowns.forEach(dropdown => {
                 const dropdownMenu = dropdown.querySelector('.dropdown-menu');
                 const dropdownToggle = dropdown.querySelector('.dropdown-toggle');
-                
+
                 if (dropdownMenu && dropdownToggle) {
                     // Show dropdown on hover
                     dropdown.addEventListener('mouseenter', function() {
@@ -369,7 +378,7 @@
                             bsDropdown.show();
                         }
                     });
-                    
+
                     // Hide dropdown when mouse leaves the entire dropdown area
                     dropdown.addEventListener('mouseleave', function() {
                         const bsDropdown = bootstrap.Dropdown.getInstance(dropdownToggle);
@@ -379,10 +388,10 @@
                     });
                 }
             });
-            
+
             // Scroll to Top Button Functionality
             const scrollToTopBtn = document.getElementById('scrollToTop');
-            
+
             // Show/hide button based on scroll position
             window.addEventListener('scroll', function() {
                 if (window.pageYOffset > 300) {
@@ -391,7 +400,7 @@
                     scrollToTopBtn.classList.remove('show');
                 }
             });
-            
+
             // Scroll to top when button is clicked
             scrollToTopBtn.addEventListener('click', function() {
                 window.scrollTo({

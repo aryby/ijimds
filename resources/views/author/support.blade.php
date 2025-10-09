@@ -262,6 +262,7 @@
                                                 <li><strong>Editor-in-Chief:</strong> Nassera Habbat, Hassan I University of Settat, Morocco</li>
                                                 <li><strong>Frequency:</strong> Quarterly</li>
                                                 <li><strong>Acceptance Rate:</strong> 50%</li>
+                                                <li><strong>ISSN</strong> 3119-6047</li>
                                             </ul>
                                         </div>
                                         <div class="col-md-6">
@@ -270,6 +271,7 @@
                                                 <li><strong>Submission to First Decision:</strong> 15 days</li>
                                                 <li><strong>Submission to Acceptance:</strong> 45 days</li>
                                                 <li><strong>Accept to Publish:</strong> 11 days</li>
+                                                
                                             </ul>
                                         </div>
                                     </div>
