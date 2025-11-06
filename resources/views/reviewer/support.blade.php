@@ -276,7 +276,7 @@
                                         <li><strong>Editor-in-Chief:</strong> Nassera Habbat, Hassan I University of Settat, Morocco</li>
                                         <li><strong>Frequency:</strong> Quarterly</li>
                                         <li><strong>Acceptance Rate:</strong> 50%</li>
-                                        <li><strong>ISSN</strong> 3119-6047</li>
+                                        <li><strong>ISSN:</strong> 3119-6047</li>
                                     </ul>
                                 </div>
                                 <div class="col-md-6">

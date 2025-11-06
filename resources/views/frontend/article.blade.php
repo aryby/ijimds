@@ -252,7 +252,7 @@
                         <strong>Acceptance Rate: </strong>50%
                     </div>
                     <div class="journalcard__metrics">
-                        <strong>ISSN</strong> 3119-6047
+                        <strong>ISSN:</strong> 3119-6047
                     </div>
                     
                     
