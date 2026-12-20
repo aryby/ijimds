@@ -8,40 +8,40 @@
                         <span class="sc-hwwEjo cdchLr">
                             <strong>Editor-in-Chief:</strong> {{ $sidebarData->editor_in_chief }}
                             <span class="jgG6ef">, </span>
-                            <span class="jgG6ef">Hassan I University of Settat, Morocco</span>
+                            <span class="jgG6ef">{{ $sidebarData->university }}, {{ $sidebarData->country }}</span>
                         </span>
                     </div>
                     <div class="journalcard__metrics">
                         <span class="sc-hwwEjo cdchLr">
-                            <strong>Frequency:&nbsp;</strong>Quarterly
+                            <strong>Frequency:&nbsp;</strong>{{ $sidebarData->frequency }}
                         </span>
                     </div>
                     <div class="journalcard__metrics">
                         <span class="sc-kPVwWT hZDpyF">
                             <span class="sc-hwwEjo cdchLr">
-                                <strong>Submission to First Decision: </strong>15 days
+                                <strong>Submission to First Decision: </strong>{{ $sidebarData->submission_to_first_decision }}
                             </span>
                         </span>
                     </div>
                     <div class="journalcard__metrics">
                         <span class="sc-kPVwWT hZDpyF">
                             <span class="sc-hwwEjo cdchLr">
-                                <strong>Submission to Acceptance:</strong> 45 days
+                                <strong>Submission to Acceptance:</strong> {{ $sidebarData->submission_to_acceptance }}
                             </span>
                         </span>
                     </div>
                     <div class="journalcard__metrics">
                         <span class="sc-kPVwWT hZDpyF">
                             <span class="sc-hwwEjo cdchLr">
-                                <strong>Accept to Publish:</strong> 11 days
+                                <strong>Accept to Publish:</strong> {{ $sidebarData->accept_to_publish }}
                             </span>
                         </span>
                     </div>
                     <div class="journalcard__metrics">
-                        <strong>Acceptance Rate: </strong>50%
+                        <strong>Acceptance Rate: </strong>{{ $sidebarData->acceptance_rate }}
                     </div>
                     <div class="journalcard__metrics">
-                        <strong>ISSN:</strong> 3119-6047
+                        <strong>ISSN:</strong> {{ $sidebarData->issn }}
                     </div>
 
 

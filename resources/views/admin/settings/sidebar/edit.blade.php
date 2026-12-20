@@ -4,7 +4,7 @@
     <div class="container">
         <h1>Edit Sidebar</h1>
 
-        <form action="{{ route('admin.settings.sidebar.update', $sideBar) }}" method="POST">
+        <form action="{{ route('admin.settings.sidebar.update', ['sidebar' => $sideBar->id]) }}" method="POST">
             @csrf
             @method('PUT')
 

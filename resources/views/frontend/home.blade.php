@@ -11,30 +11,69 @@
 
             <section class="homepage_about">
                 <div class="row mt-5">
-                    <h2 class="mt-0">About the Journal</h2>
+                    <h2 class="mt-0">
+                        @if($homePageSettings && $homePageSettings->title)
+                            {{ $homePageSettings->title }}
+                        @else
+                            About the Journal
+                        @endif
+                    </h2>
 
                     <div class="col-md-3">
-                        <img src="{{ asset('assets/images/IJIMDS.png') }}" alt="IJIMDS Journal" class="img-fluid"
-                            style="width: 100%; max-width: 200px;">
+                        {{-- home page image if exit else default --}}
+                        @if($homePageSettings && $homePageSettings->image)
+                            <img src="{{ asset('storage/'.$homePageSettings->image) }}" alt="IJIMDS Journal" class="img-fluid"
+                                style="width: 100%; max-width: 200px;">
+                        @else
+                            <img src="{{ asset('assets/images/IJIMDS.png') }}" alt="IJIMDS Journal" class="img-fluid"
+                                style="width: 100%; max-width: 200px;">
+                        @endif
                     </div>
                     <div class="col-md-9 mt-0">
-                        <h3>International Journal of Intelligent Management and Data Systems</h3>
+                        <h3>
+                            @if($homePageSettings && $homePageSettings->subtitle_1)
+                                {{ $homePageSettings->subtitle_1 }}
+                            @else
+                            International Journal of Intelligent Management and Data Systems
+                            @endif
+                        </h3>
+                        @if($homePageSettings && $homePageSettings->content_1)
+                            <p class="mt-0" style="text-align:justify;text-justify:inter-word;">{!! $homePageSettings->content_1 !!}</p>
+                        @else
+
                         <p class="mt-0" style="text-align:justify;text-justify:inter-word;">The International Journal of Intelligent Management and Data Systems is a peer-reviewed, gold open access journal committed to advancing empirically grounded, data-driven research in intelligent management, decision systems, and related interdisciplinary domains. The journal serves as a rigorous platform for publishing high-impact studies that bridge theory and practice through the application of intelligent technologies and advanced data analytics in management contexts.</p>
                         <p style="text-align:justify;text-justify:inter-word;">The journal is a <strong>Gold Open Access</strong> journal, online readers don't have to pay any fees.</p>
+                        
                         <p style="text-align:justify;text-justify:inter-word;"><strong>The journal is currently free to the authors, and all Article Processing Charges (APCs) are waived until 31 August 2027.</strong></p>
+                        @endif
                     </div>
                 </div>
 
                 <div class="row mt-4">
                     <div class="col-12">
-                        <h3>Journal Focus</h3>
-                        <p style="text-align:justify;text-justify:inter-word;">International Journal of Intelligent Management and Data Systems is particularly interested in studies that:</p>
+                        <h3>
+                            @if ($homePageSettings && $homePageSettings->subtitle_2)
+                                {{ $homePageSettings->subtitle_2 }}
+                            @else
+                            Journal Focus
+                            @endif
+                        </h3>
+                        <p style="text-align:justify;text-justify:inter-word;">
+                            @if ($homePageSettings && $homePageSettings->content_2)
+                                {!! $homePageSettings->content_2 !!}
+                            @else
+                                International Journal of Intelligent Management and Data Systems is particularly interested in studies that:
+                            @endif
+                        </p>
+                        {{-- if not exist $homePageSettings->content_2 then show default content --}}
+                        @if (!($homePageSettings && $homePageSettings->content_2))
                         <ul style="text-align:justify;text-justify:inter-word;">
                             <li>Utilize robust analytical methods and sound empirical design</li>
                             <li>Demonstrate real-world relevance and application</li>
                             <li>Advance conceptual frameworks through empirical testing</li>
                             <li>Offer practical recommendations for organizations leveraging intelligent systems</li>
                         </ul>
+                        @endif
                     </div>
                 </div>
             </section>

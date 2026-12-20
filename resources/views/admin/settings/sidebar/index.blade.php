@@ -43,10 +43,10 @@
                         <td>{{ $sidebar->acceptance_rate }}</td>
                         <td>{{ $sidebar->issn }}</td>
                         <td>
-                            <a href="{{ route('admin.settings.sidebar.edit', $sidebar) }}" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{{ route('admin.settings.sidebar.edit', ['sidebar' => $sidebar->id]) }}" class="btn btn-warning btn-sm">Edit</a>
 
                             <!-- Delete Form -->
-                            <form action="{{ route('admin.settings.sidebar.destroy', $sidebar) }}" method="POST" style="display:inline-block;">
+                            <form action="{{ route('admin.settings.sidebar.destroy', ['sidebar' => $sidebar->id]) }}" method="POST" style="display:inline-block;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this sidebar?');">Delete</button>

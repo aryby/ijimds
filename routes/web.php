@@ -64,7 +64,25 @@ Route::get('/dashboard', function () {
 Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
-    Route::resource('/settings/sidebar', SideBarController::class)->names('settings.sidebar');
+    // home page settings
+    Route::get('/settings/home', [SettingsController::class, 'homeIndex'])->name('settings.home.index');
+    Route::get('/settings/home/create', [SettingsController::class, 'homeCreate'])->name('settings.home.create');
+    Route::post('/settings/home', [SettingsController::class, 'homeStore'])->name('settings.home.store');
+    Route::get('/settings/home/{homePage}/edit', [SettingsController::class, 'homeEdit'])->name('settings.home.edit');
+    Route::put('/settings/home/{homePage}', [SettingsController::class, 'homeUpdate'])->name('settings.home.update');
+    // sidebar settings
+    //Route::resource('/settings/sidebar', SideBarController::class)->names('settings.sidebar');
+    Route::get('/settings/sidebar/{sidebar}/edit', [SideBarController::class, 'edit'])->name('settings.sidebar.edit');
+    Route::put('/settings/sidebar/{sidebar}', [SideBarController::class, 'update'])->name('settings.sidebar.update');
+    // get all sidebar data
+    Route::get('/settings/sidebar', [SideBarController::class, 'index'])->name('settings.sidebar.index');
+    // create new sidebar data
+    Route::get('/settings/sidebar/create', [SideBarController::class, 'create'])->name('settings.sidebar.create');
+    Route::post('/settings/sidebar', [SideBarController::class, 'store'])->name('settings.sidebar.store');
+    Route::get('/settings/sidebar/{sidebar}', [SideBarController::class, 'show'])->name('settings.sidebar.show');
+    // delete sidebar data
+    Route::delete('/settings/sidebar/{sidebar}', [SideBarController::class, 'destroy'])->name('settings.sidebar.destroy');
+
     // Temporary debug route
     Route::get('/debug/article/{id}', function($id) {
         $article = \App\Models\Article::with('authors')->findOrFail($id);

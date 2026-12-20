@@ -19,7 +19,8 @@ class HomeController extends Controller
     public function index()
     {
 
-        // sidebar data
+        // home page settings
+        $homePageSettings = \App\Models\HomePage::first();
 
         // Get current/latest issue with articles
         $currentIssue = Issue::published()
@@ -59,6 +60,7 @@ class HomeController extends Controller
             'totalIssues', 
             'totalAuthors',
             'mostViewedArticles',
+            'homePageSettings'
         ));
     }
 
