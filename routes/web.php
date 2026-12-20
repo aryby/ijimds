@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\SideBarController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\IssueController;
 use App\Http\Controllers\Admin\AuthorController;
@@ -61,7 +63,8 @@ Route::get('/dashboard', function () {
 // Admin Routes (protected by auth and role middleware)
 Route::middleware(['auth', 'role:admin,editor'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    
+    Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
+    Route::resource('/settings/sidebar', SideBarController::class)->names('settings.sidebar');
     // Temporary debug route
     Route::get('/debug/article/{id}', function($id) {
         $article = \App\Models\Article::with('authors')->findOrFail($id);

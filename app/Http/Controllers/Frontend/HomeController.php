@@ -18,6 +18,9 @@ class HomeController extends Controller
 {
     public function index()
     {
+
+        // sidebar data
+
         // Get current/latest issue with articles
         $currentIssue = Issue::published()
             ->with(['articles' => function($query) {
@@ -55,7 +58,7 @@ class HomeController extends Controller
             'totalArticles', 
             'totalIssues', 
             'totalAuthors',
-            'mostViewedArticles'
+            'mostViewedArticles',
         ));
     }
 

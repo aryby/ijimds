@@ -22,8 +22,8 @@
     <!-- Normalize-->
     <link rel="stylesheet" href="{{ asset('css/normalize.css') }}">
     <link rel="stylesheet" href="{{ asset('css/bon.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/landing.css?v=1.5') }}">
-
+    <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=1.5">
+@livewireStyles
 
     <!-- Custom Auth Dropdown Styles -->
     <style>
@@ -223,12 +223,7 @@
             <div class="container-fluid">
                 <div class="row align-items-center">
                     <div class="col-md-6">
-                        <!-- <a href="mailto:contact.emd@ijimds.org" class="text-decoration-none text-white">
-                            <i class="fas fa-envelope me-1"></i>contact.emd@ijimds.org
-                        </a>
-                        <a href="tel:+1234567890" class="text-decoration-none text-white ms-2">
-                            <i class="fas fa-phone me-1"></i>+1 (234) 567-890
-                        </a> -->
+                      
                     </div>
                     <div class="col-md-6 text-end">
                         @guest
@@ -410,6 +405,7 @@
             });
         });
     </script>
+    @livewireScripts
 </body>
 
 </html>

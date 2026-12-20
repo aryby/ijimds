@@ -109,6 +109,6 @@
             </form>
         </div><!-- .page -->
     </div><!-- ijmed_cnt_main -->
-    @include('components.landing-sidebar')
+    @livewire('frontend.sidebar')
 </div>
 @endsection

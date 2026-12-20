@@ -118,6 +118,12 @@
                             <span class="nav-text">View Site</span>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('admin.settings') }}" title="View Site">
+                            <i class="material-icon">settings</i>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
             
